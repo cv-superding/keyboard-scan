@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.spec
+
+# Virtual environment
+venv/
+.venv/
+
+# PyInstaller build artifacts
+build/
+dist/*.exe
+dist/nul
+
+# User data (recorded keyboard input)
+recordings/
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Logs
+*.log
+server.log
+app_run.log
+app_test.log

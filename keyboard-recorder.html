@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>睡莲 · 全局键盘输入记录器</title>
+<style>
+  /* ===== 莫奈《睡莲》配色 —— 雾蓝 / 淡紫 / 柔粉 / 灰绿 ===== */
+  :root {
+    --misty-blue:  #a9c3d4;
+    --light-purple:#c8b8d8;
+    --soft-pink:   #e9c9d6;
+    --gray-green:  #aebfa9;
+    --misty-deep:  #8aa7ba;
+    --ink:         #3a3a48;
+    --ink-soft:    #5c5c6b;
+    --paper:       rgba(255, 255, 255, 0.62);
+    --paper-edge:  rgba(255, 255, 255, 0.85);
+    --shadow:      rgba(120, 130, 150, 0.22);
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 32px 18px 56px;
+    background:
+      radial-gradient(1200px 700px at 12% 8%,  rgba(232,201,214,0.55), transparent 60%),
+      radial-gradient(1100px 800px at 88% 12%, rgba(200,184,216,0.50), transparent 60%),
+      radial-gradient(1300px 900px at 70% 95%, rgba(174,191,169,0.45), transparent 62%),
+      radial-gradient(1200px 800px at 25% 92%, rgba(169,195,212,0.55), transparent 60%),
+      linear-gradient(135deg, #eef3f4 0%, #f3eef2 45%, #eef1ea 100%);
+    background-attachment: fixed;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 26px; }
+  header h1 {
+    font-family: Georgia, "Songti SC", serif;
+    font-weight: 600; font-size: 30px; letter-spacing: 2px; margin: 0 0 6px;
+    color: #36404a; text-shadow: 0 1px 0 rgba(255,255,255,0.6);
+  }
+  header p { margin: 0; color: var(--ink-soft); font-size: 14px; letter-spacing: 1px; }
+  .card {
+    background: var(--paper); border: 1px solid var(--paper-edge); border-radius: 18px;
+    padding: 20px 22px; margin-bottom: 20px; box-shadow: 0 10px 30px var(--shadow);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  }
+  .card h2 {
+    font-size: 15px; font-weight: 600; letter-spacing: 1px; margin: 0 0 16px; color: #41506a;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .card h2::before {
+    content: ""; width: 10px; height: 10px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--misty-blue), var(--soft-pink)); display: inline-block;
+  }
+  .seg { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .seg-btn {
+    border: 1.5px solid transparent;
+    background: linear-gradient(135deg, rgba(169,195,212,0.45), rgba(200,184,216,0.45));
+    color: var(--ink); padding: 10px 18px; border-radius: 12px; font-size: 14px;
+    cursor: pointer; transition: all .18s ease; box-shadow: inset 0 1px 0 rgba(255,255,255,0.5);
+  }
+  .seg-btn:hover { transform: translateY(-1px); filter: brightness(1.05); }
+  .seg-btn.active {
+    border-color: rgba(138,167,186,0.9);
+    background: linear-gradient(135deg, var(--misty-blue), var(--light-purple));
+    color: #2f3a48; font-weight: 600; box-shadow: 0 4px 14px rgba(138,167,186,0.4);
+  }
+  .custom-box { display: flex; align-items: center; gap: 8px; margin-left: auto; font-size: 13px; color: var(--ink-soft); }
+  .custom-box input, .custom-box select {
+    font-family: inherit; border: 1.5px solid rgba(174,191,169,0.8);
+    background: rgba(255,255,255,0.7); color: var(--ink); border-radius: 10px; padding: 8px 10px; font-size: 14px;
+  }
+  .custom-box input { width: 78px; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+  .btn {
+    flex: 1; min-width: 130px; border: none; padding: 13px 18px; border-radius: 13px;
+    font-size: 15px; font-weight: 600; letter-spacing: 1px; cursor: pointer; color: #fff;
+    transition: all .18s ease; box-shadow: 0 6px 16px rgba(120,130,150,0.25);
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
+  .btn-start { background: linear-gradient(135deg, #8aa786, var(--gray-green)); }
+  .btn-stop  { background: linear-gradient(135deg, #d99aa9, var(--soft-pink)); color:#5a2f3a; }
+  .btn-reset { background: linear-gradient(135deg, var(--misty-deep), var(--misty-blue)); }
+
+  .status-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px;
+    font-size: 14px; font-weight: 600; border: 1.5px solid rgba(255,255,255,0.7);
+    background: rgba(255,255,255,0.55);
+  }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: #b9b9c4; }
+  .pill.waiting  .dot { background: #b9b9c4; }
+  .pill.recording .dot { background: #e07a8d; animation: pulse 1.1s infinite; }
+  .pill.stopped  .dot { background: var(--misty-deep); }
+  @keyframes pulse { 0%,100%{ box-shadow:0 0 0 0 rgba(224,122,141,.5);} 50%{ box-shadow:0 0 0 7px rgba(224,122,141,0);} }
+
+  .stat { margin-left: auto; text-align: right; font-size: 13px; color: var(--ink-soft); }
+  .stat b { color: #36404a; font-size: 20px; font-weight: 700; }
+  .countdown { font-variant-numeric: tabular-nums; }
+
+  .conn {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink-soft);
+    margin-left: 10px;
+  }
+  .conn .cdot { width: 8px; height: 8px; border-radius: 50%; background: #c97a7a; }
+  .conn.on .cdot { background: #7fae7f; }
+
+  .trail { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; min-height: 34px; }
+  .key-chip {
+    font-size: 12.5px; padding: 5px 10px; border-radius: 9px;
+    background: linear-gradient(135deg, rgba(200,184,216,0.5), rgba(169,195,212,0.5));
+    border: 1px solid rgba(255,255,255,0.7); color: #36404a; animation: pop .25s ease;
+  }
+  .key-chip.special {
+    background: linear-gradient(135deg, rgba(233,201,214,0.7), rgba(174,191,169,0.6));
+    color: #5a3340; font-weight: 600;
+  }
+  @keyframes pop { from { transform: scale(.7); opacity:0; } to { transform: scale(1); opacity:1; } }
+
+  .capture {
+    width: 100%; min-height: 230px; resize: vertical;
+    border: 1.5px solid rgba(174,191,169,0.7); border-radius: 14px; padding: 16px 18px;
+    font-family: "SFMono-Regular", Consolas, "PingFang SC", monospace;
+    font-size: 15px; line-height: 1.7; color: var(--ink);
+    background: rgba(255,255,255,0.66); box-shadow: inset 0 2px 10px rgba(120,130,150,0.12);
+    outline: none;
+  }
+  .capture:disabled { color: #6b6b78; }
+  .capture::placeholder { color: #9aa0ab; }
+  .hint { font-size: 12.5px; color: var(--ink-soft); margin-top: 10px; }
+  .toast {
+    position: fixed; left: 50%; bottom: 30px; transform: translateX(-50%) translateY(20px);
+    background: rgba(54,64,74,0.92); color: #fff; padding: 12px 22px; border-radius: 12px;
+    font-size: 14px; opacity: 0; pointer-events: none; transition: all .3s ease; z-index: 50;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>睡莲 · 全局键盘输入记录器</h1>
+    <p>Monet Water Lilies — 捕获任意窗口按键 · 莫奈配色 · Markdown 存档</p>
+  </header>
+
+  <section class="card">
+    <h2>记录时长</h2>
+    <div class="seg" id="seg">
+      <button class="seg-btn active" data-ms="0">不限时</button>
+      <button class="seg-btn" data-ms="60000">1 分钟</button>
+      <button class="seg-btn" data-ms="300000">5 分钟</button>
+      <button class="seg-btn" data-ms="600000">10 分钟</button>
+      <div class="custom-box">
+        <span>自定义</span>
+        <input type="number" id="customNum" min="1" value="3" />
+        <select id="customUnit">
+          <option value="60000">分钟</option>
+          <option value="1000">秒</option>
+        </select>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-start" id="btnStart" disabled>开始记录</button>
+      <button class="btn btn-stop"  id="btnStop" disabled>停止</button>
+      <button class="btn btn-reset" id="btnReset" disabled>重置</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>实时状态
+      <span class="conn" id="conn"><span class="cdot"></span><span id="connText">未连接</span></span>
+    </h2>
+    <div class="status-row">
+      <span class="pill waiting" id="statusPill"><span class="dot"></span><span id="statusText">等待中</span></span>
+      <div class="stat">
+        <div>倒计时 <span class="countdown" id="countdown">不限时</span></div>
+        <div>已记录字符：<b id="charCount">0</b></div>
+      </div>
+    </div>
+    <div class="trail" id="trail"></div>
+    <div class="hint">提示：点「开始记录」后，切到任意窗口（记事本 / 浏览器 / IDE / 微信…）打字都会被捕获。特殊键（Enter→换行、Space、Shift、方向键等）以彩色标签实时显示。记录结束自动生成并下载 Markdown。</div>
+  </section>
+
+  <section class="card">
+    <h2>输入内容（实时显示）</h2>
+    <textarea class="capture" id="capture" placeholder="等待记录开始…（后端将推送全局按键）" disabled></textarea>
+  </section>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  const el = {
+    seg:        document.getElementById("seg"),
+    customNum:  document.getElementById("customNum"),
+    customUnit: document.getElementById("customUnit"),
+    btnStart:   document.getElementById("btnStart"),
+    btnStop:    document.getElementById("btnStop"),
+    btnReset:   document.getElementById("btnReset"),
+    statusPill: document.getElementById("statusPill"),
+    statusText: document.getElementById("statusText"),
+    countdown:  document.getElementById("countdown"),
+    charCount:  document.getElementById("charCount"),
+    trail:      document.getElementById("trail"),
+    capture:    document.getElementById("capture"),
+    toast:      document.getElementById("toast"),
+    conn:       document.getElementById("conn"),
+    connText:   document.getElementById("connText"),
+  };
+
+  const WS_URL = "ws://127.0.0.1:8765";
+  let ws = null;
+  let connected = false;
+  let isRecording = false;
+  let durationMs = 0;          // 0 = 不限时
+  let startTs = 0;
+  let tickId = null;
+  let captured = "";
+
+  /* ---------- 时长选择 ---------- */
+  el.seg.addEventListener("click", function (e) {
+    const btn = e.target.closest(".seg-btn");
+    if (!btn) return;
+    document.querySelectorAll(".seg-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    durationMs = parseInt(btn.dataset.ms, 10);
+    renderCountdown(durationMs);
+  });
+  function readCustom() {
+    const n = Math.max(1, parseInt(el.customNum.value, 10) || 1);
+    durationMs = n * parseInt(el.customUnit.value, 10);
+    document.querySelectorAll(".seg-btn").forEach(b => b.classList.remove("active"));
+    renderCountdown(durationMs);
+  }
+  el.customNum.addEventListener("input", readCustom);
+  el.customUnit.addEventListener("change", readCustom);
+
+  /* ---------- 工具 ---------- */
+  function fmt(ms) {
+    ms = Math.max(0, ms);
+    const total = Math.ceil(ms / 1000);
+    return String(Math.floor(total / 60)).padStart(2, "0") + ":" + String(total % 60).padStart(2, "0");
+  }
+  function renderCountdown(ms) {
+    el.countdown.textContent = (ms && ms > 0) ? fmt(ms) : "不限时";
+  }
+  function setStatus(kind, text) {
+    el.statusPill.className = "pill " + kind;
+    el.statusText.textContent = text;
+  }
+  function updateCharCount() { el.charCount.textContent = captured.length; }
+  let toastTimer = null;
+  function toast(msg) {
+    el.toast.textContent = msg;
+    el.toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.toast.classList.remove("show"), 2600);
+  }
+
+  /* ---------- 按键轨迹 ---------- */
+  function pushTrail(label, special) {
+    const chip = document.createElement("span");
+    chip.className = "key-chip" + (special ? " special" : "");
+    chip.textContent = label;
+    el.trail.appendChild(chip);
+    while (el.trail.children.length > 24) el.trail.removeChild(el.trail.firstChild);
+  }
+  function applyKey(msg) {
+    if (msg.kind === "char") {
+      captured += msg.value;
+      const label = msg.value === " " ? "Space" : (msg.value === "\t" ? "Tab ⇥" : msg.value);
+      pushTrail(label, msg.value === " " || msg.value === "\t");
+    } else if (msg.kind === "newline") {
+      captured += "\n";
+      pushTrail("Enter ⏎", true);
+    } else if (msg.kind === "backspace") {
+      captured = captured.slice(0, -1);
+      pushTrail("⌫ Backspace", true);
+    } else if (msg.kind === "special") {
+      pushTrail(msg.value, true);
+    }
+    el.capture.value = captured;
+    updateCharCount();
+  }
+
+  /* ---------- 倒计时（仅作显示，停止由后端权威下发） ---------- */
+  function startTick() {
+    startTs = Date.now();
+    tickId = setInterval(function () {
+      if (durationMs > 0) {
+        const remain = durationMs - (Date.now() - startTs);
+        renderCountdown(remain);
+      }
+    }, 200);
+  }
+  function stopTick() { clearInterval(tickId); tickId = null; }
+
+  /* ---------- Markdown 生成与下载 ---------- */
+  function pad(n) { return String(n).padStart(2, "0"); }
+  function stamp(d) {
+    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + " " +
+           pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds());
+  }
+  function durationText() {
+    if (!durationMs || durationMs <= 0) return "不限时";
+    if (durationMs % 60000 === 0) return (durationMs / 60000) + " 分钟";
+    return (durationMs / 1000) + " 秒";
+  }
+  function generateMarkdown() {
+    const now = new Date();
+    const cnt = captured.length;
+    const md =
+      "# 键盘输入记录（全局捕获）\n\n" +
+      "> 由「睡莲 · 全局键盘输入记录器」自动生成\n\n" +
+      "| 项目 | 内容 |\n" +
+      "| --- | --- |\n" +
+      "| 记录时间 | " + stamp(now) + " |\n" +
+      "| 记录时长 | " + durationText() + " |\n" +
+      "| 字符数 | " + cnt + " |\n\n" +
+      "## 输入内容\n\n" +
+      "```text\n" + captured + "\n```\n";
+    const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    const file = "keyboard-recording-" + now.getFullYear() + pad(now.getMonth() + 1) +
+                 pad(now.getDate()) + "-" + pad(now.getHours()) + pad(now.getMinutes()) +
+                 pad(now.getSeconds()) + ".md";
+    a.href = url; a.download = file;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  /* ---------- WebSocket ---------- */
+  function setConn(on) {
+    connected = on;
+    el.conn.className = "conn" + (on ? " on" : "");
+    el.connText.textContent = on ? "已连接" : "未连接";
+    el.btnStart.disabled = !on || isRecording;
+  }
+  function connect() {
+    try { ws = new WebSocket(WS_URL); }
+    catch (e) { setTimeout(connect, 2000); return; }
+    ws.onopen = function () { setConn(true); };
+    ws.onclose = function () {
+      setConn(false);
+      ws = null;
+      setTimeout(connect, 2000);   // 自动重连
+    };
+    ws.onmessage = function (ev) {
+      let msg; try { msg = JSON.parse(ev.data); } catch (e) { return; }
+      if (msg.action === "started") {
+        isRecording = true;
+        durationMs = msg.duration;
+        setStatus("recording", "记录中");
+        el.btnStart.disabled = true;
+        el.btnStop.disabled = false;
+        el.btnReset.disabled = true;
+        renderCountdown(durationMs);
+        startTick();
+      } else if (msg.action === "stopped") {
+        isRecording = false;
+        stopTick();
+        setStatus("stopped", "已停止");
+        el.btnStart.disabled = !connected;
+        el.btnStop.disabled = true;
+        el.btnReset.disabled = false;
+        renderCountdown(0);
+        generateMarkdown();
+        toast(msg.auto ? "时间到，已自动生成并下载 Markdown ✿" : "已停止，已生成并下载 Markdown ✿");
+      } else if (msg.action === "reset") {
+        resetLocal();
+      } else if (msg.action === "connected") {
+        setConn(true);
+      } else {
+        // 按键事件
+        if (isRecording) applyKey(msg);
+      }
+    };
+    ws.onerror = function () { try { ws.close(); } catch (e) {} };
+  }
+
+  /* ---------- 主流程 ---------- */
+  function start() {
+    if (!connected || isRecording) return;
+    captured = "";
+    el.capture.value = "";
+    el.trail.innerHTML = "";
+    updateCharCount();
+    el.capture.disabled = false;
+    ws.send(JSON.stringify({ action: "start", duration: durationMs }));
+  }
+  function stop() {
+    if (!connected || !isRecording) return;
+    ws.send(JSON.stringify({ action: "stop" }));
+  }
+  function reset() {
+    if (!connected) return;
+    ws.send(JSON.stringify({ action: "reset" }));
+    resetLocal();
+  }
+  function resetLocal() {
+    stopTick();
+    isRecording = false;
+    captured = "";
+    el.capture.value = "";
+    el.trail.innerHTML = "";
+    el.capture.disabled = true;
+    updateCharCount();
+    setStatus("waiting", "等待中");
+    el.btnStart.disabled = !connected;
+    el.btnStop.disabled = true;
+    el.btnReset.disabled = true;
+    renderCountdown(durationMs);
+  }
+
+  el.btnStart.addEventListener("click", start);
+  el.btnStop.addEventListener("click", stop);
+  el.btnReset.addEventListener("click", reset);
+
+  renderCountdown(durationMs);
+  connect();
+})();
+</script>
+</body>
+</html>
