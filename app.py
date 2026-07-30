@@ -3,21 +3,20 @@
 """
 睡莲 · 全局键盘输入记录器（EXE 桌面版）
 - 原生 tkinter 窗口，莫奈《睡莲》柔和配色（雾蓝 / 淡紫 / 柔粉 / 灰绿）
-- 按钮交互：开始记录 / 停止 / 重置 / 打开保存目录 / 退出，点击有明确视觉反馈
-- 启动即全局捕获任意窗口按键，每 5 秒自动保存为 Markdown 到 recordings/
+- 启动即自动开始全局捕获任意窗口按键，每 5 秒自动保存为 Markdown 到 recordings/
+- 支持中文输入法（IME）捕获：拼音/五笔合成的中文也能记录
+- 按钮交互：停止 / 重置 / 打开保存目录 / 退出
 - 打包：venv/Scripts/pyinstaller.exe --noconsole --uac-admin --onefile --name keyboard-recorder app.py
 """
 import os
 import sys
-import threading
 import tkinter as tk
 from datetime import datetime
 from tkinter import filedialog
 
-from pynput import keyboard
+from capture import Recorder
 
 if getattr(sys, "frozen", False):
-    # 打包成 EXE 后，放到 exe 所在目录，recordings 才会生成在 exe 旁边
     BASE_DIR = os.path.dirname(os.path.abspath(sys.executable))
 else:
     BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -34,15 +33,12 @@ PANEL = "#f6f3f1"
 PANEL_EDGE = "#ffffff"
 
 # ===== 运行状态 =====
-buffer = ""
-buffer_lock = threading.Lock()
-recording = False
+rec = Recorder(on_key=lambda kind, value: app.after(0, lambda: ui_on_key(kind, value)))
 start_dt = None
 duration_ms = 0
 out_file = None
 autosave_job = None
 duration_job = None
-last_display_len = 0
 
 
 # =================== 背景渐变（印象派朦胧感） ===================
@@ -73,47 +69,10 @@ def make_bg(w, h):
     return img
 
 
-# =================== 按键解析（含回车 \r 过滤） ===================
-def format_key(key):
-    if hasattr(key, "char") and key.char is not None:
-        if key.char == "\r":
-            return None          # Windows Enter 会附带 \r，过滤掉
-        return ("char", key.char)
-    if key == keyboard.Key.enter:
-        return ("newline", None)
-    if key == keyboard.Key.space:
-        return ("char", " ")
-    if key == keyboard.Key.backspace:
-        return ("backspace", None)
-    if key == keyboard.Key.tab:
-        return ("char", "\t")
-    name = str(key).replace("Key.", "").lower()
-    return ("special", name)
-
-
-def on_press(key):
-    if not recording:
-        return
-    parsed = format_key(key)
-    if parsed is None:
-        return
-    kind, value = parsed
-    with buffer_lock:
-        global buffer
-        if kind == "char":
-            buffer += value
-        elif kind == "newline":
-            buffer += "\n"
-        elif kind == "backspace":
-            buffer = buffer[:-1]
-    # 回到主线程更新 UI
-    app.after(0, lambda: ui_on_key(kind, value, parsed[1] if kind == "special" else value))
-
-
 # =================== Markdown 生成与保存 ===================
 def build_markdown():
-    with buffer_lock:
-        text = buffer
+    with rec.lock:
+        text = rec.buffer
     cnt = len(text)
     elapsed = (datetime.now() - start_dt).total_seconds() if start_dt else 0
     if elapsed < 60:
@@ -146,18 +105,17 @@ def save_markdown():
 
 # =================== 录制控制 ===================
 def start_recording():
-    global recording, start_dt, out_file, last_display_len
+    global start_dt, out_file
     os.makedirs(REC_DIR, exist_ok=True)
-    recording = True
+    rec.recording = True
     start_dt = datetime.now()
-    last_display_len = 0
     out_file = os.path.join(REC_DIR, "keyboard-recording-" + start_dt.strftime("%Y%m%d-%H%M%S") + ".md")
     save_markdown()
     if duration_ms > 0:
         global duration_job
         duration_job = app.after(duration_ms, stop_recording)
     schedule_autosave()
-    set_status("记录中", "正在捕获任意窗口按键…")
+    set_status("记录中", "正在捕获任意窗口按键…（含中文输入法）")
     btn_start.set_state("disabled")
     btn_stop.set_state("normal")
     btn_reset.set_state("disabled")
@@ -169,16 +127,16 @@ def schedule_autosave():
 
 
 def autosave_tick():
-    if recording:
+    if rec.recording:
         save_markdown()
         schedule_autosave()
 
 
 def stop_recording(auto=False):
-    global recording, autosave_job, duration_job
-    if not recording:
+    global autosave_job, duration_job
+    if not rec.recording:
         return
-    recording = False
+    rec.recording = False
     if autosave_job:
         app.after_cancel(autosave_job)
         autosave_job = None
@@ -194,17 +152,15 @@ def stop_recording(auto=False):
 
 
 def reset_all():
-    global buffer, out_file, last_display_len
-    with buffer_lock:
-        buffer = ""
-    last_display_len = 0
+    rec.reset()
     out_file = None
     txt.delete("1.0", tk.END)
     for w in list(trail_frame.winfo_children()):
         w.destroy()
-    set_status("等待中", "等待开始")
+    set_status("已停止", "已清空，重新开始将自动记录")
     btn_reset.set_state("disabled")
     update_count()
+    toast("已清空缓冲区 ✿")
 
 
 # =================== UI 构件 ===================
@@ -237,15 +193,14 @@ def set_status(kind, text):
 
 
 def update_count():
-    with buffer_lock:
-        n = len(buffer)
+    with rec.lock:
+        n = len(rec.buffer)
     char_count.config(text=str(n))
 
 
-def ui_on_key(kind, value, label):
-    # 文本区
-    with buffer_lock:
-        text = buffer
+def ui_on_key(kind, value):
+    with rec.lock:
+        text = rec.buffer
     txt.config(state=tk.NORMAL)
     txt.delete("1.0", tk.END)
     txt.insert("1.0", text)
@@ -253,8 +208,11 @@ def ui_on_key(kind, value, label):
     txt.see(tk.END)
     update_count()
     # 最近按键轨迹
+    if kind == "text":
+        add_chip(value, True)
+        return
     if kind == "special":
-        chip_text = label if len(label) <= 10 else label[:10]
+        chip_text = value if len(value) <= 10 else value[:10]
         special = True
     elif kind == "newline":
         chip_text = "Enter ⏎"
@@ -283,7 +241,6 @@ def add_chip(text, special):
         padx=8, pady=3, relief="flat",
     )
     chip.pack(side="left", padx=3, pady=2)
-    # 限制数量
     kids = trail_frame.winfo_children()
     if len(kids) > 22:
         kids[0].destroy()
@@ -353,10 +310,10 @@ class MonetButton(tk.Frame):
 # 标题
 tk.Label(content, text="睡莲 · 全局键盘输入记录器", bg=PANEL, fg="#36404a",
          font=("Georgia", 22, "bold")).pack(pady=(16, 2))
-tk.Label(content, text="Monet Water Lilies — 捕获任意窗口按键 · 莫奈配色 · Markdown 存档",
+tk.Label(content, text="Monet Water Lilies — 捕获任意窗口按键 · 莫奈配色 · Markdown 存档 · 支持中文输入法",
          bg=PANEL, fg=INK_SOFT, font=("Segoe UI", 11)).pack(pady=(0, 10))
 
-# 时长按钮组
+# 时长按钮组（仅作"本次停止后下一轮"参考；当前为启动即记录）
 dur_frame = tk.Frame(content, bg=PANEL)
 dur_frame.pack(pady=4)
 dur_buttons = []
@@ -377,7 +334,7 @@ for ms, txt_lbl in [(0, "不限时"), (60000, "1 分钟"), (300000, "5 分钟"),
     b.pack(side="left", padx=5, pady=4)
     dur_buttons.append(b)
 
-# 操作按钮
+# 操作按钮（启动即记录，故"开始记录"默认禁用，"停止"可用）
 act_frame = tk.Frame(content, bg=PANEL)
 act_frame.pack(pady=10)
 btn_start = MonetButton(act_frame, "开始记录", GRAY_GREEN, "#bcd6bc", start_recording, width=110)
@@ -421,7 +378,7 @@ btn_open = MonetButton(bottom, "打开保存目录", "#b9a9cf", "#d0c2e0",
                        lambda: os.startfile(REC_DIR) if os.path.exists(REC_DIR) else None, width=130)
 btn_open.pack(side="left", padx=6)
 btn_exit = MonetButton(bottom, "退出", "#9fb0a8", "#bcd0c6",
-                       lambda: (stop_recording() if recording else None, app.destroy()), width=70)
+                       lambda: (stop_recording() if rec.recording else None, app.destroy()), width=70)
 btn_exit.pack(side="left", padx=8)
 
 # Toast
@@ -429,10 +386,10 @@ toast_label = tk.Label(app, text="", bg="#36404a", fg="#ffffff",
                        font=("Segoe UI", 12), padx=18, pady=8, relief="flat")
 toast_label.place_forget()
 
-# 全局键盘监听线程
-listener = keyboard.Listener(on_press=on_press)
-listener.daemon = True
-listener.start()
+# 全局键盘监听
+rec.start_capture()
 
-set_status("等待中", "等待开始")
+set_status("等待中", "正在准备…")
+# ===== 启动即自动开始记录 =====
+start_recording()
 app.mainloop()

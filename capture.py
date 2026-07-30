@@ -1,0 +1,154 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+全局键盘捕获核心（窗口版与托盘版共用）
+- 基于 pynput 的底层键盘钩子，捕获任意窗口的英文/数字/符号/代码
+- 额外接入 Windows IME 合成字符串 API（ImmGetCompositionStringW），
+  让中文（拼音/五笔等输入法）也能被记录，不再空白
+- 中文处理策略：输入法"组字中"时忽略原始字母键（避免把拼音也录进去），
+  仅在组字提交（commit）时把合成出的中文写入 buffer
+"""
+import ctypes
+import threading
+from ctypes import wintypes
+
+from pynput import keyboard
+
+# ===================== Win32 IME 相关 =====================
+GCS_COMPSTR = 0x0008    # 当前组字（正在输入、未提交）字符串
+GCS_RESULTSTR = 0x0800  # 已提交（刚上屏）的字符串
+
+_user32 = ctypes.windll.user32
+_imm32 = ctypes.windll.imm32
+
+_user32.GetForegroundWindow.restype = wintypes.HWND
+_user32.GetForegroundWindow.argtypes = []
+_imm32.ImmGetContext.restype = wintypes.HANDLE
+_imm32.ImmGetContext.argtypes = [wintypes.HWND]
+_imm32.ImmReleaseContext.restype = wintypes.BOOL
+_imm32.ImmReleaseContext.argtypes = [wintypes.HWND, wintypes.HANDLE]
+_imm32.ImmGetCompositionStringW.restype = ctypes.c_long
+_imm32.ImmGetCompositionStringW.argtypes = [
+    wintypes.HANDLE, wintypes.DWORD, ctypes.c_void_p, wintypes.DWORD
+]
+
+
+def _read_ime(himc, flag):
+    """读取 IME 合成字符串（flag=GCS_COMPSTR 或 GCS_RESULTSTR）。"""
+    size = _imm32.ImmGetCompositionStringW(himc, flag, None, 0)
+    if size <= 0:
+        return ""
+    buf = ctypes.create_unicode_buffer(size // 2 + 1)
+    _imm32.ImmGetCompositionStringW(himc, flag, buf, size)
+    return buf.value or ""
+
+
+def ime_strings():
+    """返回前台窗口的 (组字中字符串, 已提交字符串)。非中文环境返回 ('', '')。"""
+    hwnd = _user32.GetForegroundWindow()
+    if not hwnd:
+        return "", ""
+    himc = _imm32.ImmGetContext(hwnd)
+    if not himc:
+        return "", ""
+    try:
+        comp = _read_ime(himc, GCS_COMPSTR)
+        res = _read_ime(himc, GCS_RESULTSTR)
+        return comp, res
+    finally:
+        _imm32.ImmReleaseContext(hwnd, himc)
+
+
+class Recorder:
+    def __init__(self, on_key=None):
+        self.buffer = ""
+        self.lock = threading.Lock()
+        self.recording = False
+        self._last_res = ""
+        self._composing = False
+        self.on_key = on_key  # 回调(kind, value)，kind: char/newline/backspace/special/text
+        self._listener = None
+
+    # ---------- 对外控制 ----------
+    def start_capture(self):
+        """启动底层键盘钩子（只启一次）。"""
+        if self._listener is None:
+            self._listener = keyboard.Listener(on_press=self._on_press)
+            self._listener.daemon = True
+            self._listener.start()
+
+    def reset(self):
+        with self.lock:
+            self.buffer = ""
+        self._last_res = ""
+        self._composing = False
+
+    # ---------- 内部 ----------
+    @staticmethod
+    def _fmt(key):
+        if hasattr(key, "char") and key.char is not None:
+            if key.char == "\r":
+                return None  # Windows Enter 附带 \r，过滤掉
+            return ("char", key.char)
+        if key == keyboard.Key.enter:
+            return ("newline", None)
+        if key == keyboard.Key.space:
+            return ("char", " ")
+        if key == keyboard.Key.backspace:
+            return ("backspace", None)
+        if key == keyboard.Key.tab:
+            return ("char", "\t")
+        name = str(key).replace("Key.", "").lower()
+        return ("special", name)
+
+    def _on_press(self, key):
+        if not self.recording:
+            return
+
+        comp, res = ime_strings()
+
+        # 1) 输入法组字中：忽略原始字母/数字键，避免把拼音录进去
+        if comp:
+            if not self._composing:
+                self._last_res = ""  # 新一轮组字开始，忘记上一次结果（支持连续相同词）
+            self._composing = True
+            return
+
+        # 2) 组字刚结束（本次按键即提交键）：把合成出的中文写入
+        if self._composing:
+            self._composing = False
+            if res and res != self._last_res:
+                self._add_text(res)
+                self._last_res = res
+                return
+
+        # 3) 仍有已提交串（异常滞留）：变化时补录
+        if res and res != self._last_res:
+            self._add_text(res)
+            self._last_res = res
+            return
+
+        # 4) 普通（非中文）按键，按原逻辑处理
+        self._last_res = ""
+        parsed = self._fmt(key)
+        if parsed is None:
+            return
+        kind, value = parsed
+        self._add_kind(kind, value)
+
+    def _add_text(self, text):
+        with self.lock:
+            self.buffer += text
+        if self.on_key:
+            self.on_key("text", text)
+
+    def _add_kind(self, kind, value):
+        with self.lock:
+            if kind == "char":
+                self.buffer += value
+            elif kind == "newline":
+                self.buffer += "\n"
+            elif kind == "backspace":
+                self.buffer = self.buffer[:-1]
+        if self.on_key:
+            self.on_key(kind, value)

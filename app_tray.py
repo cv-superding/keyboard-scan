@@ -5,7 +5,8 @@
 - 启动后只在右下角系统托盘显示图标，不弹任何窗口
 - 右键菜单：开始记录 / 停止 / 重置 / 打开保存目录 / 退出
 - 托盘图标 tooltip 显示实时状态和字符数
-- 全局键盘捕获 + 每 5 秒自动保存 Markdown
+- 全局键盘捕获（含中文输入法 IME）+ 每 5 秒自动保存 Markdown
+- 启动即自动开始记录
 - 打包：pyinstaller --noconsole --uac-admin --onefile --name keyboard-recorder-tray app_tray.py
 """
 import os
@@ -14,7 +15,7 @@ import threading
 import time
 from datetime import datetime
 
-from pynput import keyboard
+from capture import Recorder
 
 # ===== 路径 =====
 if getattr(sys, "frozen", False):
@@ -30,11 +31,8 @@ SOFT_PINK = "#e9c9d6"
 GRAY_GREEN = "#aebfa9"
 
 # ===== 运行状态 =====
-buffer = ""
-buffer_lock = threading.Lock()
-recording = False
+rec = Recorder()
 start_dt = None
-duration_ms = 0
 out_file = None
 autosave_job = None
 duration_job = None
@@ -67,45 +65,10 @@ def make_icon():
     return img
 
 
-# =================== 按键解析（含 \r 过滤） ===================
-def format_key(key):
-    if hasattr(key, "char") and key.char is not None:
-        if key.char == "\r":
-            return None
-        return ("char", key.char)
-    if key == keyboard.Key.enter:
-        return ("newline", None)
-    if key == keyboard.Key.space:
-        return ("char", " ")
-    if key == keyboard.Key.backspace:
-        return ("backspace", None)
-    if key == keyboard.Key.tab:
-        return ("char", "\t")
-    name = str(key).replace("Key.", "").lower()
-    return ("special", name)
-
-
-def on_press(key):
-    if not recording:
-        return
-    parsed = format_key(key)
-    if parsed is None:
-        return
-    kind, value = parsed
-    with buffer_lock:
-        global buffer
-        if kind == "char":
-            buffer += value
-        elif kind == "newline":
-            buffer += "\n"
-        elif kind == "backspace":
-            buffer = buffer[:-1]
-
-
 # =================== Markdown 保存 ===================
 def build_markdown():
-    with buffer_lock:
-        text = buffer
+    with rec.lock:
+        text = rec.buffer
     cnt = len(text)
     elapsed = (datetime.now() - start_dt).total_seconds() if start_dt else 0
     if elapsed < 60:
@@ -138,9 +101,9 @@ def save_markdown():
 
 # =================== 录制控制 ===================
 def start_recording():
-    global recording, start_dt, out_file
+    global start_dt, out_file
     os.makedirs(REC_DIR, exist_ok=True)
-    recording = True
+    rec.recording = True
     start_dt = datetime.now()
     out_file = os.path.join(
         REC_DIR,
@@ -159,26 +122,25 @@ def schedule_autosave():
 
 def autosave_tick():
     global autosave_job
-    if recording and autosave_job:
+    if rec.recording and autosave_job:
         save_markdown()
         update_tooltip()
         schedule_autosave()
 
 
 def stop_recording(auto=False):
-    global recording, autosave_job
-    if not recording:
+    global autosave_job
+    if not rec.recording:
         return
-    recording = False
+    rec.recording = False
     autosave_job = False
     save_markdown()
     update_tooltip()
 
 
 def reset_all():
-    global buffer, out_file
-    with buffer_lock:
-        buffer = ""
+    global out_file
+    rec.reset()
     out_file = None
     update_tooltip()
 
@@ -188,9 +150,9 @@ icon = None  # pystray.Icon 实例
 
 
 def get_status_text():
-    with buffer_lock:
-        n = len(buffer)
-    if recording:
+    with rec.lock:
+        n = len(rec.buffer)
+    if rec.recording:
         elapsed = int((datetime.now() - start_dt).total_seconds()) if start_dt else 0
         m, s = divmod(elapsed, 60)
         dur = f"{m}:{s:02d}" if m > 0 else f"{s}秒"
@@ -266,14 +228,14 @@ def run_tray():
 
 # =================== 启动 ===================
 if __name__ == "__main__":
-    # 隐藏控制台窗口（仅对非 frozen 模式有效；PyInstaller --noconsole 已处理）
     import ctypes
     ctypes.windll.user32.ShowWindow(ctypes.windll.kernel32.GetConsoleWindow(), 0)
 
-    # 启动全局键盘监听
-    listener = keyboard.Listener(on_press=on_press)
-    listener.daemon = True
-    listener.start()
+    # 启动全局键盘监听（含中文 IME 捕获）
+    rec.start_capture()
+
+    # 启动即自动开始记录
+    start_recording()
 
     # 进入托盘主循环
     run_tray()
