@@ -233,7 +233,7 @@ def run_tray():
     global icon
     image = make_icon()
 
-    from pystray import Menu, MenuItem
+    from pystray import Icon, Menu, MenuItem
 
     menu = Menu(
         MenuItem("▶ 开始记录", menu_start),
@@ -245,7 +245,7 @@ def run_tray():
         MenuItem("✕ 退出", menu_exit),
     )
 
-    icon = pystray.Icon(
+    icon = Icon(
         name="keyboard-recorder",
         icon=image,
         title="睡莲 · 键盘记录器\n○ 等待中",
