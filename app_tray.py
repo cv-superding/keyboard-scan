@@ -35,7 +35,6 @@ rec = Recorder()
 start_dt = None
 out_file = None
 autosave_job = None
-duration_job = None
 
 
 # =================== 生成莫奈风格托盘图标 ===================
@@ -85,7 +84,8 @@ def build_markdown():
         f"| 已用时长 | {dur} |\n"
         f"| 字符数 | {cnt} |\n\n"
         "## 输入内容\n\n"
-        f"```text\n{text}\n```\n"
+        # 用 4 个反引号围栏：录制内容里出现 ``` 时不会截断代码块
+        f"````text\n{text}\n````\n"
     )
 
 
@@ -102,6 +102,10 @@ def save_markdown():
 # =================== 录制控制 ===================
 def start_recording():
     global start_dt, out_file
+    # 托盘菜单项不会禁用：录制中重复点击「开始记录」直接忽略，
+    # 否则会叠加出多条并行 autosave 定时器链
+    if rec.recording:
+        return
     os.makedirs(REC_DIR, exist_ok=True)
     rec.recording = True
     start_dt = datetime.now()

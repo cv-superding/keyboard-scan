@@ -32,10 +32,13 @@
 ```bash
 # 1. 创建虚拟环境并安装依赖
 python -m venv venv
-venv\Scripts\pip install pynput websockets pillow
+venv\Scripts\pip install pynput websockets pillow pystray
 
 # 2. 运行 GUI 程序
 venv\Scripts\python app.py
+
+# 或运行系统托盘版（无窗口，仅托盘图标）
+venv\Scripts\python app_tray.py
 
 # 或运行无界面后台版（纯命令行）
 venv\Scripts\python server.py              # 不限时时长
@@ -48,8 +51,11 @@ venv\Scripts\python server.py --save-interval 5  # 每 5 秒存盘
 ```
 keyboard-scan/
 ├── app.py                    # GUI 桌面程序源码（tkinter + Pillow）
+├── app_tray.py               # 系统托盘版（pystray，无主窗口）
+├── capture.py                # 全局键盘捕获核心（pynput + IME 中文，窗口版与托盘版共用）
 ├── server.py                 # 无界面后台服务（pynput + WebSocket + HTTP）
 ├── keyboard-recorder.html    # Web 前端界面（可选，配合 server.py 使用）
+├── LICENSE                   # MIT 许可证
 ├── dist/
 │   └── keyboard-recorder.exe # 打包好的单文件 EXE
 └── README.md

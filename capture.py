@@ -89,6 +89,10 @@ class Recorder:
         if hasattr(key, "char") and key.char is not None:
             if key.char == "\r":
                 return None  # Windows Enter 附带 \r，过滤掉
+            if key.char == "\t":
+                return ("char", "\t")
+            if ord(key.char) < 32 or ord(key.char) == 127:
+                return None  # Ctrl+字母等控制字符不入正文（避免乱码）
             return ("char", key.char)
         if key == keyboard.Key.enter:
             return ("newline", None)

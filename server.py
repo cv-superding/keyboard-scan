@@ -35,7 +35,8 @@ buffer = ""                 # 已捕获的文本内容
 buffer_lock = threading.Lock()
 recording = False
 start_dt = None
-duration_ms = 0
+duration_ms = 0             # 命令行 --duration 指定的默认时长
+cur_duration_ms = 0         # 本轮录制实际使用的时长（前端指定的优先）
 save_interval = 5
 auto_stop_handle = None
 out_file = None             # 当前录制对应的 Markdown 文件路径
@@ -54,10 +55,14 @@ def fmt_duration(sec):
 def format_key(key):
     """pynput 的 key 对象 -> 消息字典。"""
     if hasattr(key, "char") and key.char is not None:
-        # Windows 下 Enter 会产生 char='\r'，必须过滤掉，否则写入文件变成乱码
         ch = key.char
+        # Windows 下 Enter 会产生 char='\r'，必须过滤掉，否则写入文件变成乱码
         if ch == "\r":
             return None          # Enter 的换行由 Key.enter 单独处理
+        if ch == "\t":
+            return {"kind": "char", "value": "\t"}
+        if ord(ch) < 32 or ord(ch) == 127:
+            return None          # Ctrl+字母等控制字符不入正文（避免乱码）
         return {"kind": "char", "value": ch}
     if key == keyboard.Key.enter:
         return {"kind": "newline"}
@@ -114,7 +119,8 @@ def build_markdown():
         "| 已用时长 | " + fmt_duration(elapsed) + " |\n"
         "| 字符数 | " + str(cnt) + " |\n\n"
         "## 输入内容\n\n"
-        "```text\n" + text + "\n```\n"
+        # 用 4 个反引号围栏：录制内容里出现 ``` 时不会截断代码块
+        "````text\n" + text + "\n````\n"
     )
     return md
 
@@ -142,18 +148,25 @@ async def do_stop(auto):
     await broadcast({"action": "stopped", "auto": bool(auto)})
 
 
-def start_recording():
-    global recording, start_dt, out_file
+def start_recording(duration_override=None):
+    global recording, start_dt, out_file, cur_duration_ms, auto_stop_handle
     os.makedirs(REC_DIR, exist_ok=True)
     recording = True
     start_dt = datetime.now()
     out_file = os.path.join(REC_DIR, "keyboard-recording-" + start_dt.strftime("%Y%m%d-%H%M%S") + ".md")
+    # 前端指定的时长优先；未指定（如启动即录制）时用命令行 --duration
+    if duration_override is None:
+        cur_duration_ms = duration_ms
+    else:
+        try:
+            cur_duration_ms = max(0, int(duration_override))
+        except (TypeError, ValueError):
+            cur_duration_ms = duration_ms
     save_markdown()
-    if duration_ms > 0:
+    if cur_duration_ms > 0:
         def _cb():
             asyncio.ensure_future(do_stop(auto=True))
-        global auto_stop_handle
-        auto_stop_handle = loop.call_later(duration_ms / 1000.0, _cb)
+        auto_stop_handle = loop.call_later(cur_duration_ms / 1000.0, _cb)
     print(f"[录制] 已开始，自动保存到：\n  {out_file}")
 
 
@@ -171,7 +184,7 @@ async def ws_handler(ws):
     try:
         await ws.send(json.dumps({"action": "connected"}))
         if recording:
-            await ws.send(json.dumps({"action": "started", "duration": duration_ms}))
+            await ws.send(json.dumps({"action": "started", "duration": cur_duration_ms}))
         async for raw in ws:
             try:
                 cmd = json.loads(raw)
@@ -180,13 +193,17 @@ async def ws_handler(ws):
             action = cmd.get("action")
             if action == "start":
                 if not recording:
-                    start_recording()
-                await ws.send(json.dumps({"action": "started", "duration": duration_ms}))
+                    start_recording(cmd.get("duration"))
+                await ws.send(json.dumps({"action": "started", "duration": cur_duration_ms}))
             elif action == "stop":
                 await do_stop(auto=False)
             elif action == "reset":
-                reset_buffer()
-                await ws.send(json.dumps({"action": "reset"}))
+                # 录制中不允许 reset（与前端按钮状态一致），
+                # 否则前端显示"等待中"而后端仍在录制，状态错乱
+                if not recording:
+                    reset_buffer()
+                    # 广播给所有已连接客户端，保证多端状态一致
+                    await broadcast({"action": "reset"})
     except Exception:
         pass
     finally:

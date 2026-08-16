@@ -89,7 +89,8 @@ def build_markdown():
         f"| 已用时长 | {dur} |\n"
         f"| 字符数 | {cnt} |\n\n"
         "## 输入内容\n\n"
-        f"```text\n{text}\n```\n"
+        # 用 4 个反引号围栏：录制内容里出现 ``` 时不会截断代码块
+        f"````text\n{text}\n````\n"
     )
 
 
@@ -113,7 +114,7 @@ def start_recording():
     save_markdown()
     if duration_ms > 0:
         global duration_job
-        duration_job = app.after(duration_ms, stop_recording)
+        duration_job = app.after(duration_ms, lambda: stop_recording(auto=True))
     schedule_autosave()
     set_status("记录中", "正在捕获任意窗口按键…（含中文输入法）")
     btn_start.set_state("disabled")
@@ -152,6 +153,7 @@ def stop_recording(auto=False):
 
 
 def reset_all():
+    global out_file
     rec.reset()
     out_file = None
     txt.delete("1.0", tk.END)

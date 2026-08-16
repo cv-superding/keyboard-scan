@@ -324,7 +324,8 @@
       "| 记录时长 | " + durationText() + " |\n" +
       "| 字符数 | " + cnt + " |\n\n" +
       "## 输入内容\n\n" +
-      "```text\n" + captured + "\n```\n";
+      // 4 个反引号围栏：录制内容里出现 ``` 时不会截断代码块
+      "````text\n" + captured + "\n````\n";
     const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
