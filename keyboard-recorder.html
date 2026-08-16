@@ -83,6 +83,7 @@
   .btn:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
   .btn-start { background: linear-gradient(135deg, #8aa786, var(--gray-green)); }
   .btn-stop  { background: linear-gradient(135deg, #d99aa9, var(--soft-pink)); color:#5a2f3a; }
+  .btn-pause { background: linear-gradient(135deg, #b3a4c6, var(--light-purple)); }
   .btn-reset { background: linear-gradient(135deg, var(--misty-deep), var(--misty-blue)); }
 
   .status-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
@@ -94,6 +95,7 @@
   .dot { width: 10px; height: 10px; border-radius: 50%; background: #b9b9c4; }
   .pill.waiting  .dot { background: #b9b9c4; }
   .pill.recording .dot { background: #e07a8d; animation: pulse 1.1s infinite; }
+  .pill.paused   .dot { background: #d9b84a; }
   .pill.stopped  .dot { background: var(--misty-deep); }
   @keyframes pulse { 0%,100%{ box-shadow:0 0 0 0 rgba(224,122,141,.5);} 50%{ box-shadow:0 0 0 7px rgba(224,122,141,0);} }
 
@@ -130,6 +132,13 @@
   }
   .capture:disabled { color: #6b6b78; }
   .capture::placeholder { color: #9aa0ab; }
+  .search-box { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .search-box input {
+    flex: 0 0 240px; font-family: inherit;
+    border: 1.5px solid rgba(174,191,169,0.8); background: rgba(255,255,255,0.7);
+    color: var(--ink); border-radius: 10px; padding: 8px 10px; font-size: 14px;
+  }
+  .search-info { font-size: 12.5px; color: var(--ink-soft); }
   .hint { font-size: 12.5px; color: var(--ink-soft); margin-top: 10px; }
   .toast {
     position: fixed; left: 50%; bottom: 30px; transform: translateX(-50%) translateY(20px);
@@ -164,6 +173,7 @@
     </div>
     <div class="actions">
       <button class="btn btn-start" id="btnStart" disabled>开始记录</button>
+      <button class="btn btn-pause" id="btnPause" disabled>暂停</button>
       <button class="btn btn-stop"  id="btnStop" disabled>停止</button>
       <button class="btn btn-reset" id="btnReset" disabled>重置</button>
     </div>
@@ -177,6 +187,7 @@
       <span class="pill waiting" id="statusPill"><span class="dot"></span><span id="statusText">等待中</span></span>
       <div class="stat">
         <div>倒计时 <span class="countdown" id="countdown">不限时</span></div>
+        <div>已用 <span class="countdown" id="elapsed">0:00</span> · 速度 <b id="wpm">0</b> WPM</div>
         <div>已记录字符：<b id="charCount">0</b></div>
       </div>
     </div>
@@ -186,6 +197,12 @@
 
   <section class="card">
     <h2>输入内容（实时显示）</h2>
+    <div class="search-box">
+      <input type="text" id="searchBox" placeholder="在已捕获内容中查找…" />
+      <button class="seg-btn" id="btnSearch">查找</button>
+      <button class="seg-btn" id="btnCopy">复制全部</button>
+      <span class="search-info" id="searchInfo"></span>
+    </div>
     <textarea class="capture" id="capture" placeholder="等待记录开始…（后端将推送全局按键）" disabled></textarea>
   </section>
 </div>
@@ -201,23 +218,31 @@
     customNum:  document.getElementById("customNum"),
     customUnit: document.getElementById("customUnit"),
     btnStart:   document.getElementById("btnStart"),
+    btnPause:   document.getElementById("btnPause"),
     btnStop:    document.getElementById("btnStop"),
     btnReset:   document.getElementById("btnReset"),
     statusPill: document.getElementById("statusPill"),
     statusText: document.getElementById("statusText"),
     countdown:  document.getElementById("countdown"),
+    elapsed:    document.getElementById("elapsed"),
+    wpm:        document.getElementById("wpm"),
     charCount:  document.getElementById("charCount"),
     trail:      document.getElementById("trail"),
     capture:    document.getElementById("capture"),
     toast:      document.getElementById("toast"),
     conn:       document.getElementById("conn"),
     connText:   document.getElementById("connText"),
+    searchBox:  document.getElementById("searchBox"),
+    btnSearch:  document.getElementById("btnSearch"),
+    btnCopy:    document.getElementById("btnCopy"),
+    searchInfo: document.getElementById("searchInfo"),
   };
 
   const WS_URL = "ws://127.0.0.1:8765";
   let ws = null;
   let connected = false;
   let isRecording = false;
+  let paused = false;
   let durationMs = 0;          // 0 = 不限时
   let startTs = 0;
   let tickId = null;
@@ -276,6 +301,10 @@
       captured += msg.value;
       const label = msg.value === " " ? "Space" : (msg.value === "\t" ? "Tab ⇥" : msg.value);
       pushTrail(label, msg.value === " " || msg.value === "\t");
+    } else if (msg.kind === "text") {
+      // 输入法上屏的整段中文（服务端统一内核推来）
+      captured += msg.value;
+      pushTrail(msg.value.length > 8 ? msg.value.slice(0, 8) + "…" : msg.value, true);
     } else if (msg.kind === "newline") {
       captured += "\n";
       pushTrail("Enter ⏎", true);
@@ -289,14 +318,16 @@
     updateCharCount();
   }
 
-  /* ---------- 倒计时（仅作显示，停止由后端权威下发） ---------- */
+  /* ---------- 计时 / 实时速度（停止仍由后端权威下发） ---------- */
   function startTick() {
     startTs = Date.now();
+    stopTick();
     tickId = setInterval(function () {
-      if (durationMs > 0) {
-        const remain = durationMs - (Date.now() - startTs);
-        renderCountdown(remain);
-      }
+      const elapsedMs = Date.now() - startTs;
+      el.elapsed.textContent = fmt(elapsedMs);
+      const mins = elapsedMs / 60000;
+      el.wpm.textContent = mins > 0.05 ? Math.round((captured.length / 5) / mins) : 0;
+      if (durationMs > 0) renderCountdown(durationMs - elapsedMs);
     }, 200);
   }
   function stopTick() { clearInterval(tickId); tickId = null; }
@@ -357,18 +388,26 @@
       let msg; try { msg = JSON.parse(ev.data); } catch (e) { return; }
       if (msg.action === "started") {
         isRecording = true;
+        setPausedUI(false);
         durationMs = msg.duration;
         setStatus("recording", "记录中");
         el.btnStart.disabled = true;
+        el.btnPause.disabled = false;
         el.btnStop.disabled = false;
         el.btnReset.disabled = true;
         renderCountdown(durationMs);
         startTick();
+      } else if (msg.action === "paused") {
+        setPausedUI(true);
+      } else if (msg.action === "resumed") {
+        setPausedUI(false);
       } else if (msg.action === "stopped") {
         isRecording = false;
+        setPausedUI(false);
         stopTick();
         setStatus("stopped", "已停止");
         el.btnStart.disabled = !connected;
+        el.btnPause.disabled = true;
         el.btnStop.disabled = true;
         el.btnReset.disabled = false;
         renderCountdown(0);
@@ -387,18 +426,29 @@
   }
 
   /* ---------- 主流程 ---------- */
+  function setPausedUI(on) {
+    paused = on;
+    el.btnPause.textContent = on ? "继续" : "暂停";
+    if (isRecording) setStatus(on ? "paused" : "recording", on ? "已暂停" : "记录中");
+  }
   function start() {
     if (!connected || isRecording) return;
     captured = "";
     el.capture.value = "";
     el.trail.innerHTML = "";
+    el.searchInfo.textContent = "";
     updateCharCount();
     el.capture.disabled = false;
+    setPausedUI(false);
     ws.send(JSON.stringify({ action: "start", duration: durationMs }));
   }
   function stop() {
     if (!connected || !isRecording) return;
     ws.send(JSON.stringify({ action: "stop" }));
+  }
+  function togglePause() {
+    if (!connected || !isRecording) return;
+    ws.send(JSON.stringify({ action: "pause" }));
   }
   function reset() {
     if (!connected) return;
@@ -408,21 +458,61 @@
   function resetLocal() {
     stopTick();
     isRecording = false;
+    paused = false;
+    el.btnPause.textContent = "暂停";
     captured = "";
     el.capture.value = "";
     el.trail.innerHTML = "";
+    el.searchInfo.textContent = "";
     el.capture.disabled = true;
     updateCharCount();
+    el.wpm.textContent = "0";
+    el.elapsed.textContent = "0:00";
     setStatus("waiting", "等待中");
     el.btnStart.disabled = !connected;
+    el.btnPause.disabled = true;
     el.btnStop.disabled = true;
     el.btnReset.disabled = true;
     renderCountdown(durationMs);
   }
 
+  /* ---------- 查找 / 复制 ---------- */
+  function doSearch() {
+    const q = el.searchBox.value;
+    el.searchInfo.textContent = "";
+    if (!q || !captured) { el.searchInfo.textContent = captured ? "没有可查找的内容" : ""; return; }
+    const idx = captured.indexOf(q);
+    if (idx < 0) { el.searchInfo.textContent = "未找到"; return; }
+    const line = captured.substring(0, idx).split("\n").length;  // 第几行（1 起）
+    el.capture.disabled = false;
+    el.capture.focus();
+    el.capture.setSelectionRange(idx, idx + q.length);
+    // 滚动到目标行附近（行高 = 15px 字号 × 1.7 行距 ≈ 25.5px）
+    el.capture.scrollTop = Math.max(0, (line - 1) * 25.5 - el.capture.clientHeight / 2);
+    el.searchInfo.textContent = "第 " + line + " 行";
+  }
+  function copyAll() {
+    if (!captured) { toast("还没有可复制的内容 ✿"); return; }
+    const done = () => toast("已复制 " + captured.length + " 字符 ✿");
+    const fallback = function () {
+      el.capture.disabled = false;
+      el.capture.select();
+      try { document.execCommand("copy"); done(); } catch (e) { toast("复制失败，请手动选择复制"); }
+      if (!isRecording) el.capture.disabled = true;
+      else el.capture.setSelectionRange(captured.length, captured.length);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(captured).then(done, fallback);
+    } else fallback();
+  }
+
   el.btnStart.addEventListener("click", start);
+  el.btnPause.addEventListener("click", togglePause);
   el.btnStop.addEventListener("click", stop);
   el.btnReset.addEventListener("click", reset);
+  el.btnSearch.addEventListener("click", doSearch);
+  el.btnCopy.addEventListener("click", copyAll);
+  el.searchBox.addEventListener("keydown", function (e) { if (e.key === "Enter") doSearch(); });
 
   renderCountdown(durationMs);
   connect();

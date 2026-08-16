@@ -3,8 +3,12 @@
 """
 睡莲 · 全局键盘输入记录器（后台自动保存版）
 - 启动即自动开始全局键盘捕获（无需打开网页、无需点击开始）
-- 按间隔自动把输入保存为 Markdown 到 recordings/ 目录，Ctrl+C 退出时再保存一次
-- 仍可选开 http://127.0.0.1:8000 看实时界面（非必须）
+- 捕获内核统一使用 capture.Recorder：与窗口版一致，
+  支持中文输入法（IME）上屏记录、控制字符过滤、打字统计
+- 支持暂停/继续（暂停期间不捕获，Web 界面同步状态）
+- 按间隔自动把输入保存为 Markdown（含打字统计）+ 纯文本 TXT 到 recordings/ 目录，
+  Ctrl+C 退出时再保存一次
+- 仍可选开 http://127.0.0.1:8000 看实时界面（非必须，仅暴露前端页面）
 
 运行：
   venv/Scripts/python.exe server.py                 # 不限时，后台一直记录
@@ -21,18 +25,19 @@ import time
 from datetime import datetime
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 
-from pynput import keyboard
 from websockets.asyncio.server import serve
+
+from capture import Recorder, stats_markdown
 
 PORT_WS = 8765
 PORT_HTTP = 8000
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 HTML_FILE = os.path.join(BASE_DIR, "keyboard-recorder.html")
+HTML_NAME = os.path.basename(HTML_FILE)
 REC_DIR = os.path.join(BASE_DIR, "recordings")
 
 # ---- 运行时状态 ----
-buffer = ""                 # 已捕获的文本内容
-buffer_lock = threading.Lock()
+rec = Recorder()             # 统一捕获内核（缓冲 / 统计 / 暂停都在这里）
 recording = False
 start_dt = None
 duration_ms = 0             # 命令行 --duration 指定的默认时长
@@ -52,51 +57,14 @@ def fmt_duration(sec):
     return f"{m} 分钟" if s == 0 else f"{m} 分 {s} 秒"
 
 
-def format_key(key):
-    """pynput 的 key 对象 -> 消息字典。"""
-    if hasattr(key, "char") and key.char is not None:
-        ch = key.char
-        # Windows 下 Enter 会产生 char='\r'，必须过滤掉，否则写入文件变成乱码
-        if ch == "\r":
-            return None          # Enter 的换行由 Key.enter 单独处理
-        if ch == "\t":
-            return {"kind": "char", "value": "\t"}
-        if ord(ch) < 32 or ord(ch) == 127:
-            return None          # Ctrl+字母等控制字符不入正文（避免乱码）
-        return {"kind": "char", "value": ch}
-    if key == keyboard.Key.enter:
-        return {"kind": "newline"}
-    if key == keyboard.Key.space:
-        return {"kind": "char", "value": " "}
-    if key == keyboard.Key.backspace:
-        return {"kind": "backspace"}
-    if key == keyboard.Key.tab:
-        return {"kind": "char", "value": "\t"}
-    name = str(key).replace("Key.", "").lower()
-    return {"kind": "special", "value": name}
-
-
-def append_key(msg):
-    """把按键追加到文本缓冲（仅文本类按键，特殊修饰键不入正文）。"""
-    global buffer
-    with buffer_lock:
-        if msg["kind"] == "char":
-            buffer += msg["value"]
-        elif msg["kind"] == "newline":
-            buffer += "\n"
-        elif msg["kind"] == "backspace":
-            buffer = buffer[:-1]
-
-
-def on_press(key):
-    if not recording:
+def _on_key(kind, value):
+    """pynput 线程回调：把按键事件转发给所有 WebSocket 客户端。"""
+    if loop is None or not CLIENTS:
         return
-    msg = format_key(key)
-    if msg is None:            # 被过滤的按键（如 Windows Enter 的 \r）
-        return
-    append_key(msg)
-    if loop is not None:
-        asyncio.run_coroutine_threadsafe(broadcast(msg), loop)
+    msg = {"kind": kind}
+    if value is not None:
+        msg["value"] = value
+    asyncio.run_coroutine_threadsafe(broadcast(msg), loop)
 
 
 async def broadcast(msg):
@@ -106,8 +74,9 @@ async def broadcast(msg):
 
 
 def build_markdown():
-    with buffer_lock:
-        text = buffer
+    with rec.lock:
+        text = rec.buffer
+    stats = rec.stats_snapshot()
     cnt = len(text)
     elapsed = (datetime.now() - start_dt).total_seconds() if start_dt else 0
     md = (
@@ -117,8 +86,9 @@ def build_markdown():
         "| --- | --- |\n"
         "| 记录开始 | " + (start_dt.strftime("%Y-%m-%d %H:%M:%S") if start_dt else "-") + " |\n"
         "| 已用时长 | " + fmt_duration(elapsed) + " |\n"
-        "| 字符数 | " + str(cnt) + " |\n\n"
-        "## 输入内容\n\n"
+        "| 字符数 | " + str(cnt) + " |\n" +
+        stats_markdown(stats, elapsed) +
+        "\n## 输入内容\n\n"
         # 用 4 个反引号围栏：录制内容里出现 ``` 时不会截断代码块
         "````text\n" + text + "\n````\n"
     )
@@ -129,17 +99,25 @@ def save_markdown():
     if not out_file:
         return
     try:
-        with open(out_file, "w", encoding="utf-8") as f:
+        with open(out_file, "w", encoding="utf-8", newline="\n") as f:
             f.write(build_markdown())
+        # 同步导出纯文本（只含正文，方便二次处理）
+        txt_path = os.path.splitext(out_file)[0] + ".txt"
+        with rec.lock:
+            text = rec.buffer
+        with open(txt_path, "w", encoding="utf-8", newline="\n") as f:
+            f.write(text)
     except Exception as e:
         print(f"[警告] 保存失败: {e}")
 
 
 async def do_stop(auto):
-    global recording, auto_stop_handle
+    global recording
     if not recording:
         return
     recording = False
+    rec.recording = False
+    rec.paused = False
     if auto_stop_handle is not None:
         auto_stop_handle.cancel()
         auto_stop_handle = None
@@ -151,7 +129,10 @@ async def do_stop(auto):
 def start_recording(duration_override=None):
     global recording, start_dt, out_file, cur_duration_ms, auto_stop_handle
     os.makedirs(REC_DIR, exist_ok=True)
+    # 每轮独立会话：清空上一轮的缓冲与统计
+    rec.reset()
     recording = True
+    rec.recording = True
     start_dt = datetime.now()
     out_file = os.path.join(REC_DIR, "keyboard-recording-" + start_dt.strftime("%Y%m%d-%H%M%S") + ".md")
     # 前端指定的时长优先；未指定（如启动即录制）时用命令行 --duration
@@ -171,9 +152,8 @@ def start_recording(duration_override=None):
 
 
 def reset_buffer():
-    global buffer, start_dt, out_file
-    with buffer_lock:
-        buffer = ""
+    global start_dt, out_file
+    rec.reset()
     start_dt = datetime.now()
     out_file = os.path.join(REC_DIR, "keyboard-recording-" + start_dt.strftime("%Y%m%d-%H%M%S") + ".md")
     save_markdown()
@@ -185,6 +165,8 @@ async def ws_handler(ws):
         await ws.send(json.dumps({"action": "connected"}))
         if recording:
             await ws.send(json.dumps({"action": "started", "duration": cur_duration_ms}))
+            if rec.paused:
+                await ws.send(json.dumps({"action": "paused"}))
         async for raw in ws:
             try:
                 cmd = json.loads(raw)
@@ -197,6 +179,11 @@ async def ws_handler(ws):
                 await ws.send(json.dumps({"action": "started", "duration": cur_duration_ms}))
             elif action == "stop":
                 await do_stop(auto=False)
+            elif action == "pause":
+                # 切换暂停/继续；暂停期间内核不捕获按键
+                if recording:
+                    rec.paused = not rec.paused
+                    await broadcast({"action": "paused" if rec.paused else "resumed"})
             elif action == "reset":
                 # 录制中不允许 reset（与前端按钮状态一致），
                 # 否则前端显示"等待中"而后端仍在录制，状态错乱
@@ -224,8 +211,12 @@ class Handler(SimpleHTTPRequestHandler):
         super().__init__(*a, directory=BASE_DIR, **k)
 
     def do_GET(self):
+        # 只提供前端页面，不暴露 recordings/ 等目录下的其他文件
         if self.path in ("/", "/index.html"):
-            self.path = "/" + os.path.basename(HTML_FILE)
+            self.path = "/" + HTML_NAME
+        elif self.path != "/" + HTML_NAME:
+            self.send_error(404, "File Not Found")
+            return
         return super().do_GET()
 
     def log_message(self, *a, **k):
@@ -237,12 +228,11 @@ def start_http():
 
 
 async def main():
-    global loop, duration_ms, save_interval
+    global loop
     loop = asyncio.get_running_loop()
 
-    listener = keyboard.Listener(on_press=on_press)
-    listener.daemon = True
-    listener.start()
+    rec.on_key = _on_key
+    rec.start_capture()
 
     threading.Thread(target=start_http, daemon=True).start()
     threading.Thread(target=autosave_thread, daemon=True).start()

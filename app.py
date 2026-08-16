@@ -14,7 +14,7 @@ import tkinter as tk
 from datetime import datetime
 from tkinter import filedialog
 
-from capture import Recorder
+from capture import Recorder, stats_markdown
 
 if getattr(sys, "frozen", False):
     BASE_DIR = os.path.dirname(os.path.abspath(sys.executable))
@@ -73,6 +73,7 @@ def make_bg(w, h):
 def build_markdown():
     with rec.lock:
         text = rec.buffer
+    stats = rec.stats_snapshot()
     cnt = len(text)
     elapsed = (datetime.now() - start_dt).total_seconds() if start_dt else 0
     if elapsed < 60:
@@ -87,8 +88,9 @@ def build_markdown():
         "| --- | --- |\n"
         f"| 记录开始 | {start_dt.strftime('%Y-%m-%d %H:%M:%S') if start_dt else '-'} |\n"
         f"| 已用时长 | {dur} |\n"
-        f"| 字符数 | {cnt} |\n\n"
-        "## 输入内容\n\n"
+        f"| 字符数 | {cnt} |\n" +
+        stats_markdown(stats, elapsed) +
+        "\n## 输入内容\n\n"
         # 用 4 个反引号围栏：录制内容里出现 ``` 时不会截断代码块
         f"````text\n{text}\n````\n"
     )
@@ -100,6 +102,11 @@ def save_markdown():
     try:
         with open(out_file, "w", encoding="utf-8", newline="\n") as f:
             f.write(build_markdown())
+        # 同步导出纯文本（只含正文，方便二次处理）
+        with rec.lock:
+            text = rec.buffer
+        with open(os.path.splitext(out_file)[0] + ".txt", "w", encoding="utf-8", newline="\n") as f:
+            f.write(text)
     except Exception as e:
         app.after(0, lambda: set_status("等待中", f"保存失败：{e}"))
 
@@ -108,6 +115,8 @@ def save_markdown():
 def start_recording():
     global start_dt, out_file
     os.makedirs(REC_DIR, exist_ok=True)
+    # 每轮独立会话：清空上一轮的缓冲与统计
+    rec.reset()
     rec.recording = True
     start_dt = datetime.now()
     out_file = os.path.join(REC_DIR, "keyboard-recording-" + start_dt.strftime("%Y%m%d-%H%M%S") + ".md")
@@ -119,6 +128,8 @@ def start_recording():
     set_status("记录中", "正在捕获任意窗口按键…（含中文输入法）")
     btn_start.set_state("disabled")
     btn_stop.set_state("normal")
+    btn_pause.set_state("normal")
+    btn_pause.set_text("暂停")
     btn_reset.set_state("disabled")
 
 
@@ -138,6 +149,7 @@ def stop_recording(auto=False):
     if not rec.recording:
         return
     rec.recording = False
+    rec.paused = False
     if autosave_job:
         app.after_cancel(autosave_job)
         autosave_job = None
@@ -148,8 +160,36 @@ def stop_recording(auto=False):
     set_status("已停止", "已保存到 recordings/")
     btn_start.set_state("normal")
     btn_stop.set_state("disabled")
+    btn_pause.set_state("disabled")
+    btn_pause.set_text("暂停")
     btn_reset.set_state("normal")
     toast("已停止，文件已保存 ✿" if not auto else "时间到，已自动保存 ✿")
+
+
+def toggle_pause():
+    if not rec.recording:
+        return
+    rec.paused = not rec.paused
+    if rec.paused:
+        set_status("已暂停", "捕获已暂停，点击「继续」恢复")
+        btn_pause.set_text("继续")
+        toast("已暂停捕获 ✿")
+    else:
+        set_status("记录中", "正在捕获任意窗口按键…（含中文输入法）")
+        btn_pause.set_text("暂停")
+        toast("继续记录 ✿")
+
+
+def copy_all():
+    with rec.lock:
+        text = rec.buffer
+    if not text:
+        toast("还没有可复制的内容 ✿")
+        return
+    app.clipboard_clear()
+    app.clipboard_append(text)
+    app.update_idletasks()  # 确保剪贴板内容在事件循环空闲前不被回收
+    toast(f"已复制 {len(text)} 字符到剪贴板 ✿")
 
 
 def reset_all():
@@ -190,8 +230,8 @@ canvas.create_window(APP_W // 2, APP_H // 2, window=content, width=APP_W - 48, h
 
 def set_status(kind, text):
     status_pill.config(text=text)
-    status_pill.config(fg={"等待中": "#6b6b78", "记录中": "#b5536a", "已停止": "#5a7d92"}.get(kind, INK))
-    dot.config(bg={"等待中": "#b9b9c4", "记录中": "#e07a8d", "已停止": "#8aa7ba"}.get(kind, "#b9b9c4"))
+    status_pill.config(fg={"等待中": "#6b6b78", "记录中": "#b5536a", "已暂停": "#9b7914", "已停止": "#5a7d92"}.get(kind, INK))
+    dot.config(bg={"等待中": "#b9b9c4", "记录中": "#e07a8d", "已暂停": "#d9b84a", "已停止": "#8aa7ba"}.get(kind, "#b9b9c4"))
 
 
 def update_count():
@@ -307,6 +347,9 @@ class MonetButton(tk.Frame):
             self.inner.config(bg=self.color)
             self.label.config(bg=self.color, fg="#ffffff")
 
+    def set_text(self, text):
+        self.label.config(text=text)
+
 
 # ============ 布局 ============
 # 标题
@@ -344,6 +387,8 @@ btn_start.pack(side="left", padx=6)
 btn_stop = MonetButton(act_frame, "停止", SOFT_PINK, "#f0d3dd", stop_recording, width=80)
 btn_stop.pack(side="left", padx=6)
 btn_stop.set_state("disabled")
+btn_pause = MonetButton(act_frame, "暂停", LIGHT_PURPLE, "#ddd0ea", toggle_pause, width=80)
+btn_pause.pack(side="left", padx=6)
 btn_reset = MonetButton(act_frame, "重置", MISTY_BLUE, "#c2d8e6", reset_all, width=80)
 btn_reset.pack(side="left", padx=6)
 btn_reset.set_state("disabled")
@@ -373,9 +418,11 @@ txt = tk.Text(content, height=14, bg="#ffffff", fg=INK,
               highlightbackground="#cfd6da", highlightthickness=1)
 txt.pack(fill="both", expand=True, padx=20, pady=(6, 4))
 
-# 底部：打开目录 + 退出
+# 底部：复制 + 打开目录 + 退出
 bottom = tk.Frame(content, bg=PANEL)
 bottom.pack(pady=6)
+btn_copy = MonetButton(bottom, "复制全部文本", MISTY_BLUE, "#c2d8e6", copy_all, width=130)
+btn_copy.pack(side="left", padx=6)
 btn_open = MonetButton(bottom, "打开保存目录", "#b9a9cf", "#d0c2e0",
                        lambda: os.startfile(REC_DIR) if os.path.exists(REC_DIR) else None, width=130)
 btn_open.pack(side="left", padx=6)

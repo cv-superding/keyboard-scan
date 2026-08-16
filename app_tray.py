@@ -15,7 +15,7 @@ import threading
 import time
 from datetime import datetime
 
-from capture import Recorder
+from capture import Recorder, stats_markdown
 
 # ===== 路径 =====
 if getattr(sys, "frozen", False):
@@ -68,6 +68,7 @@ def make_icon():
 def build_markdown():
     with rec.lock:
         text = rec.buffer
+    stats = rec.stats_snapshot()
     cnt = len(text)
     elapsed = (datetime.now() - start_dt).total_seconds() if start_dt else 0
     if elapsed < 60:
@@ -82,8 +83,9 @@ def build_markdown():
         "| --- | --- |\n"
         f"| 记录开始 | {start_dt.strftime('%Y-%m-%d %H:%M:%S') if start_dt else '-'} |\n"
         f"| 已用时长 | {dur} |\n"
-        f"| 字符数 | {cnt} |\n\n"
-        "## 输入内容\n\n"
+        f"| 字符数 | {cnt} |\n" +
+        stats_markdown(stats, elapsed) +
+        "\n## 输入内容\n\n"
         # 用 4 个反引号围栏：录制内容里出现 ``` 时不会截断代码块
         f"````text\n{text}\n````\n"
     )
@@ -95,6 +97,11 @@ def save_markdown():
     try:
         with open(out_file, "w", encoding="utf-8", newline="\n") as f:
             f.write(build_markdown())
+        # 同步导出纯文本（只含正文，方便二次处理）
+        with rec.lock:
+            text = rec.buffer
+        with open(os.path.splitext(out_file)[0] + ".txt", "w", encoding="utf-8", newline="\n") as f:
+            f.write(text)
     except Exception:
         pass
 
@@ -107,6 +114,8 @@ def start_recording():
     if rec.recording:
         return
     os.makedirs(REC_DIR, exist_ok=True)
+    # 每轮独立会话：清空上一轮的缓冲与统计
+    rec.reset()
     rec.recording = True
     start_dt = datetime.now()
     out_file = os.path.join(
@@ -137,8 +146,16 @@ def stop_recording(auto=False):
     if not rec.recording:
         return
     rec.recording = False
+    rec.paused = False
     autosave_job = False
     save_markdown()
+    update_tooltip()
+
+
+def toggle_pause():
+    if not rec.recording:
+        return
+    rec.paused = not rec.paused
     update_tooltip()
 
 
@@ -156,6 +173,8 @@ icon = None  # pystray.Icon 实例
 def get_status_text():
     with rec.lock:
         n = len(rec.buffer)
+    if rec.recording and rec.paused:
+        return f"⏸ 已暂停 · 已录 {n} 字符"
     if rec.recording:
         elapsed = int((datetime.now() - start_dt).total_seconds()) if start_dt else 0
         m, s = divmod(elapsed, 60)
@@ -180,6 +199,10 @@ def menu_stop(icon_item):
     stop_recording()
 
 
+def menu_pause(icon_item):
+    toggle_pause()
+
+
 def menu_reset(icon_item):
     reset_all()
 
@@ -201,9 +224,14 @@ def run_tray():
 
     from pystray import Icon, Menu, MenuItem
 
+    # pystray 支持可调用文案：菜单每次打开时重新求值，实现「暂停/继续」动态切换
+    def pause_text(item):
+        return "▶ 继续记录" if rec.paused else "⏸ 暂停记录"
+
     menu = Menu(
         MenuItem("▶ 开始记录", menu_start),
         MenuItem("⏹ 停止", menu_stop),
+        MenuItem(pause_text, menu_pause),
         MenuItem("↺ 重置", menu_reset),
         Menu.SEPARATOR,
         MenuItem("📂 打开保存目录", menu_open_dir),
