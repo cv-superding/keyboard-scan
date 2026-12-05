@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="color-scheme" content="light" />
 <title>睡莲 · 全局键盘输入记录器</title>
 <style>
   /* ===== 莫奈《睡莲》配色 —— 雾蓝 / 淡紫 / 柔粉 / 灰绿 ===== */
@@ -11,510 +12,1138 @@
     --light-purple:#c8b8d8;
     --soft-pink:   #e9c9d6;
     --gray-green:  #aebfa9;
-    --misty-deep:  #8aa7ba;
-    --ink:         #3a3a48;
-    --ink-soft:    #5c5c6b;
-    --paper:       rgba(255, 255, 255, 0.62);
-    --paper-edge:  rgba(255, 255, 255, 0.85);
-    --shadow:      rgba(120, 130, 150, 0.22);
+    --deep:        #2f4a5e;
+    --ink:         #243240;
+    --muted:       #4b5b6b;
+    --line:        #c3d0d8;
+    --paper:       #ffffff;
+    --surface:     #f4f7f8;
+    --tint:        #eaf1f5;
+    --ok:          #2f6b45;
+    --warn:        #7a4a00;
+    --warn-bg:     #fff4df;
+    --danger:      #8a2f3b;
+    --focus:       #2f5f86;
+    --shadow:      rgba(90, 110, 130, 0.16);
   }
   * { box-sizing: border-box; }
-  html, body { height: 100%; margin: 0; }
+  html, body { margin: 0; min-height: 100%; }
   body {
     font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    font-size: 14px; line-height: 1.6;
     color: var(--ink);
-    min-height: 100vh;
-    padding: 32px 18px 56px;
+    padding: 24px 16px 48px;
     background:
-      radial-gradient(1200px 700px at 12% 8%,  rgba(232,201,214,0.55), transparent 60%),
-      radial-gradient(1100px 800px at 88% 12%, rgba(200,184,216,0.50), transparent 60%),
-      radial-gradient(1300px 900px at 70% 95%, rgba(174,191,169,0.45), transparent 62%),
-      radial-gradient(1200px 800px at 25% 92%, rgba(169,195,212,0.55), transparent 60%),
+      radial-gradient(1100px 640px at 10% 6%,  rgba(232,201,214,0.55), transparent 62%),
+      radial-gradient(1000px 720px at 90% 10%, rgba(200,184,216,0.50), transparent 62%),
+      radial-gradient(1200px 820px at 72% 96%, rgba(174,191,169,0.42), transparent 64%),
+      radial-gradient(1100px 760px at 20% 94%, rgba(169,195,212,0.52), transparent 62%),
       linear-gradient(135deg, #eef3f4 0%, #f3eef2 45%, #eef1ea 100%);
     background-attachment: fixed;
   }
-  .wrap { max-width: 860px; margin: 0 auto; }
-  header { text-align: center; margin-bottom: 26px; }
-  header h1 {
-    font-family: Georgia, "Songti SC", serif;
-    font-weight: 600; font-size: 30px; letter-spacing: 2px; margin: 0 0 6px;
-    color: #36404a; text-shadow: 0 1px 0 rgba(255,255,255,0.6);
-  }
-  header p { margin: 0; color: var(--ink-soft); font-size: 14px; letter-spacing: 1px; }
-  .card {
-    background: var(--paper); border: 1px solid var(--paper-edge); border-radius: 18px;
-    padding: 20px 22px; margin-bottom: 20px; box-shadow: 0 10px 30px var(--shadow);
-    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-  }
-  .card h2 {
-    font-size: 15px; font-weight: 600; letter-spacing: 1px; margin: 0 0 16px; color: #41506a;
-    display: flex; align-items: center; gap: 8px;
-  }
-  .card h2::before {
-    content: ""; width: 10px; height: 10px; border-radius: 50%;
-    background: linear-gradient(135deg, var(--misty-blue), var(--soft-pink)); display: inline-block;
-  }
-  .seg { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-  .seg-btn {
-    border: 1.5px solid transparent;
-    background: linear-gradient(135deg, rgba(169,195,212,0.45), rgba(200,184,216,0.45));
-    color: var(--ink); padding: 10px 18px; border-radius: 12px; font-size: 14px;
-    cursor: pointer; transition: all .18s ease; box-shadow: inset 0 1px 0 rgba(255,255,255,0.5);
-  }
-  .seg-btn:hover { transform: translateY(-1px); filter: brightness(1.05); }
-  .seg-btn.active {
-    border-color: rgba(138,167,186,0.9);
-    background: linear-gradient(135deg, var(--misty-blue), var(--light-purple));
-    color: #2f3a48; font-weight: 600; box-shadow: 0 4px 14px rgba(138,167,186,0.4);
-  }
-  .custom-box { display: flex; align-items: center; gap: 8px; margin-left: auto; font-size: 13px; color: var(--ink-soft); }
-  .custom-box input, .custom-box select {
-    font-family: inherit; border: 1.5px solid rgba(174,191,169,0.8);
-    background: rgba(255,255,255,0.7); color: var(--ink); border-radius: 10px; padding: 8px 10px; font-size: 14px;
-  }
-  .custom-box input { width: 78px; }
-  .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
-  .btn {
-    flex: 1; min-width: 130px; border: none; padding: 13px 18px; border-radius: 13px;
-    font-size: 15px; font-weight: 600; letter-spacing: 1px; cursor: pointer; color: #fff;
-    transition: all .18s ease; box-shadow: 0 6px 16px rgba(120,130,150,0.25);
-  }
-  .btn:active { transform: translateY(1px); }
-  .btn:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
-  .btn-start { background: linear-gradient(135deg, #8aa786, var(--gray-green)); }
-  .btn-stop  { background: linear-gradient(135deg, #d99aa9, var(--soft-pink)); color:#5a2f3a; }
-  .btn-pause { background: linear-gradient(135deg, #b3a4c6, var(--light-purple)); }
-  .btn-reset { background: linear-gradient(135deg, var(--misty-deep), var(--misty-blue)); }
+  h1, h2, p, dl, dd, dt { margin: 0; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button, select { cursor: pointer; }
+  button { touch-action: manipulation; }
+  button:disabled { cursor: not-allowed; }
+  h1, h2, p, dt, dd, label, span { overflow-wrap: anywhere; }
 
-  .status-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
-  .pill {
-    display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px;
-    font-size: 14px; font-weight: 600; border: 1.5px solid rgba(255,255,255,0.7);
-    background: rgba(255,255,255,0.55);
+  :where(button, input, select, textarea):focus-visible {
+    outline: 3px solid var(--focus); outline-offset: 2px;
   }
-  .dot { width: 10px; height: 10px; border-radius: 50%; background: #b9b9c4; }
-  .pill.waiting  .dot { background: #b9b9c4; }
-  .pill.recording .dot { background: #e07a8d; animation: pulse 1.1s infinite; }
-  .pill.paused   .dot { background: #d9b84a; }
-  .pill.stopped  .dot { background: var(--misty-deep); }
-  @keyframes pulse { 0%,100%{ box-shadow:0 0 0 0 rgba(224,122,141,.5);} 50%{ box-shadow:0 0 0 7px rgba(224,122,141,0);} }
 
-  .stat { margin-left: auto; text-align: right; font-size: 13px; color: var(--ink-soft); }
-  .stat b { color: #36404a; font-size: 20px; font-weight: 700; }
-  .countdown { font-variant-numeric: tabular-nums; }
+  .wrap { max-width: 1000px; margin: 0 auto; }
 
-  .conn {
-    display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink-soft);
-    margin-left: 10px;
+  .app-head {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 16px; margin-bottom: 16px;
   }
-  .conn .cdot { width: 8px; height: 8px; border-radius: 50%; background: #c97a7a; }
-  .conn.on .cdot { background: #7fae7f; }
-
-  .trail { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; min-height: 34px; }
-  .key-chip {
-    font-size: 12.5px; padding: 5px 10px; border-radius: 9px;
-    background: linear-gradient(135deg, rgba(200,184,216,0.5), rgba(169,195,212,0.5));
-    border: 1px solid rgba(255,255,255,0.7); color: #36404a; animation: pop .25s ease;
+  .identity { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .lotus { width: 44px; height: 44px; flex: none; color: var(--deep); }
+  .identity h1 {
+    font-family: Georgia, "Songti SC", serif; font-weight: 600;
+    font-size: 26px; letter-spacing: 2px; color: #2b3a47;
   }
-  .key-chip.special {
-    background: linear-gradient(135deg, rgba(233,201,214,0.7), rgba(174,191,169,0.6));
-    color: #5a3340; font-weight: 600;
+  .identity p { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .local-tag {
+    flex: none; font-size: 12px; color: var(--deep);
+    border: 1px solid var(--line); border-radius: 999px;
+    background: rgba(255,255,255,0.7); padding: 6px 12px; white-space: nowrap;
   }
-  @keyframes pop { from { transform: scale(.7); opacity:0; } to { transform: scale(1); opacity:1; } }
 
-  .capture {
-    width: 100%; min-height: 230px; resize: vertical;
-    border: 1.5px solid rgba(174,191,169,0.7); border-radius: 14px; padding: 16px 18px;
+  .privacy {
+    border-left: 4px solid #b07a1e;
+    background: var(--warn-bg); color: #5c3a00;
+    border-radius: 8px; padding: 12px 14px; margin-bottom: 16px;
+    font-size: 13px; line-height: 1.8;
+  }
+  .privacy strong { font-weight: 700; }
+
+  .status-strip {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    background: var(--paper); border: 1px solid var(--line);
+    border-radius: 12px 12px 0 0; box-shadow: 0 12px 34px var(--shadow);
+  }
+  .state-cell { padding: 16px 18px; min-width: 0; }
+  .state-cell + .state-cell { border-left: 1px solid var(--line); }
+  .state-label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .state-value {
+    display: flex; align-items: flex-start; gap: 9px;
+    font-size: 17px; font-weight: 650; line-height: 1.45;
+  }
+  .state-value > span:last-child { min-width: 0; }
+  .indicator {
+    width: 10px; height: 10px; flex: none; margin-top: 8px;
+    border: 2px solid currentColor; border-radius: 50%; color: #7b8794;
+  }
+  .indicator.on { background: #3f7d5a; color: #3f7d5a; }
+  .indicator.rec { background: #c2546b; color: #c2546b; animation: pulse 1.2s infinite; }
+  .indicator.paused { background: #b58900; color: #b58900; }
+  .indicator.unknown { background: transparent; color: #7b8794; border-style: dashed; }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(194,84,107,0.45); }
+    50% { box-shadow: 0 0 0 6px rgba(194,84,107,0); }
+  }
+  .state-caption { font-size: 12px; color: var(--muted); margin-top: 5px; line-height: 1.6; }
+
+  .session-panel {
+    background: var(--paper); border: 1px solid var(--line); border-top: 0;
+    border-radius: 0 0 12px 12px; padding: 18px;
+    box-shadow: 0 12px 34px var(--shadow);
+  }
+  .duration-area { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .duration-area > span { font-size: 13px; font-weight: 650; }
+  .presets { display: flex; flex-wrap: wrap; gap: 6px; border: 0; padding: 0; margin: 0; min-width: 0; }
+  .presets legend {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    clip-path: inset(50%); overflow: hidden;
+  }
+  .choice { position: relative; }
+  .choice input { position: absolute; opacity: 0; width: 1px; height: 1px; min-height: 0; }
+  .choice span {
+    display: flex; align-items: center; justify-content: center;
+    min-height: 42px; padding: 8px 12px; border: 1px solid var(--line);
+    border-radius: 8px; color: var(--muted); font-size: 13px; background: var(--paper);
+  }
+  .choice input:checked + span {
+    color: var(--deep); border-color: var(--deep);
+    background: var(--tint); font-weight: 650;
+  }
+  .choice input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .choice input:disabled + span { border-style: dashed; opacity: .6; cursor: not-allowed; }
+  .custom { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .custom label { font-size: 13px; }
+  .custom input, .custom select {
+    border: 1px solid var(--line); border-radius: 8px;
+    background: var(--paper); padding: 8px 10px; min-height: 42px;
+  }
+  .custom input { width: 84px; }
+  .custom input[aria-invalid="true"] { border-color: var(--danger); background: #fff6f7; }
+  .config-note { color: var(--muted); font-size: 12px; margin-top: 8px; }
+
+  .actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 16px; }
+  .actions button {
+    min-width: 108px; min-height: 44px; padding: 10px 16px;
+    border: 1px solid var(--line); border-radius: 10px;
+    background: var(--paper); color: var(--ink); font-weight: 600;
+  }
+  .actions button:hover:not(:disabled) { background: var(--tint); border-color: var(--deep); }
+  .actions button:disabled { color: #78838f; background: var(--surface); border-style: dashed; }
+  .actions .primary { background: var(--deep); border-color: var(--deep); color: #fff; }
+  .actions .primary:hover:not(:disabled) { background: #26404f; color: #fff; }
+  .actions .primary:disabled { background: var(--surface); border-color: var(--line); color: #78838f; }
+  .actions .stop:not(:disabled) { color: var(--danger); border-color: #c98f98; }
+  .actions .reset { margin-left: auto; }
+
+  .feedback {
+    margin-top: 14px; padding: 10px 12px; min-height: 46px;
+    background: var(--surface); border-left: 4px solid #93a4b1;
+    font-size: 13px; line-height: 1.75;
+  }
+  .feedback.ok { background: #eef6f0; border-left-color: var(--ok); color: #1f4d33; }
+  .feedback.warn { background: var(--warn-bg); border-left-color: #b07a1e; color: #5c3a00; }
+
+  .result-list {
+    list-style: none; margin: 10px 0 0; padding: 0;
+    display: grid; gap: 4px; font-size: 12.5px; color: var(--muted);
+  }
+  .result-list b { color: var(--ink); font-weight: 600; }
+
+  .stats {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px 18px; padding: 18px 2px 6px;
+  }
+  .stats dt { font-size: 12px; color: var(--muted); margin-bottom: 3px; }
+  .stats dd { font-size: 20px; font-weight: 650; line-height: 1.4; font-variant-numeric: tabular-nums; }
+  .stats small { font-size: 12px; font-weight: 400; color: var(--muted); }
+  .stat-help { font-size: 12px; color: var(--muted); line-height: 1.7; margin: 0 0 16px; }
+
+  .content-panel {
+    background: var(--paper); border: 1px solid var(--line);
+    border-radius: 12px; box-shadow: 0 12px 34px var(--shadow);
+  }
+  .content-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 14px; padding: 16px 18px; border-bottom: 1px solid var(--line);
+  }
+  .content-head h2 { font-size: 15px; font-weight: 650; }
+  .content-head p { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .content-head button {
+    flex: none; min-height: 42px; padding: 8px 14px; font-size: 13px;
+    border: 1px solid var(--line); border-radius: 8px; background: var(--paper);
+  }
+  .content-head button:hover { background: var(--tint); border-color: var(--deep); }
+  .findbar {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+    padding: 14px 18px 0;
+  }
+  .findbar label { font-size: 13px; font-weight: 650; }
+  .findbar input {
+    flex: 1 1 180px; min-width: 0; min-height: 42px;
+    border: 1px solid var(--line); border-radius: 8px;
+    background: var(--paper); padding: 8px 10px;
+  }
+  .findbar button {
+    min-height: 42px; padding: 8px 14px; font-size: 13px;
+    border: 1px solid var(--line); border-radius: 8px; background: var(--paper);
+  }
+  .findbar button:hover { background: var(--tint); border-color: var(--deep); }
+  .find-result { font-size: 12.5px; color: var(--muted); padding: 6px 18px 0; min-height: 26px; }
+
+  .capture { padding: 8px 18px 14px; }
+  .capture label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .capture textarea {
+    display: block; width: 100%; min-height: 230px; resize: vertical;
+    border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px;
+    background: var(--surface); color: var(--ink);
     font-family: "SFMono-Regular", Consolas, "PingFang SC", monospace;
-    font-size: 15px; line-height: 1.7; color: var(--ink);
-    background: rgba(255,255,255,0.66); box-shadow: inset 0 2px 10px rgba(120,130,150,0.12);
-    outline: none;
+    font-size: 15px; line-height: 1.75; overflow-wrap: anywhere;
   }
-  .capture:disabled { color: #6b6b78; }
-  .capture::placeholder { color: #9aa0ab; }
-  .search-box { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
-  .search-box input {
-    flex: 0 0 240px; font-family: inherit;
-    border: 1.5px solid rgba(174,191,169,0.8); background: rgba(255,255,255,0.7);
-    color: var(--ink); border-radius: 10px; padding: 8px 10px; font-size: 14px;
+  .capture textarea::placeholder { color: #6b7885; opacity: 1; }
+  .capture-note {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    flex-wrap: wrap; gap: 8px; padding: 0 18px 16px;
+    font-size: 12px; color: var(--muted);
   }
-  .search-info { font-size: 12.5px; color: var(--ink-soft); }
-  .hint { font-size: 12.5px; color: var(--ink-soft); margin-top: 10px; }
+  .key-trail { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .key-trail .chip {
+    font-size: 11.5px; line-height: 1.3; border: 1px solid var(--line);
+    border-bottom-width: 2px; border-radius: 6px; padding: 3px 7px;
+    background: var(--paper); color: var(--muted);
+  }
+  .key-trail .chip.special { background: #fbf1f4; border-color: #d8b3bd; color: #6b3542; }
+
+  .footnote {
+    display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between;
+    margin-top: 16px; font-size: 12px; color: var(--muted); line-height: 1.8;
+  }
+  .footnote p { max-width: 62ch; }
+  .footnote strong { color: var(--ink); }
+
   .toast {
-    position: fixed; left: 50%; bottom: 30px; transform: translateX(-50%) translateY(20px);
-    background: rgba(54,64,74,0.92); color: #fff; padding: 12px 22px; border-radius: 12px;
-    font-size: 14px; opacity: 0; pointer-events: none; transition: all .3s ease; z-index: 50;
+    position: fixed; left: 50%; bottom: 28px;
+    transform: translateX(-50%) translateY(16px);
+    background: rgba(36,50,64,0.94); color: #fff;
+    padding: 11px 20px; border-radius: 10px; font-size: 13.5px;
+    opacity: 0; pointer-events: none; transition: opacity .25s ease, transform .25s ease;
+    z-index: 50; max-width: min(92vw, 520px);
   }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 720px) {
+    body { padding: 18px 12px 36px; }
+    .app-head { align-items: flex-start; }
+    .identity h1 { font-size: 23px; }
+    .status-strip { grid-template-columns: minmax(0, 1fr); }
+    .state-cell + .state-cell { border-left: 0; border-top: 1px solid var(--line); }
+    .session-panel { padding: 15px; }
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .content-head { padding: 14px 15px; }
+    .findbar, .find-result, .capture, .capture-note { padding-inline: 15px; }
+    .actions .reset { margin-left: 0; }
+    .actions button { flex: 1 1 120px; }
+    .footnote { flex-direction: column; }
+  }
+  @media (max-width: 400px) {
+    body { padding: 14px 10px 30px; }
+    .lotus { width: 34px; height: 34px; }
+    .identity h1 { font-size: 21px; }
+    .local-tag { font-size: 11px; padding: 5px 9px; }
+    .state-cell { padding: 13px 12px; }
+    .state-value { font-size: 15px; }
+    .duration-area { gap: 9px; }
+    .choice span { padding: 8px 10px; }
+    .findbar label { width: 100%; }
+    .content-head { align-items: flex-start; flex-direction: column; }
+    .content-head button { align-self: flex-start; }
+    .stats dd { font-size: 18px; }
+    .capture textarea { min-height: 220px; padding: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important; transition: none !important; scroll-behavior: auto !important;
+    }
+  }
+  @media (forced-colors: active) {
+    .choice input:checked + span { outline: 2px solid Highlight; }
+    :where(button, input, select, textarea):focus-visible { outline-color: Highlight; }
+    .indicator { background: none; }
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <h1>睡莲 · 全局键盘输入记录器</h1>
-    <p>Monet Water Lilies — 捕获任意窗口按键 · 莫奈配色 · Markdown 存档</p>
+  <header class="app-head">
+    <div class="identity">
+      <svg class="lotus" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+        <path d="M22 35c-8-5-13-12-12-21 7 1 12 6 12 21Zm0 0c8-5 13-12 12-21-7 1-12 6-12 21Z" fill="#a9c3d4" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M22 33c-6-7-6-16 0-24 6 8 6 17 0 24Z" fill="#eee9f3" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M9 36h26" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <h1>睡莲</h1>
+        <p>全局键盘输入记录器 · 任意窗口捕获 · 本地 Markdown 存档</p>
+      </div>
+    </div>
+    <span class="local-tag">仅本机 127.0.0.1</span>
   </header>
 
-  <section class="card">
-    <h2>记录时长</h2>
-    <div class="seg" id="seg">
-      <button class="seg-btn active" data-ms="0">不限时</button>
-      <button class="seg-btn" data-ms="60000">1 分钟</button>
-      <button class="seg-btn" data-ms="300000">5 分钟</button>
-      <button class="seg-btn" data-ms="600000">10 分钟</button>
-      <div class="custom-box">
-        <span>自定义</span>
-        <input type="number" id="customNum" min="1" value="3" />
-        <select id="customUnit">
+  <p class="privacy" role="note">
+    <strong>记录范围：任意窗口的键盘输入。</strong>
+    后台服务在网页打开之前就可能已开始记录；关闭或断开本页不代表停止录制。
+    输入可能包含密码等敏感内容，并以明文写入本机 <code>recordings/</code> 目录。
+    本页不提供隐私过滤、加密或身份认证。
+  </p>
+
+  <div class="status-strip">
+    <div class="state-cell">
+      <span class="state-label">后台连接</span>
+      <p class="state-value"><span class="indicator" id="connDot"></span><span id="connText">正在连接…</span></p>
+      <p class="state-caption" id="connCaption">连接情况不等于录制情况</p>
+    </div>
+    <div class="state-cell">
+      <span class="state-label">录制状态</span>
+      <p class="state-value"><span class="indicator unknown" id="recDot"></span><span id="recText">状态未知</span></p>
+      <p class="state-caption" id="recCaption">等待与服务端确认</p>
+    </div>
+  </div>
+
+  <section class="session-panel" aria-label="记录时长与会话操作">
+    <div class="duration-area">
+      <span>记录时长</span>
+      <fieldset class="presets" id="presets">
+        <legend>预设记录时长</legend>
+        <label class="choice"><input type="radio" name="duration" value="0" checked><span>不限时</span></label>
+        <label class="choice"><input type="radio" name="duration" value="60000"><span>1 分钟</span></label>
+        <label class="choice"><input type="radio" name="duration" value="300000"><span>5 分钟</span></label>
+        <label class="choice"><input type="radio" name="duration" value="600000"><span>10 分钟</span></label>
+        <label class="choice"><input type="radio" name="duration" value="custom"><span>自定义</span></label>
+      </fieldset>
+      <div class="custom">
+        <label for="customNum">自定义</label>
+        <input id="customNum" type="number" min="1" step="1" value="3" inputmode="numeric" aria-describedby="configNote">
+        <select id="customUnit" aria-label="自定义时长单位">
           <option value="60000">分钟</option>
           <option value="1000">秒</option>
         </select>
       </div>
     </div>
+    <p class="config-note" id="configNote">录制中会锁定时长，避免本地配置与后台定时任务脱节。</p>
     <div class="actions">
-      <button class="btn btn-start" id="btnStart" disabled>开始记录</button>
-      <button class="btn btn-pause" id="btnPause" disabled>暂停</button>
-      <button class="btn btn-stop"  id="btnStop" disabled>停止</button>
-      <button class="btn btn-reset" id="btnReset" disabled>重置</button>
+      <button type="button" class="primary" id="btnStart" disabled>开始记录</button>
+      <button type="button" id="btnPause" disabled>暂停</button>
+      <button type="button" class="stop" id="btnStop" disabled>停止</button>
+      <button type="button" class="reset" id="btnReset" disabled>重置</button>
     </div>
+    <p class="feedback" id="feedback" role="status" aria-live="polite" aria-atomic="true">正在连接服务端…</p>
+    <ul class="result-list" aria-label="最近一次停止的独立结果">
+      <li>服务端存档：<b id="archiveText">尚未收到停止回执</b></li>
+      <li>浏览器下载：<b id="downloadText">未发起</b></li>
+    </ul>
   </section>
 
-  <section class="card">
-    <h2>实时状态
-      <span class="conn" id="conn"><span class="cdot"></span><span id="connText">未连接</span></span>
-    </h2>
-    <div class="status-row">
-      <span class="pill waiting" id="statusPill"><span class="dot"></span><span id="statusText">等待中</span></span>
-      <div class="stat">
-        <div>倒计时 <span class="countdown" id="countdown">不限时</span></div>
-        <div>已用 <span class="countdown" id="elapsed">0:00</span> · 速度 <b id="wpm">0</b> WPM</div>
-        <div>已记录字符：<b id="charCount">0</b></div>
+  <dl class="stats" aria-label="本页已确认的统计">
+    <div><dt>已用时间</dt><dd id="elapsed">—</dd></div>
+    <div><dt>倒计时</dt><dd id="remaining">—</dd></div>
+    <div><dt>已记录字符</dt><dd id="characters">0</dd></div>
+    <div><dt>速度估算</dt><dd><span id="wpm">—</span> <small>WPM</small></dd></div>
+  </dl>
+  <p class="stat-help">
+    字符按 JavaScript 字符串长度计算；WPM 为字符数 ÷ 5 ÷ 分钟，是通用估算而非中文专用指标。
+    断线、重连或中途打开本页时，无法确认完整会话时长与正文，相关数值会显示为「—」或带「≥」标记。
+  </p>
+
+  <section class="content-panel" aria-labelledby="contentTitle">
+    <div class="content-head">
+      <div>
+        <h2 id="contentTitle">输入内容</h2>
+        <p>只读预览；显示、查找、复制与字符统计都取同一份本地已捕获正文</p>
       </div>
+      <button type="button" id="btnCopy">复制全部</button>
     </div>
-    <div class="trail" id="trail"></div>
-    <div class="hint">提示：点「开始记录」后，切到任意窗口（记事本 / 浏览器 / IDE / 微信…）打字都会被捕获。特殊键（Enter→换行、Space、Shift、方向键等）以彩色标签实时显示。记录结束自动生成并下载 Markdown。</div>
+    <form class="findbar" id="findForm">
+      <label for="findInput">查找</label>
+      <input id="findInput" type="search" placeholder="区分大小写，定位首次匹配" autocomplete="off" />
+      <button type="submit">查找</button>
+    </form>
+    <p class="find-result" id="findResult" role="status" aria-live="polite"></p>
+    <div class="capture">
+      <label for="capture">内容预览（只读）</label>
+      <textarea id="capture" readonly spellcheck="false"
+        placeholder="尚未收到正文。后台可能在页面打开前已开始记录；本页不会回放连接前的历史内容。"></textarea>
+    </div>
+    <div class="capture-note">
+      <span id="bodyNote">正文来自本页连接后收到的实时按键</span>
+      <div class="key-trail" id="trail" aria-label="最近的按键轨迹"></div>
+    </div>
   </section>
 
-  <section class="card">
-    <h2>输入内容（实时显示）</h2>
-    <div class="search-box">
-      <input type="text" id="searchBox" placeholder="在已捕获内容中查找…" />
-      <button class="seg-btn" id="btnSearch">查找</button>
-      <button class="seg-btn" id="btnCopy">复制全部</button>
-      <span class="search-info" id="searchInfo"></span>
-    </div>
-    <textarea class="capture" id="capture" placeholder="等待记录开始…（后端将推送全局按键）" disabled></textarea>
-  </section>
+  <div class="footnote">
+    <p><strong>停止、下载与服务器存档是三件事。</strong>「停止」只表示收到服务端停止回执；Markdown 下载仅表示浏览器已发起下载，不证明文件已落盘；服务器存档结果以停止回执中的保存结果为准，未确认时不会显示成功。</p>
+    <p>「重置」只清空当前会话缓冲，不删除历史存档文件。</p>
+  </div>
 </div>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (function () {
   "use strict";
 
-  const el = {
-    seg:        document.getElementById("seg"),
-    customNum:  document.getElementById("customNum"),
-    customUnit: document.getElementById("customUnit"),
-    btnStart:   document.getElementById("btnStart"),
-    btnPause:   document.getElementById("btnPause"),
-    btnStop:    document.getElementById("btnStop"),
-    btnReset:   document.getElementById("btnReset"),
-    statusPill: document.getElementById("statusPill"),
-    statusText: document.getElementById("statusText"),
-    countdown:  document.getElementById("countdown"),
-    elapsed:    document.getElementById("elapsed"),
-    wpm:        document.getElementById("wpm"),
-    charCount:  document.getElementById("charCount"),
-    trail:      document.getElementById("trail"),
-    capture:    document.getElementById("capture"),
-    toast:      document.getElementById("toast"),
-    conn:       document.getElementById("conn"),
-    connText:   document.getElementById("connText"),
-    searchBox:  document.getElementById("searchBox"),
-    btnSearch:  document.getElementById("btnSearch"),
-    btnCopy:    document.getElementById("btnCopy"),
-    searchInfo: document.getElementById("searchInfo"),
+  var WS_URL = "ws://127.0.0.1:8765";
+  var PENDING_TIMEOUT_MS = 4000;
+  var RECONNECT_MS = 2000;
+
+  function $(id) { return document.getElementById(id); }
+
+  var ui = {
+    connDot: $("connDot"), connText: $("connText"), connCaption: $("connCaption"),
+    recDot: $("recDot"), recText: $("recText"), recCaption: $("recCaption"),
+    presets: $("presets"), customNum: $("customNum"), customUnit: $("customUnit"),
+    configNote: $("configNote"),
+    btnStart: $("btnStart"), btnPause: $("btnPause"),
+    btnStop: $("btnStop"), btnReset: $("btnReset"),
+    feedback: $("feedback"),
+    archiveText: $("archiveText"), downloadText: $("downloadText"),
+    elapsed: $("elapsed"), remaining: $("remaining"),
+    characters: $("characters"), wpm: $("wpm"),
+    findForm: $("findForm"), findInput: $("findInput"),
+    findResult: $("findResult"), btnCopy: $("btnCopy"),
+    capture: $("capture"), bodyNote: $("bodyNote"), trail: $("trail"),
+    toast: $("toast")
   };
 
-  const WS_URL = "ws://127.0.0.1:8765";
-  let ws = null;
-  let connected = false;
-  let isRecording = false;
-  let paused = false;
-  let durationMs = 0;          // 0 = 不限时
-  let startTs = 0;
-  let tickId = null;
-  let captured = "";
+  var state = {
+    conn: "connecting",    // connecting | online | offline
+    connected: false,
+    rec: "unknown",        // unknown | idle | recording | paused
+    pending: null,         // start | pause | stop | reset | null
+    pendingTimer: null,
+    durationMs: 0,         // 服务端报告的当前会话时长（0 = 不限时）
+    clockKnown: false,     // 本地计时是否对应真实会话起点
+    startTs: 0,
+    startDate: null,
+    elapsedMs: 0,
+    captured: "",
+    capturedKnown: true,   // 本页是否完整收到本次会话正文
+    tickId: null,
+    stale: false,          // 断线后“最后已知”标记
+    download: "none",      // none | attempted | skipped
+    archiveText: "尚未收到停止回执",
+    finished: false        // 已收到停止回执：保留最终统计，但不再计时
+  };
 
-  /* ---------- 时长选择 ---------- */
-  el.seg.addEventListener("click", function (e) {
-    const btn = e.target.closest(".seg-btn");
-    if (!btn) return;
-    document.querySelectorAll(".seg-btn").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    durationMs = parseInt(btn.dataset.ms, 10);
-    renderCountdown(durationMs);
-  });
-  function readCustom() {
-    const n = Math.max(1, parseInt(el.customNum.value, 10) || 1);
-    durationMs = n * parseInt(el.customUnit.value, 10);
-    document.querySelectorAll(".seg-btn").forEach(b => b.classList.remove("active"));
-    renderCountdown(durationMs);
-  }
-  el.customNum.addEventListener("input", readCustom);
-  el.customUnit.addEventListener("change", readCustom);
+  /* ---------------- 基础渲染 ---------------- */
 
-  /* ---------- 工具 ---------- */
   function fmt(ms) {
     ms = Math.max(0, ms);
-    const total = Math.ceil(ms / 1000);
-    return String(Math.floor(total / 60)).padStart(2, "0") + ":" + String(total % 60).padStart(2, "0");
+    var total = Math.ceil(ms / 1000);
+    return String(Math.floor(total / 60)).padStart(2, "0") + ":" +
+           String(total % 60).padStart(2, "0");
   }
-  function renderCountdown(ms) {
-    el.countdown.textContent = (ms && ms > 0) ? fmt(ms) : "不限时";
+
+  function setFeedback(text, kind) {
+    ui.feedback.textContent = text;
+    ui.feedback.className = "feedback" + (kind ? " " + kind : "");
   }
-  function setStatus(kind, text) {
-    el.statusPill.className = "pill " + kind;
-    el.statusText.textContent = text;
-  }
-  function updateCharCount() { el.charCount.textContent = captured.length; }
-  let toastTimer = null;
-  function toast(msg) {
-    el.toast.textContent = msg;
-    el.toast.classList.add("show");
+
+  var toastTimer = null;
+  function toast(text) {
+    ui.toast.textContent = text;
+    ui.toast.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.toast.classList.remove("show"), 2600);
+    toastTimer = setTimeout(function () { ui.toast.classList.remove("show"); }, 2600);
   }
 
-  /* ---------- 按键轨迹 ---------- */
-  function pushTrail(label, special) {
-    const chip = document.createElement("span");
-    chip.className = "key-chip" + (special ? " special" : "");
-    chip.textContent = label;
-    el.trail.appendChild(chip);
-    while (el.trail.children.length > 24) el.trail.removeChild(el.trail.firstChild);
+  function recActive() {
+    return state.rec === "recording" || state.rec === "paused";
   }
-  function applyKey(msg) {
-    if (msg.kind === "char") {
-      captured += msg.value;
-      const label = msg.value === " " ? "Space" : (msg.value === "\t" ? "Tab ⇥" : msg.value);
-      pushTrail(label, msg.value === " " || msg.value === "\t");
-    } else if (msg.kind === "text") {
-      // 输入法上屏的整段中文（服务端统一内核推来）
-      captured += msg.value;
-      pushTrail(msg.value.length > 8 ? msg.value.slice(0, 8) + "…" : msg.value, true);
-    } else if (msg.kind === "newline") {
-      captured += "\n";
-      pushTrail("Enter ⏎", true);
-    } else if (msg.kind === "backspace") {
-      captured = captured.slice(0, -1);
-      pushTrail("⌫ Backspace", true);
-    } else if (msg.kind === "special") {
-      pushTrail(msg.value, true);
+
+  function render() {
+    var online = state.connected;
+    var busy = state.pending !== null;
+    var active = recActive();
+
+    /* 连接：三态，首屏不谎称“未连接” */
+    if (state.conn === "online") {
+      ui.connDot.className = "indicator on";
+      ui.connText.textContent = "已连接";
+      ui.connCaption.textContent = "WebSocket 已连接；连接情况不等于录制情况";
+    } else if (state.conn === "connecting") {
+      ui.connDot.className = "indicator unknown";
+      ui.connText.textContent = "正在连接…";
+      ui.connCaption.textContent = "正在连接本机服务；尚未取得录制状态";
+    } else {
+      ui.connDot.className = "indicator unknown";
+      ui.connText.textContent = "未连接";
+      ui.connCaption.textContent = "正在每 2 秒重试；连接中断不能推断后台已停止";
     }
-    el.capture.value = captured;
-    updateCharCount();
+
+    /* 录制 */
+    var recClass = "indicator";
+    var recText = "状态未知";
+    var recCaption = "无法从断线推断后台已停止";
+    if (state.rec === "idle") {
+      recClass += " unknown";
+      recText = "未在录制";
+      recCaption = "后台当前没有录制会话";
+    } else if (state.rec === "recording") {
+      recClass += " rec";
+      recText = "记录中";
+      recCaption = state.clockKnown
+        ? "已用时长按本页确认的会话起点计算"
+        : "本页未获得该会话起点，完整时长未知";
+    } else if (state.rec === "paused") {
+      recClass += " paused";
+      recText = "已暂停";
+      recCaption = "暂停期间不捕获按键；恢复以服务端回执为准";
+    }
+    if (state.stale && state.rec === "unknown") {
+      recCaption = "连接已断开；以下为本页最后已知状态，之后未知";
+    }
+    ui.recDot.className = recClass;
+    ui.recText.textContent = recText;
+    ui.recCaption.textContent = recCaption;
+
+    /* 按钮可用性：与真实状态一致 */
+    ui.btnStart.disabled = !online || busy || active || state.rec === "unknown";
+    ui.btnPause.disabled = !online || busy || !active;
+    ui.btnStop.disabled = !online || busy || !active;
+    ui.btnReset.disabled = !online || busy || active;
+    ui.btnPause.textContent = state.rec === "paused" ? "继续" : "暂停";
+
+    /* 录制中（或状态未知）锁定时长 */
+    var locked = active || busy || state.rec === "unknown" || !online;
+    var radios = ui.presets.querySelectorAll('input[name="duration"]');
+    for (var i = 0; i < radios.length; i++) radios[i].disabled = locked;
+    var customSelected = document.querySelector('input[name="duration"]:checked');
+    var isCustom = customSelected && customSelected.value === "custom";
+    ui.customNum.disabled = locked || !isCustom;
+    ui.customUnit.disabled = locked || !isCustom;
+    ui.configNote.textContent = locked
+      ? "会话未结束或状态未知：时长已锁定，避免本地配置与后台定时任务脱节。"
+      : (isCustom ? "自定义时长必须是正整数（不接受空值、0、负数或小数）。"
+                  : "录制开始后，服务端按此配置设置到时自动停止。");
+
+    /* 统计 */
+    var chars = state.captured.length;
+    ui.characters.textContent = (state.capturedKnown ? "" : "≥") + chars;
+    if (state.clockKnown || state.finished) {
+      // 录制中按本地已确认起点计时；停止后冻结在最终时长（不再增长）
+      ui.elapsed.textContent = fmt(state.elapsedMs);
+      if (state.durationMs > 0) {
+        ui.remaining.textContent = fmt(Math.max(0, state.durationMs - state.elapsedMs));
+      } else {
+        ui.remaining.textContent = "不限时";
+      }
+      var mins = state.elapsedMs / 60000;
+      ui.wpm.textContent = mins > 0.05 ? String(Math.round((chars / 5) / mins)) : "0";
+    } else {
+      ui.elapsed.textContent = "—";
+      ui.remaining.textContent = state.durationMs > 0 ? "—" : "不限时";
+      ui.wpm.textContent = "—";
+    }
+
+    /* 正文与说明：重写 value 会重置选区，先保住查找命中/用户选区 */
+    if (ui.capture.value !== state.captured) {
+      var selStart = ui.capture.selectionStart;
+      var selEnd = ui.capture.selectionEnd;
+      var keepSel = selEnd > selStart;
+      var scrollTop = ui.capture.scrollTop;
+      ui.capture.value = state.captured;
+      if (keepSel) {
+        try {
+          ui.capture.setSelectionRange(selStart, Math.min(selEnd, state.captured.length));
+          ui.capture.scrollTop = scrollTop;
+        } catch (e) { /* 选区失效时忽略 */ }
+      }
+    }
+    if (state.stale && state.rec === "unknown") {
+      ui.bodyNote.textContent = "正文截止到断开时刻；之后的内容未知";
+    } else if (!state.capturedKnown) {
+      ui.bodyNote.textContent = "本页未完整获得本次会话正文，显示内容可能缺少部分输入";
+    } else {
+      ui.bodyNote.textContent = "正文来自本页连接后收到的实时按键";
+    }
+
+    /* 存档与下载结果（独立表达） */
+    ui.archiveText.textContent = state.archiveText || "尚未收到停止回执";
+    ui.downloadText.textContent = state.download === "attempted"
+      ? "已发起下载；浏览器是否保存成功无法确认"
+      : (state.download === "skipped" ? "未发起（本页未掌握完整会话）" : "未发起");
   }
 
-  /* ---------- 计时 / 实时速度（停止仍由后端权威下发） ---------- */
+  /* ---------------- 待确认与超时 ---------------- */
+
+  var PENDING_LABEL = { start: "开始", pause: "暂停/继续", stop: "停止", reset: "重置" };
+
+  function setPending(kind, text) {
+    state.pending = kind;
+    clearTimeout(state.pendingTimer);
+    state.pendingTimer = setTimeout(function () {
+      if (state.pending !== kind) return;
+      state.pending = null;
+      setFeedback(
+        PENDING_LABEL[kind] + "请求未获服务端确认。可能仍在处理或连接异常；" +
+        "本页不会自动重试，请查看状态后再决定。",
+        "warn"
+      );
+      render();
+    }, PENDING_TIMEOUT_MS);
+    setFeedback(text, "warn");
+    render();
+  }
+
+  function clearPending(confirmed) {
+    if (state.pendingTimer) {
+      clearTimeout(state.pendingTimer);
+      state.pendingTimer = null;
+    }
+    var had = state.pending;
+    state.pending = null;
+    if (confirmed && had) {
+      // 具体成功文案由对应消息分支给出；这里只负责解除锁定
+    }
+    render();
+  }
+
+  /* ---------------- 计时 ---------------- */
+
   function startTick() {
-    startTs = Date.now();
     stopTick();
-    tickId = setInterval(function () {
-      const elapsedMs = Date.now() - startTs;
-      el.elapsed.textContent = fmt(elapsedMs);
-      const mins = elapsedMs / 60000;
-      el.wpm.textContent = mins > 0.05 ? Math.round((captured.length / 5) / mins) : 0;
-      if (durationMs > 0) renderCountdown(durationMs - elapsedMs);
+    state.tickId = setInterval(function () {
+      if (!state.clockKnown) return;
+      state.elapsedMs = Date.now() - state.startTs;
+      render();
     }, 200);
   }
-  function stopTick() { clearInterval(tickId); tickId = null; }
 
-  /* ---------- Markdown 生成与下载 ---------- */
+  function stopTick() {
+    if (state.tickId) {
+      clearInterval(state.tickId);
+      state.tickId = null;
+    }
+  }
+
+  function freezeElapsed() {
+    if (state.clockKnown) {
+      state.elapsedMs = Date.now() - state.startTs;
+    }
+    stopTick();
+  }
+
+  /* ---------------- 按键 ---------------- */
+
+  function pushTrail(label, special) {
+    var chip = document.createElement("span");
+    chip.className = "chip" + (special ? " special" : "");
+    chip.textContent = label;
+    ui.trail.appendChild(chip);
+    while (ui.trail.children.length > 24) ui.trail.removeChild(ui.trail.firstChild);
+  }
+
+  function applyKey(msg) {
+    if (state.rec !== "recording") return; // 暂停/未知时不应有按键
+    if (msg.kind === "char") {
+      state.captured += msg.value;
+      pushTrail(msg.value === " " ? "Space" : (msg.value === "\t" ? "Tab ⇥" : msg.value),
+                msg.value === " " || msg.value === "\t");
+    } else if (msg.kind === "text") {
+      state.captured += msg.value;
+      pushTrail(msg.value.length > 8 ? msg.value.slice(0, 8) + "…" : msg.value, true);
+    } else if (msg.kind === "newline") {
+      state.captured += "\n";
+      pushTrail("Enter ⏎", true);
+    } else if (msg.kind === "backspace") {
+      state.captured = state.captured.slice(0, -1);
+      pushTrail("⌫ Backspace", true);
+    } else if (msg.kind === "special") {
+      pushTrail(String(msg.value), true);
+    } else {
+      return;
+    }
+    render();
+  }
+
+  /* ---------------- 会话状态消息 ---------------- */
+
+  function onConnected(msg) {
+    state.connected = true;
+    state.conn = "online";
+    state.stale = false;
+    clearPending(true);
+    state.durationMs = Number(msg.duration) || 0;
+
+    if (msg.recording) {
+      var continuing = state.clockKnown; // 本页已确认过该会话起点
+      state.rec = msg.paused ? "paused" : "recording";
+      if (!continuing) {
+        // 初次打开或中途加入：服务端不回放历史正文与开始时间
+        state.captured = "";
+        state.capturedKnown = false;
+        state.clockKnown = false;
+        state.elapsedMs = 0;
+        stopTick();
+        ui.trail.innerHTML = "";
+        setFeedback(
+          "已连接：后台正在录制。本页在连接前未参与该会话，无法确认完整时长与正文；" +
+          "下方数值显示为「—」，正文从连接后开始接收。",
+          "warn"
+        );
+      } else {
+        // 曾跟踪该会话，断线后重连：正文缺口无法补齐
+        state.capturedKnown = false;
+        startTick();
+        setFeedback(
+          "连接已恢复，后台仍在录制。断线期间的正文无法补齐，显示内容可能不完整。",
+          "warn"
+        );
+      }
+    } else {
+      // 后台不在录制
+      if (state.clockKnown) {
+        // 断开期间会话已结束，本页没有收到停止回执
+        state.capturedKnown = false;
+        setFeedback(
+          "已连接：后台已不在录制。断开期间会话已结束，本页未收到停止回执，存档结果未知。",
+          "warn"
+        );
+      } else {
+        setFeedback("已连接：后台当前没有录制会话，可以开始记录。", "ok");
+      }
+      state.rec = "idle";
+      state.clockKnown = false;
+      freezeElapsed();
+    }
+    render();
+  }
+
+  function onStarted(msg) {
+    state.durationMs = Number(msg.duration) || 0;
+    if (msg.fresh) {
+      // 新会话：由服务端确认后重置本页
+      state.rec = "recording";
+      state.captured = "";
+      state.capturedKnown = true;
+      state.clockKnown = true;
+      state.startTs = Date.now();
+      state.startDate = new Date();
+      state.elapsedMs = 0;
+      state.download = "none";
+      state.archiveText = "尚未收到停止回执";
+      state.finished = false;
+      state.stale = false;
+      ui.trail.innerHTML = "";
+      ui.findResult.textContent = "";
+      clearPending(true);
+      startTick();
+      setFeedback("服务端已确认开始记录。切到任意窗口打字都会被捕获。", "ok");
+    } else {
+      // 已在录制：不是新会话，不能重置本地计时
+      state.rec = "recording";
+      if (state.pending === "start") {
+        clearPending(true);
+        setFeedback("服务端确认已在录制中；该会话不是由本页新建，本页未获得完整起点。", "warn");
+      }
+    }
+    render();
+  }
+
+  function onPaused() {
+    state.rec = "paused";
+    if (state.pending === "pause") {
+      clearPending(true);
+      setFeedback("服务端已确认暂停。暂停期间不捕获按键。", "ok");
+    }
+    render();
+  }
+
+  function onResumed() {
+    state.rec = "recording";
+    if (state.pending === "pause") {
+      clearPending(true);
+      setFeedback("服务端已确认继续记录。", "ok");
+    }
+    render();
+  }
+
+  function onStopped(msg) {
+    var wasKnown = state.clockKnown;
+    var bodyKnown = state.capturedKnown;
+    state.rec = "idle";
+    freezeElapsed();
+    clearPending(true);
+
+    /* 服务端存档结果：独立、如实 */
+    if (msg.saved === true) {
+      state.archiveText = "服务端回执：保存函数返回成功（未做磁盘持久性/回读校验）";
+    } else if (msg.saved === false) {
+      state.archiveText = "服务端回执：写入失败，存档结果未确认";
+    } else {
+      state.archiveText = "服务端保存结果未确认（该回执未携带 saved 字段）";
+    }
+
+    /* 浏览器下载：仅当本页完整掌握会话时发起 */
+    if (wasKnown && bodyKnown) {
+      triggerDownload();
+      state.download = "attempted";
+    } else {
+      state.download = "skipped";
+    }
+
+    var parts = [msg.auto ? "服务端已确认：到时自动停止。" : "服务端已确认：已停止。"];
+    parts.push(state.archiveText + "。");
+    parts.push(state.download === "attempted"
+      ? "已发起 Markdown 下载；浏览器是否保存成功无法确认。"
+      : "本页未掌握完整会话，未自动下载。");
+    setFeedback(parts.join(" "), msg.saved === false ? "warn" : "ok");
+
+    state.clockKnown = false;
+    state.finished = wasKnown;
+    state.capturedKnown = bodyKnown;
+    render();
+  }
+
+  function onReset() {
+    state.rec = "idle";
+    state.finished = false;
+    state.captured = "";
+    state.capturedKnown = true;
+    state.clockKnown = false;
+    state.elapsedMs = 0;
+    state.durationMs = 0;
+    state.download = "none";
+    state.archiveText = "尚未收到停止回执";
+    state.stale = false;
+    stopTick();
+    ui.trail.innerHTML = "";
+    ui.findResult.textContent = "";
+    clearPending(true);
+    setFeedback("服务端已确认重置；当前会话缓冲已清空（不会删除历史存档文件）。", "ok");
+    render();
+  }
+
+  /* ---------------- WebSocket ---------------- */
+
+  var reconnectTimer = null;
+  var activeSocket = null;
+
+  function scheduleReconnect() {
+    if (reconnectTimer) return;
+    reconnectTimer = setTimeout(function () {
+      reconnectTimer = null;
+      connect();
+    }, RECONNECT_MS);
+  }
+
+  function handleMessage(msg) {
+    if (!msg || typeof msg !== "object") return;
+    switch (msg.action) {
+      case "connected": onConnected(msg); return;
+      case "started": onStarted(msg); return;
+      case "paused": onPaused(); return;
+      case "resumed": onResumed(); return;
+      case "stopped": onStopped(msg); return;
+      case "reset": onReset(); return;
+      default: applyKey(msg);
+    }
+  }
+
+  function onClose() {
+    state.connected = false;
+    state.conn = "offline";
+    var messages = [];
+    if (state.pending) {
+      messages.push("连接已断开：" + PENDING_LABEL[state.pending] + "请求未获确认，本页不会自动重试。");
+      clearPending(false);
+    }
+    // 断线只标“录制未知/最后状态过期”，绝不推断后台已停止
+    if (state.rec === "recording" || state.rec === "paused") {
+      messages.push("连接已断开，当前录制状态未知；不能据此认为后台已经停止。");
+    } else if (state.rec === "unknown") {
+      messages.push("连接已断开，后台状态未知；正在每 2 秒重试。");
+    } else {
+      messages.push("连接已断开；后台可能仍在录制，本页状态已过期。");
+    }
+    state.rec = "unknown";
+    state.stale = true;
+    freezeElapsed();
+    setFeedback(messages.join(" "), "warn");
+    render();
+    scheduleReconnect();
+  }
+
+  function connect() {
+    var ws;
+    try {
+      ws = new WebSocket(WS_URL);
+    } catch (e) {
+      scheduleReconnect();
+      return;
+    }
+    activeSocket = ws;
+    ws.onmessage = function (ev) {
+      var msg;
+      try { msg = JSON.parse(ev.data); } catch (e) { return; }
+      handleMessage(msg);
+    };
+    ws.onclose = function () {
+      if (activeSocket === ws) activeSocket = null;
+      onClose();
+    };
+    ws.onerror = function () {
+      try { ws.close(); } catch (e) { /* 关闭失败时等待 onclose */ }
+    };
+  }
+
+  /* ---------------- 操作 ---------------- */
+
+  function send(obj) {
+    if (!activeSocket || activeSocket.readyState !== WebSocket.OPEN) return false;
+    try {
+      activeSocket.send(JSON.stringify(obj));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function readDuration() {
+    var checked = document.querySelector('input[name="duration"]:checked');
+    if (!checked) return { ok: false, reason: "请选择记录时长。" };
+    if (checked.value !== "custom") {
+      return { ok: true, ms: Number(checked.value) };
+    }
+    var raw = ui.customNum.value.trim();
+    if (!/^[0-9]+$/.test(raw)) {
+      return { ok: false, reason: "自定义时长必须是正整数（不接受空值、0、负数或小数）。" };
+    }
+    var n = Number(raw);
+    if (!Number.isSafeInteger(n) || n < 1) {
+      return { ok: false, reason: "自定义时长必须是不小于 1 的整数。" };
+    }
+    var ms = n * Number(ui.customUnit.value);
+    if (!Number.isSafeInteger(ms) || ms < 1) {
+      return { ok: false, reason: "自定义时长超出可表示范围。" };
+    }
+    return { ok: true, ms: ms };
+  }
+
+  function doStart() {
+    if (state.pending) return;
+    if (!state.connected) {
+      setFeedback("未连接服务端，无法开始记录。", "warn");
+      return;
+    }
+    if (recActive()) return;
+    var d = readDuration();
+    if (!d.ok) {
+      ui.customNum.setAttribute("aria-invalid", "true");
+      ui.customNum.focus();
+      setFeedback(d.reason, "warn");
+      return;
+    }
+    ui.customNum.removeAttribute("aria-invalid");
+    if (!send({ action: "start", duration: d.ms })) {
+      setFeedback("开始请求未能发送（连接已断开），请稍后重试。", "warn");
+      return;
+    }
+    setPending("start", "已发送开始请求，等待服务端确认…（不会在确认前显示记录中）");
+  }
+
+  function doPause() {
+    if (state.pending || !recActive() || !state.connected) return;
+    if (!send({ action: "pause" })) {
+      setFeedback("暂停/继续请求未能发送（连接已断开）。", "warn");
+      return;
+    }
+    setPending("pause", "已发送暂停/继续请求，等待 paused/resumed 回执…");
+  }
+
+  function doStop() {
+    if (state.pending || !recActive() || !state.connected) return;
+    if (!send({ action: "stop" })) {
+      setFeedback("停止请求未能发送（连接已断开）。", "warn");
+      return;
+    }
+    setPending("stop", "已发送停止请求，等待服务端确认…（不会在回执前显示已停止）");
+  }
+
+  function doReset() {
+    if (state.pending || recActive() || !state.connected) return;
+    if (!send({ action: "reset" })) {
+      setFeedback("重置请求未能发送（连接已断开）。", "warn");
+      return;
+    }
+    setPending("reset", "已发送重置请求，等待服务端确认…");
+  }
+
+  /* ---------------- 查找 / 复制 / 下载 ---------------- */
+
+  function doFind(e) {
+    if (e) e.preventDefault();
+    var q = ui.findInput.value;
+    if (!state.captured) {
+      ui.findResult.textContent = "还没有可查找的正文。";
+      return;
+    }
+    if (!q) {
+      ui.findResult.textContent = "请输入要查找的内容（区分大小写）。";
+      return;
+    }
+    var idx = state.captured.indexOf(q);
+    if (idx < 0) {
+      ui.findResult.textContent = "未找到匹配内容（区分大小写，只定位首次匹配）。";
+      return;
+    }
+    var line = state.captured.slice(0, idx).split("\n").length;
+    ui.capture.focus();
+    ui.capture.setSelectionRange(idx, idx + q.length);
+    scrollTextareaTo(idx);
+    ui.findResult.textContent = "第 " + line + " 行，首次匹配。";
+  }
+
+  function scrollTextareaTo(idx) {
+    // 用与 textarea 同排版参数的镜像元素测量位置，避免写死行高
+    var cs = window.getComputedStyle(ui.capture);
+    var mirror = document.createElement("div");
+    mirror.style.position = "absolute";
+    mirror.style.visibility = "hidden";
+    mirror.style.pointerEvents = "none";
+    mirror.style.whiteSpace = "pre-wrap";
+    mirror.style.overflowWrap = "break-word";
+    mirror.style.boxSizing = "border-box";
+    mirror.style.width = ui.capture.clientWidth + "px";
+    ["fontFamily", "fontSize", "fontWeight", "lineHeight", "letterSpacing",
+     "paddingTop", "paddingRight", "paddingBottom", "paddingLeft",
+     "borderTopWidth", "borderRightWidth", "borderBottomWidth", "borderLeftWidth",
+     "tabSize"].forEach(function (p) {
+      mirror.style[p] = cs[p];
+    });
+    mirror.textContent = state.captured.slice(0, idx);
+    var marker = document.createElement("span");
+    marker.textContent = state.captured.slice(idx, idx + 1) || " ";
+    mirror.appendChild(marker);
+    document.body.appendChild(mirror);
+    var top = marker.offsetTop;
+    document.body.removeChild(mirror);
+    ui.capture.scrollTop = Math.max(0, top - ui.capture.clientHeight / 2);
+  }
+
+  function copyAll() {
+    if (!state.captured) {
+      setFeedback("还没有可复制的正文。", "warn");
+      return;
+    }
+    var text = state.captured;
+    var onOk = function () {
+      setFeedback("已复制 " + text.length + " 字符到剪贴板。", "ok");
+      toast("已复制 " + text.length + " 字符");
+    };
+    var onFail = function () {
+      setFeedback("复制失败：浏览器拒绝了剪贴板访问，请手动选择正文复制。", "warn");
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(onOk, fallbackCopy);
+    } else {
+      fallbackCopy();
+    }
+
+    function fallbackCopy() {
+      try {
+        ui.capture.focus();
+        ui.capture.select();
+        var ok = document.execCommand("copy");
+        ui.capture.setSelectionRange(0, 0);
+        if (ok) onOk(); else onFail();
+      } catch (e) {
+        onFail();
+      }
+    }
+  }
+
   function pad(n) { return String(n).padStart(2, "0"); }
+
   function stamp(d) {
     return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + " " +
            pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds());
   }
+
   function durationText() {
-    if (!durationMs || durationMs <= 0) return "不限时";
-    if (durationMs % 60000 === 0) return (durationMs / 60000) + " 分钟";
-    return (durationMs / 1000) + " 秒";
+    if (!state.durationMs || state.durationMs <= 0) return "不限时";
+    if (state.durationMs % 60000 === 0) return (state.durationMs / 60000) + " 分钟";
+    return (state.durationMs / 1000) + " 秒";
   }
-  function generateMarkdown() {
-    const now = new Date();
-    const cnt = captured.length;
-    const md =
-      "# 键盘输入记录（全局捕获）\n\n" +
-      "> 由「睡莲 · 全局键盘输入记录器」自动生成\n\n" +
+
+  function buildMarkdown() {
+    var started = state.startDate || new Date();
+    var elapsedSec = Math.max(0, Math.round(state.elapsedMs / 1000));
+    var md =
+      "# 键盘输入记录（全局捕获 · 浏览器下载副本）\n\n" +
+      "> 由「睡莲 · 全局键盘输入记录器」Web 页面生成\n\n" +
       "| 项目 | 内容 |\n" +
       "| --- | --- |\n" +
-      "| 记录时间 | " + stamp(now) + " |\n" +
-      "| 记录时长 | " + durationText() + " |\n" +
-      "| 字符数 | " + cnt + " |\n\n" +
+      "| 记录开始 | " + stamp(started) + " |\n" +
+      "| 已用时长 | " + fmt(elapsedSec * 1000) + " |\n" +
+      "| 配置时长 | " + durationText() + " |\n" +
+      "| 字符数 | " + state.captured.length + " |\n\n" +
       "## 输入内容\n\n" +
-      // 4 个反引号围栏：录制内容里出现 ``` 时不会截断代码块
-      "````text\n" + captured + "\n````\n";
-    const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    const file = "keyboard-recording-" + now.getFullYear() + pad(now.getMonth() + 1) +
-                 pad(now.getDate()) + "-" + pad(now.getHours()) + pad(now.getMinutes()) +
-                 pad(now.getSeconds()) + ".md";
-    a.href = url; a.download = file;
-    document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+      "````text\n" + state.captured + "\n````\n";
+    var blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "keyboard-recording-" + stamp(started).replace(/[-: ]/g, "").slice(0, 15) + ".md";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
   }
 
-  /* ---------- WebSocket ---------- */
-  function setConn(on) {
-    connected = on;
-    el.conn.className = "conn" + (on ? " on" : "");
-    el.connText.textContent = on ? "已连接" : "未连接";
-    el.btnStart.disabled = !on || isRecording;
-  }
-  function connect() {
-    try { ws = new WebSocket(WS_URL); }
-    catch (e) { setTimeout(connect, 2000); return; }
-    ws.onopen = function () { setConn(true); };
-    ws.onclose = function () {
-      setConn(false);
-      ws = null;
-      setTimeout(connect, 2000);   // 自动重连
-    };
-    ws.onmessage = function (ev) {
-      let msg; try { msg = JSON.parse(ev.data); } catch (e) { return; }
-      if (msg.action === "started") {
-        isRecording = true;
-        setPausedUI(false);
-        durationMs = msg.duration;
-        setStatus("recording", "记录中");
-        el.btnStart.disabled = true;
-        el.btnPause.disabled = false;
-        el.btnStop.disabled = false;
-        el.btnReset.disabled = true;
-        renderCountdown(durationMs);
-        startTick();
-      } else if (msg.action === "paused") {
-        setPausedUI(true);
-      } else if (msg.action === "resumed") {
-        setPausedUI(false);
-      } else if (msg.action === "stopped") {
-        isRecording = false;
-        setPausedUI(false);
-        stopTick();
-        setStatus("stopped", "已停止");
-        el.btnStart.disabled = !connected;
-        el.btnPause.disabled = true;
-        el.btnStop.disabled = true;
-        el.btnReset.disabled = false;
-        renderCountdown(0);
-        generateMarkdown();
-        toast(msg.auto ? "时间到，已自动生成并下载 Markdown ✿" : "已停止，已生成并下载 Markdown ✿");
-      } else if (msg.action === "reset") {
-        resetLocal();
-      } else if (msg.action === "connected") {
-        setConn(true);
-      } else {
-        // 按键事件
-        if (isRecording) applyKey(msg);
-      }
-    };
-    ws.onerror = function () { try { ws.close(); } catch (e) {} };
+  function triggerDownload() {
+    try {
+      buildMarkdown();
+    } catch (e) {
+      state.download = "skipped";
+    }
   }
 
-  /* ---------- 主流程 ---------- */
-  function setPausedUI(on) {
-    paused = on;
-    el.btnPause.textContent = on ? "继续" : "暂停";
-    if (isRecording) setStatus(on ? "paused" : "recording", on ? "已暂停" : "记录中");
-  }
-  function start() {
-    if (!connected || isRecording) return;
-    captured = "";
-    el.capture.value = "";
-    el.trail.innerHTML = "";
-    el.searchInfo.textContent = "";
-    updateCharCount();
-    el.capture.disabled = false;
-    setPausedUI(false);
-    ws.send(JSON.stringify({ action: "start", duration: durationMs }));
-  }
-  function stop() {
-    if (!connected || !isRecording) return;
-    ws.send(JSON.stringify({ action: "stop" }));
-  }
-  function togglePause() {
-    if (!connected || !isRecording) return;
-    ws.send(JSON.stringify({ action: "pause" }));
-  }
-  function reset() {
-    if (!connected) return;
-    ws.send(JSON.stringify({ action: "reset" }));
-    resetLocal();
-  }
-  function resetLocal() {
-    stopTick();
-    isRecording = false;
-    paused = false;
-    el.btnPause.textContent = "暂停";
-    captured = "";
-    el.capture.value = "";
-    el.trail.innerHTML = "";
-    el.searchInfo.textContent = "";
-    el.capture.disabled = true;
-    updateCharCount();
-    el.wpm.textContent = "0";
-    el.elapsed.textContent = "0:00";
-    setStatus("waiting", "等待中");
-    el.btnStart.disabled = !connected;
-    el.btnPause.disabled = true;
-    el.btnStop.disabled = true;
-    el.btnReset.disabled = true;
-    renderCountdown(durationMs);
-  }
+  /* ---------------- 事件绑定 ---------------- */
 
-  /* ---------- 查找 / 复制 ---------- */
-  function doSearch() {
-    const q = el.searchBox.value;
-    el.searchInfo.textContent = "";
-    if (!q || !captured) { el.searchInfo.textContent = captured ? "没有可查找的内容" : ""; return; }
-    const idx = captured.indexOf(q);
-    if (idx < 0) { el.searchInfo.textContent = "未找到"; return; }
-    const line = captured.substring(0, idx).split("\n").length;  // 第几行（1 起）
-    el.capture.disabled = false;
-    el.capture.focus();
-    el.capture.setSelectionRange(idx, idx + q.length);
-    // 滚动到目标行附近（行高 = 15px 字号 × 1.7 行距 ≈ 25.5px）
-    el.capture.scrollTop = Math.max(0, (line - 1) * 25.5 - el.capture.clientHeight / 2);
-    el.searchInfo.textContent = "第 " + line + " 行";
-  }
-  function copyAll() {
-    if (!captured) { toast("还没有可复制的内容 ✿"); return; }
-    const done = () => toast("已复制 " + captured.length + " 字符 ✿");
-    const fallback = function () {
-      el.capture.disabled = false;
-      el.capture.select();
-      try { document.execCommand("copy"); done(); } catch (e) { toast("复制失败，请手动选择复制"); }
-      if (!isRecording) el.capture.disabled = true;
-      else el.capture.setSelectionRange(captured.length, captured.length);
-    };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(captured).then(done, fallback);
-    } else fallback();
-  }
+  ui.btnStart.addEventListener("click", doStart);
+  ui.btnPause.addEventListener("click", doPause);
+  ui.btnStop.addEventListener("click", doStop);
+  ui.btnReset.addEventListener("click", doReset);
+  ui.findForm.addEventListener("submit", doFind);
+  ui.btnCopy.addEventListener("click", copyAll);
+  ui.presets.addEventListener("change", function () { render(); });
+  ui.customNum.addEventListener("input", function () {
+    ui.customNum.removeAttribute("aria-invalid");
+    render();
+  });
+  ui.customUnit.addEventListener("change", render);
 
-  el.btnStart.addEventListener("click", start);
-  el.btnPause.addEventListener("click", togglePause);
-  el.btnStop.addEventListener("click", stop);
-  el.btnReset.addEventListener("click", reset);
-  el.btnSearch.addEventListener("click", doSearch);
-  el.btnCopy.addEventListener("click", copyAll);
-  el.searchBox.addEventListener("keydown", function (e) { if (e.key === "Enter") doSearch(); });
-
-  renderCountdown(durationMs);
+  render();
   connect();
 })();
 </script>

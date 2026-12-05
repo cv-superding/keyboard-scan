@@ -1,14 +1,24 @@
 # keyboard-scan
 
+<img src="docs/assets/banner-v3/banner-keyboard-scan.png" alt="keyboard-scan — 纯本地的全局键盘记录器" width="900">
+
+<!-- 横幅 v3：用户已确认采用（2026-12-05）。v2 与 v1 分别保留在 docs/assets/banner-v2/ 和 docs/assets/banner-keyboard-scan.png 以便回滚。 -->
+
 > 睡莲 · 全局键盘输入记录器 — 莫奈印象派配色桌面程序
 
 ![Monet Water Lilies themed](https://img.shields.io/badge/theme-Monet%20Water%20Lilies-a9c3d4?style=flat-square)
 ![Platform](https://img.shields.io/badge/platform-Windows%2010+-0078d7?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)
+![Tests](https://img.shields.io/badge/tests-63%20passed%20locally-10b981?style=flat-square)
+![Local only](https://img.shields.io/badge/network-127.0.0.1%20only-8aa7ba?style=flat-square)
 
-一个 Windows 桌面全局键盘记录工具，采用莫奈《睡莲》印象派柔和配色，启动后自动捕获任意窗口的键盘输入，定时保存为 Markdown（含打字统计）与纯文本文件。
+**一个只把数据写进本机 `recordings/` 的 Windows 全局键盘记录器** —— 捕获任意窗口的按键，自动存成带打字统计的 Markdown 与纯文本，提供窗口 / 托盘 / Web 三种形态。
+
+采用莫奈《睡莲》印象派柔和配色，启动后自动捕获键盘输入，定时保存为 Markdown（含打字统计）与纯文本文件。
 
 **所有数据仅保存在本机** `recordings/` **目录，网络服务只监听 127.0.0.1，不上传任何内容。**
+
+> **源码预发布（tag `v1.1.0-preview.1`）。** 本页对应 tag `v1.1.0-preview.1`，是**尚未合并到 `main`** 的源码预发布：本轮只交付源码与文档，**没有构建新 EXE**。Releases 中已有的 EXE 属于旧版 `v1.0.0`，**不是本版产物**，也不包含本页描述的 Web 端与停止链修复。获取本版源码请检出该 tag，见[方式二](#方式二从源码运行)。
 
 ## ✨ 功能特性
 
@@ -39,20 +49,63 @@
 - **双格式存档** — 每轮同时保存：
   - `.md` — 完整报告：元信息表格 + 打字统计 + 正文
   - `.txt` — 纯正文，一行不多，方便脚本二次处理
-- **自动存盘** — 每 5 秒自动保存（间隔可配置），停止/退出时再保存一次，断电也最多丢 5 秒
+- **自动存盘** — 每 5 秒自动保存（间隔可配置），停止/退出时再保存一次
 
 ### 界面与体验
 
 - **莫奈配色 UI** — 雾蓝 / 淡紫 / 柔粉 / 灰绿渐变背景，柔和朦胧的印象派视觉风格；按钮有 hover / 按压反馈
-- **实时显示** — 字符数 + 已用时长 + 实时 WPM + 最近按键彩色轨迹标签（特殊键与普通键颜色区分）
-- **Web 端工具** — 实时界面（可选）支持：暂停/继续、内容查找（定位到第几行并选中）、一键复制全部文本
+- **实时显示** — 字符数 + 已用时长 + 实时 WPM + 最近按键彩色轨迹标签（特殊键与普通键颜色区分）；Web 页面在未确认会话起点时显示「—」或「≥」，不伪造完整时长
+- **Web 端工具** — 实时界面（可选）支持：开始/暂停/继续/停止/重置、录制中锁定时长、内容查找（选中首次匹配并显示行号）、一键复制全部文本；连接、录制与存档结果分开显示，断线只标状态未知
 - **三种形态** — 全功能窗口（GUI）/ 无窗口系统托盘 / 纯后台服务 + Web 界面，按场景选用
 
 ### 隐私与稳健性
 
 - **纯本地** — 键盘数据只写本地磁盘；HTTP/WebSocket 服务只绑定 127.0.0.1，且 HTTP 只提供前端页面，`recordings/` 等目录不可被下载
+- **跨站连接防护** — WebSocket 只接受来自本机页面 `http://127.0.0.1:8000` / `http://localhost:8000` 的浏览器连接（精确 Origin 白名单，拒绝其他网站发起的连接）；不带 Origin 的本机程序仍可连接，因此这是浏览器侧的跨站防护，**不是客户端身份认证**，不防御本机上的恶意程序
+- **测试** — `python -B -m pytest tests` 运行 63 项离线回归测试（仅 127.0.0.1 临时端口、虚构数据、fail-closed 假 `pynput`，不启动真实捕获/GUI；63 项为本机 Python 3.13.5 / websockets 17.4 下的实现者离线结果，非 CI、非独立实跑）
 - **超长录制保护** — 缓冲上限 100 万字符（约几十 MB），不限时挂后台几天也不会吃满内存；超出丢弃最早内容并在统计表格中注明截断量
 - **单文件 EXE** — 双击即用，无需安装 Python 或任何依赖
+
+## 🖼 界面预览
+
+下面几张截图来自**真实 Web 前端页面与真实服务端 handler / WebSocket 协议**：页面由 `server.py` 的 `Handler` 在 `127.0.0.1` 回环端口提供，前端通过真实 WebSocket 收发消息，浏览器侧按 Origin 白名单放行。截图使用 1280×1000 视口（全页截图，设备像素比 1）。
+
+> **录制后端已隔离，画面内为合成演示数据。** 截图时没有启动全局键盘钩子、没有读取真实前台窗口或输入法、没有写入项目既有 `recordings/`；合成按键由仓库内演示驱动 `docs/demo/run_isolated_demo.py` 注入到同一套 `Recorder` 逻辑。**这组图不代表「真实按键录制已在本机验证」**，只证明界面与前后端通信可用。图中「已用时间 / WPM」等数值由真实计时与真实收到的合成按键算出，不是预先写死的文案。
+>
+> 新版截图在 `docs/assets/screenshots/v2-2026-12-05/`；旧版页面截图原样保留在 `docs/assets/screenshots/legacy-2026-12-04/` 以便对照，**旧图不代表当前界面**。新版截图**尚未经过指定的图像理解工具复核**（该服务当前返回 401），仅经过自动化 DOM/几何/对比度检查，不能算作目视验收通过。
+
+**记录中** —— 已连接且后台正在录制；本页亲手发起该会话，因此计时可用。下方是已用时间、字符数、WPM 与最近的按键轨迹：
+
+![记录中](docs/assets/screenshots/v2-2026-12-05/web-ui-live-full.png)
+
+**已暂停** —— 收到服务端 `paused` 回执后状态变为「已暂停」、按钮变为「继续」：
+
+![已暂停](docs/assets/screenshots/v2-2026-12-05/web-ui-paused-full.png)
+
+**内容查找** —— 输入关键词后按 Enter 或点「查找」，选中首次匹配并显示行号：
+
+![内容查找](docs/assets/screenshots/v2-2026-12-05/web-ui-search-full.png)
+
+**已停止** —— 停止回执把三件事分开写：服务端存档结果、浏览器下载尝试、以及本页是否掌握完整会话。图中「已发起下载」只表示浏览器开始下载，不证明落盘成功。服务端存档一行来自停止回执里的 `saved` 布尔值：`true` 表示服务端保存函数返回成功，**不等于**磁盘持久性或回读校验；`false` 或缺失时页面明确写「未确认」，不会显示成功：
+
+![已停止](docs/assets/screenshots/v2-2026-12-05/web-ui-stopped-result.png)
+
+**断线状态未知** —— 后台服务中断后，连接标为「未连接」，录制状态明确写「状态未知」，不显示「已停止」；操作按钮全部禁用，页面每 2 秒重连：
+
+![断线未知](docs/assets/screenshots/v2-2026-12-05/web-ui-disconnected-unknown.png)
+
+**320 CSS 像素窄屏** —— 未出现横向溢出，主操作按钮仍可点到：
+
+![320 窄屏](docs/assets/screenshots/v2-2026-12-05/web-ui-width320.png)
+
+## 🏗 系统架构
+
+![keyboard-scan 系统架构](docs/assets/architecture.svg)
+
+- 三个入口（`app.py` 窗口版、`app_tray.py` 托盘版、`server.py` 后台版）**共用同一个 `capture.Recorder` 内核**，捕获规则一致；只有 `server.py` 额外提供本机 Web 界面。
+- 钩子线程持锁更新 `buffer + stats`，界面刷新与保存线程只读快照；产物只有本机 `recordings/` 下的 `.md` 与 `.txt`。
+- 架构图由 [Archify](https://github.com/tt-a1i/archify) 基于**固定提交 `383f301` 的已提交源码**生成（13 处源码引用经校验），交互版见 [`docs/architecture-keyboard-scan.html`](docs/architecture-keyboard-scan.html)。GitHub 的 README 与文件页都不会执行其中的 JavaScript，**下载到本地用浏览器打开**才能拖拽、缩放与查看节点详情。
+- **该图未重生成。** 它反映的是 `383f301` 的源码，不包含本轮改动（WebSocket Origin 白名单、HTTP 页面路径白名单、停止链修复、按连接发送链、新版 Web 页面）。图的基线保持原样，以免用旧图冒充新版本完整架构；需要最新结构时请以本文件与源码为准。
 
 ## 📖 记录规则
 
@@ -105,9 +158,21 @@ _on_press(key)
 3. 选择时长 → 点击「开始记录」
 4. 切到任意窗口打字即可，程序会在后台自动捕获并保存
 
+> ⚠️ **该 EXE 是旧版 `v1.0.0` 的构建，不是 `v1.1.0-preview.1`。** 本版为源码预发布，未附带新 EXE；如需本页描述的 Web 端与停止链修复，请按[方式二](#方式二从源码运行)检出 `v1.1.0-preview.1` 源码运行。
+
 ### 方式二：从源码运行
 
 ```bash
+# 0. 获取本轮源码：直接 clone 会落在旧 main（不含本版改动），需检出发布 tag
+git clone https://github.com/cv-superding/keyboard-scan.git
+cd keyboard-scan
+git fetch --tags
+git checkout v1.1.0-preview.1
+
+# 已有旧 clone 时：安全获取并切换，不清理你已有的工作区
+git fetch --tags origin
+git checkout v1.1.0-preview.1
+
 # 1. 创建虚拟环境并安装依赖
 python -m venv venv
 venv\Scripts\pip install pynput websockets pillow pystray
@@ -130,7 +195,14 @@ venv\Scripts\python server.py --save-interval 10  # 每 10 秒存盘
 
 ### Web 界面（配合 server.py）
 
-启动 `server.py` 后打开 <http://127.0.0.1:8000>：实时查看按键流、暂停/继续、倒计时与实时 WPM、内容查找、一键复制。多个浏览器标签页状态自动同步；界面选择的录制时长直接生效。
+启动 `server.py` 后打开 <http://127.0.0.1:8000>。页面把**连接、录制、请求确认、浏览器下载、服务器存档**分开表达：
+
+- **连接与录制独立。** 断线时连接显示「未连接」，录制显示「状态未知」，不会写成「已停止」；页面每 2 秒自动重连。
+- **操作要等回执。** 开始、暂停/继续、停止、重置发送后进入「等待确认」，收到对应消息才更新状态；超时或断线提示未确认，不自动重试，也不重复发送。
+- **录制中锁定时长。** 自定义时长必须是正整数（空值、0、负数、小数都会被拒绝并给出可见提示）。
+- **正文只读且同源。** 显示、查找、复制与字符统计都取同一份已捕获正文；查找用 Enter 或按钮触发，选中首次匹配并显示行号。
+- **停止结果分三行写清。** 服务端存档结果（以停止回执的 `saved` 为准）、浏览器下载尝试（只表示已发起）、以及本页是否掌握完整会话。
+- **后台可能先行录制。** 服务启动即开始捕获，网页打开前就可能已在记录；关闭页面不代表停止。记录范围为任意窗口，内容以明文保存在本机 `recordings/`。
 
 ## 📁 项目结构
 
@@ -142,6 +214,34 @@ keyboard-scan/
 ├── server.py                 # 无界面后台服务（WebSocket + HTTP，仅监听本机）
 ├── keyboard-recorder.html    # Web 前端界面（可选，配合 server.py 使用）
 ├── recordings/               # 输出目录（运行时自动创建，.gitignore 已排除）
+├── docs/
+│   ├── assets/
+│   │   ├── banner-v3/
+│   │   │   └── banner-keyboard-scan.png    # README 横幅（v3，用户已确认采用）
+│   │   ├── banner-v2/
+│   │   │   └── banner-keyboard-scan.png    # 候选 v2（未通过，保留以便回滚）
+│   │   ├── banner-keyboard-scan.png        # 初版横幅（保留以便回滚）
+│   │   ├── architecture.svg                # 架构图静态版（README 用）
+│   │   └── screenshots/                    # 真实 Web 界面截图（后端已隔离）
+│   │       ├── legacy-2026-12-04/          # 旧版页面截图（原样保留，仅供对照）
+│   │       │   ├── web-ui-live-full.png
+│   │       │   ├── web-ui-paused-full.png
+│   │       │   └── web-ui-search-full.png
+│   │       ├── v2-2026-12-05/              # 新版页面截图（本轮实现）
+│   │       │   ├── web-ui-live-full.png        # 记录中
+│   │       │   ├── web-ui-paused-full.png      # 已暂停
+│   │       │   ├── web-ui-search-full.png      # 内容查找命中
+│   │       │   ├── web-ui-stopped-result.png   # 停止：存档/下载/会话三分结果
+│   │       │   ├── web-ui-disconnected-unknown.png  # 断线：录制状态未知
+│   │       │   └── web-ui-width320.png         # 320 CSS 像素窄屏
+│   │       ├── architecture-html-1280.png  # 架构图交互版截图（原样保留）
+│   │       └── architecture-svg-1100.png   # 架构图静态版截图（原样保留）
+│   ├── architecture-keyboard-scan.html     # 架构图交互版（下载后本地打开）
+│   └── demo/
+│       ├── run_isolated_demo.py            # 隔离演示驱动（合成数据，无真实捕获）
+│       └── generate_banner_single_account.py  # 横幅生成薄封装（无密钥常量）
+├── tests/                    # 离线回归测试（127.0.0.1 临时端口）
+├── pytest.ini
 ├── LICENSE                   # MIT 许可证
 ├── dist/
 │   └── keyboard-recorder.exe # 打包好的单文件 EXE
@@ -227,6 +327,25 @@ venv\Scripts\pyinstaller --noconsole --uac-admin --onefile --name keyboard-recor
 **杀毒软件报毒怎么办？**
 PyInstaller 单文件 EXE 是误报重灾区，添加信任即可；不放心可用上面「从源码运行/打包」自行构建。
 
+## 🐞 停止链：已修复与仍存在的边界
+
+### 已修复（2026-12-05）
+
+**`do_stop()` 的 `UnboundLocalError`。** 原实现读取并赋值模块级 `auto_stop_handle`，但函数内只声明了 `global recording`，于是第一行读取就抛 `UnboundLocalError`：捕获确实停了，但异常发生在保存与 `stopped` 广播之前，前端停在「记录中/已暂停」，本轮最终内容不落盘。
+
+现已修复：`do_stop` 补上 `global auto_stop_handle`，并让到时回调携带**自己所属的定时句柄**做身份守卫——上一轮已入队、却在新会话开始后才执行的迟到回调，不会再停掉新一轮录制。回归覆盖手动停止、到时停止、无定时器、重复停止、空缓冲、旧句柄取消后越过到期点、迟到回调、多客户端 fan-out 与保存失败可见性（`tests/test_stop_chain.py`）。
+
+**跨连接的过期 `stopped`。** 停止时若正有一条慢连接，旧的 `stopped` 可能晚于新会话的 `started` 到达，前端于是误报「已停止」。现为每条连接维护一条发送链：投递顺序在调用时同步登记，同一连接上消息到达顺序等于服务端发起顺序；慢连接只拖慢自己，广播等待有上限，控制流程不被单条连接卡死。新会话的 `started` 同时广播给所有连接并带 `fresh: true`，其余页面不再停留在过期状态。回归见 `tests/test_protocol_order.py`（含真实 `ws_handler` 的可控 `await` 交错反例，不是让测试串行）。
+
+### 仍存在的边界（如实记录，不声称已解决）
+
+- **保存结果只是一个布尔回执，不是端到端落盘保证。** `stopped` 现在携带 `saved: true/false`：`true` 表示 `save_markdown()` 的两次写入（`.md` 与 `.txt`）都没有抛异常；`false` 表示其中至少一次失败，页面显示「服务端回执：写入失败，存档结果未确认」。字段缺失时（旧客户端/旧服务端混用）页面显示「服务端保存结果未确认」。**这三种情况都不做磁盘持久性、fsync 或写后回读校验**，因此「已写入」只代表保存函数返回成功，不构成端到端落盘证明。新增字段只增不改，旧客户端会忽略它、行为与之前一致。
+- **浏览器下载没有完成确认。** 停止后页面只发起下载，文案固定为「已发起下载；浏览器是否保存成功无法确认」。
+- **重连不能补齐历史。** `connected` 会带回当前真实录制状态与时长配置，但**不提供开始时间**，也不回放历史正文；中途打开或断线重连的页面会把已用时间显示为「—」、字符数标为「≥」，不会把本地重新计时冒充完整会话时长。
+- **暂停仍是 toggle。** `pause` 消息语义未改；页面在等待回执期间锁定按钮，超时或断线只提示「未确认」，不自动重试。
+- **未做真实端到端。** 上述验证都在 fail-closed 假 `pynput`、合成缓冲与隔离目录下完成，没有加载真实键盘钩子，也没有在真实浏览器长跑中复现。
+- **未验证的交付面（源码预发布保留）。** 真实键盘钩子在真实桌面上的行为、真实移动设备与辅助技术（读屏等）下的可用性、磁盘持久性与写后文件回读、浏览器下载是否真正落盘，均未验证。截图**未经指定的图像理解工具复核**（该服务返回 401），只有自动化 DOM/几何/对比度检查，**不构成目视验收通过**。架构图仍标注旧基线 `383f301`，不代表本版新增结构。
+
 ## 🎨 配色方案
 
 取自莫奈《睡莲》系列画作的典型色调：
@@ -246,6 +365,32 @@ PyInstaller 单文件 EXE 是误报重灾区，添加信任即可；不放心可
 - **暂停与限时的关系**：暂停只挂起捕获，限时录制的选择时长（倒计时）仍按实际时间流逝计算
 - **隐私提示**：这是记录自己键盘输入的工具，记录内容含敏感信息（密码等）时请自行妥善保管 `recordings/` 目录；暂停功能可用于临时跳过敏感输入
 - **保存位置**：文件保存在 EXE 同目录下的 `recordings/` 文件夹中
+
+## 🧪 文档素材的复现方式
+
+README 里的截图和架构图都能在本地重新生成，全程不需要真实按键、不需要外网：
+
+```bash
+# 1) 隔离演示：真实页面 + 真实 handler/WebSocket，合成按键，录制目录指向临时位置
+python -B docs/demo/run_isolated_demo.py --record-dir .work/demo-recordings
+#    然后浏览器打开 http://127.0.0.1:8011/ ；结束方式：Ctrl+C 或创建 .work/stop 文件
+
+# 2) 架构图：基于固定提交重新校验并渲染
+#    注意：以下命令依赖本地 .archify/ 生成目录，该目录不入库。
+#    未保留该目录时请先用 Archify 重新生成，或直接跳过此步——
+#    仓库已提供 docs/assets/architecture.svg 与 docs/architecture-keyboard-scan.html 可直接阅读。
+node <archify>/bin/archify.mjs finalize architecture \
+  .archify/architecture-keyboard-scan-20261204-204831/candidate.json \
+  .archify/architecture-keyboard-scan-20261204-204831/keyboard-scan-architecture.html \
+  --repo-root . --quality showcase --json
+node <archify>/bin/export-svg.mjs \
+  .archify/architecture-keyboard-scan-20261204-204831/keyboard-scan-architecture.html \
+  docs/assets/architecture.svg auto
+```
+
+演示驱动的安全边界：导入 `capture` 之前先注入 fail-closed 的假 `pynput`（任何启动真实监听器的调用都会 `AssertionError`），前台窗口与 IME 查询替换为进程内合成桩，拒绝写入生产 `recordings/`。WebSocket 仍走生产代码的 Origin 精确白名单，只是把允许来源改为本次回环端口。
+
+横幅由 `docs/demo/generate_banner_single_account.py` 封装调用（薄 wrapper，不含任何密钥常量），固定使用主账号与单一图像模型、不轮换备用账号；提示词只含公开项目摘要，不上传截图或输入日志。当前引用的是 **v3**（`docs/assets/banner-v3/`，提示词见 `docs/assets/evidence/banner-prompt-v3.txt`），**已由用户于 2026-12-05 确认采用**；v2 与初版分别保留在 `docs/assets/banner-v2/` 和 `docs/assets/banner-keyboard-scan.png` 以便回滚。该确认来自用户本人，**不是**自动化图像理解检查的结果——工具侧的视觉复核始终未完成（图像理解服务返回 401），因此这里不声称字形或画风已由工具验证。
 
 ## 🔧 技术栈
 
