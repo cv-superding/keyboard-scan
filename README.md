@@ -18,7 +18,7 @@
 
 **所有数据仅保存在本机** `recordings/` **目录，网络服务只监听 127.0.0.1，不上传任何内容。**
 
-> **源码预发布（tag `v1.1.0-preview.2`）。** 本页对应 tag `v1.1.0-preview.2`，是**尚未合并到 `main`** 的源码预发布。Release 另附两个**新文件名**的 EXE（`keyboard-recorder-v1.1.0-preview.2.exe`、`keyboard-recorder-tray-v1.1.0-preview.2.exe`），构建源码为提交 `310660e`（应用源码与本 tag 一致）；构建与核查范围见[从源码打包 EXE](#-从源码打包-exe)，**成品未启动验证**。`v1.0.0` 的两个旧 EXE 仍在原 Release，未被覆盖。获取本版源码请检出该 tag，见[方式二](#方式二从源码运行)。
+> **源码预发布（tag `v1.1.0-preview.2`）。** 本页对应 tag `v1.1.0-preview.2`，是**尚未合并到 `main`** 的源码预发布。Release 另附两个**新文件名**的**实验性** EXE（`keyboard-recorder-v1.1.0-preview.2.exe`、`keyboard-recorder-tray-v1.1.0-preview.2.exe`），构建源码为提交 `310660e`（应用源码与本 tag 一致）；两者只是 GUI / 托盘入口，**不含 Web 界面、`websockets` 或 `server.py`**；构建与核查范围见[从源码打包 EXE](#-从源码打包-exe)，**成品从未启动验证**。`v1.0.0` 的两个旧 EXE 仍在原 Release，未被覆盖。获取本版源码请检出该 tag，见[方式二](#方式二从源码运行)。
 
 > **旧 tag 完整保留、历史不改写。** `v1.1.0-preview.1` 与 `v1.0.0` 的 tag、Release 与资产都保持原样，本版是叠加在其后的新提交与新 tag。`main` 仍未合并本版。变更明细见 [`docs/CHANGELOG.md`](docs/CHANGELOG.md)。
 
@@ -66,7 +66,7 @@
 - **跨站连接防护** — WebSocket 只接受来自本机页面 `http://127.0.0.1:8000` / `http://localhost:8000` 的浏览器连接（精确 Origin 白名单，拒绝其他网站发起的连接）；不带 Origin 的本机程序仍可连接，因此这是浏览器侧的跨站防护，**不是客户端身份认证**，不防御本机上的恶意程序
 - **测试** — `python -B -m pytest tests` 运行 63 项离线回归测试（仅 127.0.0.1 临时端口、虚构数据、fail-closed 假 `pynput`，不启动真实捕获/GUI；63 项为本机 Python 3.13.5 / websockets 17.4 下的实现者离线结果，非 CI、非独立实跑）
 - **超长录制保护** — 缓冲上限 100 万字符（约几十 MB），不限时挂后台几天也不会吃满内存；超出丢弃最早内容并在统计表格中注明截断量
-- **单文件 EXE** — 双击即用，无需安装 Python 或任何依赖
+- **单文件 EXE（实验性，成品未启动验证）** — 构建为单文件、无需安装 Python；本版两个 EXE 只通过包内依赖/资源审计与隔离导入冒烟，**从未启动**，详见[本机构建事实](#本机构建事实2026-12-08如实记录)
 
 ## 🖼 界面预览
 
@@ -156,14 +156,18 @@ _on_press(key)
 
 ## 📦 快速使用
 
-### 方式一：直接运行 EXE（推荐）
+### 方式一：运行 EXE（实验性，成品未启动验证）
 
-1. 从 [Releases](../../releases) 下载 `keyboard-recorder-v1.1.0-preview.2.exe`（本版）或 `keyboard-recorder.exe`（旧版 `v1.0.0`）
-2. **右键 → 以管理员身份运行**（全局键盘钩子需要管理员权限才能捕获所有窗口的按键）
-3. 选择时长 → 点击「开始记录」
-4. 切到任意窗口打字即可，程序会在后台自动捕获并保存
+> ⚠️ **本版两个 EXE 是实验性 Windows 构建，从未被启动过。** 它们只通过了包内依赖/资源审计与隔离导入冒烟（探针不调用 `Listener.start()`），GUI 绘制、托盘交互、真实 IME 捕获、真实落盘均未验证，因此**不提供「双击即用 / 已可用」的保证**。想稳妥使用请按[方式二](#方式二从源码运行)运行源码。
 
-> ⚠️ **`keyboard-recorder.exe` 这个文件名属于旧版 `v1.0.0` 的构建。** 本版的新产物用独立文件名 `keyboard-recorder-v1.1.0-preview.2.exe` / `keyboard-recorder-tray-v1.1.0-preview.2.exe`，只挂在 `v1.1.0-preview.2` Release 下，**不覆盖**旧资产。新产物已通过包内依赖/资源审计与隔离导入冒烟，但**未启动验证**（详见[从源码打包 EXE](#-从源码打包-exe)）；如需本页描述的 Web 端与停止链修复，也可按[方式二](#方式二从源码运行)检出 `v1.1.0-preview.2` 源码运行。
+1. 从 [Releases](../../releases) 下载 `keyboard-recorder-v1.1.0-preview.2.exe`（GUI 版）或 `keyboard-recorder-tray-v1.1.0-preview.2.exe`（托盘版）；旧版文件名 `keyboard-recorder.exe` 属于 `v1.0.0`
+2. 运行前请知悉：`--uac-admin` 构建会在启动时**申请管理员权限**，程序随后立即安装**全局键盘钩子**开始捕获任意窗口的按键——这两点都在你双击后立刻发生
+3. 若系统弹出安全警告，**不要为了运行未验证产物而关闭杀毒或绕过提示**；请先核对来源与 SHA256（见 Release 说明），存在告警就停止运行并自行排查
+4. 选择时长 → 点击「开始记录」，切到任意窗口打字即可（以上为按源码推断的正常流程，本版**未在成品上实际走通**）
+
+> **这两个 EXE 不是 Web 版。** 包内审计确认它们不含 `keyboard-recorder.html`、`websockets` 或 `server.py`，只有 GUI / 托盘入口。README 本页描述的 Web 界面与 `server.py` 停止链修复，须按[方式二](#方式二从源码运行)检出 `v1.1.0-preview.2` 源码运行 `server.py`；构建绑定 `310660e` 也不代表启动 GUI / 托盘就能用 Web。
+>
+> **`keyboard-recorder.exe` 这个文件名属于旧版 `v1.0.0` 的构建。** 本版新产物用独立文件名 `keyboard-recorder-v1.1.0-preview.2.exe` / `keyboard-recorder-tray-v1.1.0-preview.2.exe`，只挂在 `v1.1.0-preview.2` Release 下，**不覆盖**旧资产。构建与核查范围见[从源码打包 EXE](#-从源码打包-exe)。
 
 ### 方式二：从源码运行
 
@@ -253,7 +257,7 @@ keyboard-scan/
 ├── pytest.ini
 ├── LICENSE                   # MIT 许可证
 ├── dist/
-│   └── keyboard-recorder.exe # 打包好的单文件 EXE
+│   └── keyboard-recorder.exe # 打包输出目录（执行打包命令后生成，未入库）
 └── README.md
 ```
 
@@ -343,7 +347,7 @@ venv\Scripts\pyinstaller --noconsole --uac-admin --onefile --name keyboard-recor
 确认 `server.py` 正在运行；端口是 8000（页面）和 8765（WebSocket），只监听本机；页面会每 2 秒自动重连。
 
 **杀毒软件报毒怎么办？**
-PyInstaller 单文件 EXE 是误报重灾区，添加信任即可；不放心可用上面「从源码运行/打包」自行构建。
+先核对来源与校验值：确认下载自本仓库 Release，并用 Release 说明里的 SHA256 比对。**若存在告警，停止运行并自行排查**，不要直接添加信任或绕过安全提示——本版 EXE 本身未经验证。想规避未验证产物，可用上面「从源码运行/打包」自行构建。
 
 ## 🐞 停止链：已修复与仍存在的边界
 
@@ -386,7 +390,7 @@ PyInstaller 单文件 EXE 是误报重灾区，添加信任即可；不放心可
 ## ⚠️ 注意事项
 
 - **管理员权限**：全局键盘钩子需要以管理员身份运行才能捕获所有窗口的按键
-- **杀毒误报**：Windows Defender 可能对 EXE 报毒（PyInstaller 打包常见问题），添加信任即可
+- **杀毒告警**：Windows Defender 等可能对 PyInstaller 单文件 EXE 报警。本版 EXE 未经运行验证，出现告警请先核对来源与 SHA256，**停止运行并排查**，不要为了运行未验证产物而关闭杀毒或添加信任
 - **中文输入法**：三版本均支持记录拼音/五笔等 IME 合成上屏的中文（原始拼音不录入）；个别输入法的非常规行为可能存在兼容差异
 - **暂停与限时的关系**：暂停只挂起捕获，限时录制的选择时长（倒计时）仍按实际时间流逝计算
 - **隐私提示**：这是记录自己键盘输入的工具，记录内容含敏感信息（密码等）时请自行妥善保管 `recordings/` 目录；暂停功能可用于临时跳过敏感输入
