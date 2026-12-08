@@ -28,18 +28,30 @@
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; min-height: 100%; }
+  /* 底色铺满整个文档，而不是只覆盖视口：
+     - 根元素给一层不重复的线性底色，长页面滚动到最底部也不会露出纯白；
+     - body 的径向色斑按元素自身的百分比定位（页面越长，色斑分布越开），
+       不再使用 background-attachment: fixed —— 固定背景在整页截图与长文档里
+       只铺一个视口高度，视口下方留白就是此前“渐变与白底硬分界”的来源。 */
+  html {
+    background: #eef1ea linear-gradient(135deg, #eef3f4 0%, #f3eef2 45%, #eef1ea 100%);
+    background-repeat: no-repeat;
+  }
   body {
     font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
     font-size: 14px; line-height: 1.6;
     color: var(--ink);
     padding: 24px 16px 48px;
-    background:
+    min-height: 100vh;
+    background-color: #eef3f4;
+    background-image:
       radial-gradient(1100px 640px at 10% 6%,  rgba(232,201,214,0.55), transparent 62%),
       radial-gradient(1000px 720px at 90% 10%, rgba(200,184,216,0.50), transparent 62%),
       radial-gradient(1200px 820px at 72% 96%, rgba(174,191,169,0.42), transparent 64%),
       radial-gradient(1100px 760px at 20% 94%, rgba(169,195,212,0.52), transparent 62%),
       linear-gradient(135deg, #eef3f4 0%, #f3eef2 45%, #eef1ea 100%);
-    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
   }
   h1, h2, p, dl, dd, dt { margin: 0; }
   button, input, select, textarea { font: inherit; color: inherit; }

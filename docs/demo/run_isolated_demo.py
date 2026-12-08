@@ -108,22 +108,32 @@ def _patch_win32_surface():
     capture.ime_strings = lambda hwnd=None: ("", "")
 
 
-# 合成按键脚本：字母/空格/退格/换行/特殊键/IME 上屏交替出现，
+# 合成按键脚本：一段连贯的演示正文（多行、含空格/标点/退格修正/特殊键/IME 上屏），
 # 用于同时展示正文、按键轨迹、统计与应用分布。
+# 只在开头运行一遍，不循环回卷：此前脚本循环会把上一轮结尾的 "." 直接拼到
+# 新一轮的 "The ..." 前面，截图中出现 ".The quick ..." 这种前导点与拼接痕迹。
 SCRIPT = []
-for ch in "The quick brown fox jumps over the lazy dog. ":
+for ch in "Local keyboard capture demo. ":
     SCRIPT.append(("char", ch))
-SCRIPT.append(("key", fake_keyboard.Key.backspace))
+for ch in "Every keystroke stays on this machine, ":
+    SCRIPT.append(("char", ch))
+for ch in "and the recording is saved as Markdown.":
+    SCRIPT.append(("char", ch))
+SCRIPT.append(("key", fake_keyboard.Key.backspace))   # 退格修掉句号
 SCRIPT.append(("char", "!"))
 SCRIPT.append(("key", fake_keyboard.Key.enter))
-for ch in "keyboard-scan demo recording":
+for ch in "Pause, resume, search and stop all wait ":
+    SCRIPT.append(("char", ch))
+for ch in "for a server receipt before the page changes.":
     SCRIPT.append(("char", ch))
 SCRIPT.append(("key", fake_keyboard.Key.enter))
 SCRIPT.append(("special", fake_keyboard.Key.shift))
 SCRIPT.append(("special", fake_keyboard.Key.left))
 SCRIPT.append(("ime", "你好，世界"))
-SCRIPT.append(("char", " "))
-for ch in "local only, no upload.":
+for ch in " —— 中文输入法上屏同样会被记录。":
+    SCRIPT.append(("char", ch))
+SCRIPT.append(("key", fake_keyboard.Key.enter))
+for ch in "No upload, no network beyond 127.0.0.1.":
     SCRIPT.append(("char", ch))
 
 
@@ -146,16 +156,35 @@ def _dispatch(item):
         server.rec._add_text(payload, APPS[_state["app_idx"] % len(APPS)])
 
 
-async def _typing_loop(stop_event):
-    """持续合成输入，直到停止；暂停时 _on_press 会按真实逻辑忽略。"""
-    i = 0
-    while not stop_event.is_set():
-        item = SCRIPT[i % len(SCRIPT)]
-        _dispatch(item)
-        if item[0] == "char" and item[1] == " ":
-            _state["app_idx"] += 1  # 换一个合成应用名，形成应用分布
-        i += 1
-        await asyncio.sleep(0.12)
+async def _typing_loop(stop_event, repeat=1, delay=0.0):
+    """按脚本打演示正文；repeat>1 时用空行分隔多遍，绝不把上一遍结尾直接拼到
+    下一遍开头（此前无限循环造成截图中出现前导点与拼接痕迹）。
+
+    暂停时 _on_press 会按真实逻辑忽略，被忽略的脚本项不会补打——这与真实
+    用户暂停期间不按键的语义一致。每打空一格换一个合成应用名，形成应用分布。
+    """
+    if delay > 0:
+        # 给页面留出建立会话的时间，避免演示正文的前半段在页面订阅之前就打掉
+        try:
+            await asyncio.wait_for(stop_event.wait(), delay)
+            return
+        except asyncio.TimeoutError:
+            pass
+    for p in range(max(1, repeat)):
+        if p:
+            # 段落分隔：两个换行，保证正文结构清楚
+            for _ in range(2):
+                if stop_event.is_set():
+                    return
+                _dispatch(("key", fake_keyboard.Key.enter))
+                await asyncio.sleep(0.12)
+        for item in SCRIPT:
+            if stop_event.is_set():
+                return
+            _dispatch(item)
+            if item[0] == "char" and item[1] == " ":
+                _state["app_idx"] += 1
+            await asyncio.sleep(0.12)
 
 
 def _free_or_fixed_port(preferred):
@@ -189,6 +218,10 @@ def main():
     ap.add_argument("--ws-port", type=int, default=8765)
     ap.add_argument("--record-dir", default=os.path.join(PROJECT_ROOT, ".work", "demo-recordings"))
     ap.add_argument("--stop-file", default=os.path.join(PROJECT_ROOT, ".work", "stop"))
+    ap.add_argument("--repeat", type=int, default=3,
+                    help="演示正文重复遍数（每遍之间以空行分隔，默认 3）")
+    ap.add_argument("--typing-delay", type=float, default=0.0,
+                    help="启动后延迟多少秒开始合成输入（便于先让页面建立会话，默认 0）")
     args = ap.parse_args()
 
     _patch_win32_surface()
@@ -216,7 +249,7 @@ def main():
         server.loop = asyncio.get_running_loop()
         server.rec.on_key = server._on_key   # 与生产 main() 相同的事件出口
         stop_event = asyncio.Event()
-        typer = asyncio.create_task(_typing_loop(stop_event))
+        typer = asyncio.create_task(_typing_loop(stop_event, args.repeat, args.typing_delay))
         # 与生产一致：启动即开始录制；不限时，避免演示过程中自动停止。
         server.start_recording(duration_override=0)
         print(json.dumps({
