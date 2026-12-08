@@ -1,0 +1,111 @@
+{
+  "collectedAt": "2026-12-08T14:38:45.818Z",
+  "file": "file:///F:/Code/Orca-Projects/Bots-WorkSpace/xiao-git/keyboard-scan/docs/architecture-keyboard-scan.html",
+  "results": [
+    {
+      "id": "theme",
+      "name": "主题切换",
+      "expected": "切到另一侧主题，背景色与标签同步变化",
+      "actual": "theme=light→dark; bg=rgb(248, 250, 252)→rgb(2, 6, 23); label=深色",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "theme-back",
+      "name": "主题切回",
+      "expected": "切回初始主题",
+      "actual": "light→dark→light",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "zoom-in",
+      "name": "放大",
+      "expected": "百分比 >100%，svg transform 带 scale",
+      "actual": "percent=100%→150%; scale=1→1.5; transform=matrix(1.5, 0, 0, 1.5, -303.5, -161)",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "zoom-out",
+      "name": "缩小",
+      "expected": "逐步回落到 100%，缩小按钮在 100% 时禁用",
+      "actual": "percent=150%→125%→100%; scale=1; outDisabled=true",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "reset",
+      "name": "复位",
+      "expected": "点击复位后回到 100% 且无平移",
+      "actual": "percent=100%; scale=1; transform=matrix(1, 0, 0, 1, 0, 0)",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "node-focus",
+      "name": "节点选择/详情",
+      "expected": "语义护照可见，标签=capture.Recorder，证据链接≥1",
+      "actual": "{\"hidden\":false,\"label\":\"capture.Recorder\",\"kind\":\"后端\",\"evidenceCount\":2,\"summary\":\"2 条出向 · 3 条入向\",\"pressed\":\"true\",\"detailLevel\":\"full\"}",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "node-focus-clear",
+      "name": "关闭详情",
+      "expected": "语义护照隐藏",
+      "actual": true,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "export-menu",
+      "name": "导出菜单",
+      "expected": "点击导出后菜单展开",
+      "actual": true,
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "export-png",
+      "name": "导出 PNG",
+      "expected": "下载目录新增 PNG 且体积>10KB",
+      "actual": "files=[\"keyboard-scan.png\"]; bytes=746727",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "export-svg",
+      "name": "导出 SVG",
+      "expected": "下载目录新增 SVG 且含 <svg 根与 viewBox",
+      "actual": "files=[\"keyboard-scan.svg\"]; head=<svg viewBox=\"0 0 1320 700\" role=\"img\" lang=\"zh-CN\" aria-labelledby=\"archify-dia",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "preset",
+      "name": "视觉风格切换",
+      "expected": "classic → signal-flow",
+      "actual": "classic→signal-flow",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "present",
+      "name": "演示模式",
+      "expected": "按钮 aria-pressed=true",
+      "actual": "{\"pressed\":\"true\",\"embed\":\"true\"}",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "node-finder",
+      "name": "节点查找",
+      "expected": "点击查找按钮后对话框可见",
+      "actual": true,
+      "pass": true,
+      "note": ""
+    }
+  ],
+  "note": "headless Chrome 真实点击实测；每条 pass 均为计算样式/下载文件核验，非 DOM 静态判断"
+}

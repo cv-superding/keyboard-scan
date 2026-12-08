@@ -1,0 +1,295 @@
+{
+  "collectedAt": "2026-12-08T14:53:36.006Z",
+  "servedHtml": {
+    "sha256": "6ab9706f6ae8ab117ab23b636d8dfb126a2b2410a473938986c97e877b8236bc",
+    "bytes": 46089,
+    "hasHtmlRootBackground": true,
+    "hasFixedAttachment": false
+  },
+  "shots": [
+    {
+      "id": "live",
+      "path": ".work/shots-v3g/web-ui-live-full.png",
+      "state": {
+        "conn": "已连接",
+        "rec": "记录中",
+        "recCaption": "已用时长按本页确认的会话起点计算",
+        "feedback": "服务端已确认开始记录。切到任意窗口打字都会被捕获。",
+        "archive": "尚未收到停止回执",
+        "download": "未发起",
+        "elapsed": "00:40",
+        "remaining": "不限时",
+        "characters": "257",
+        "wpm": "79",
+        "bodyLen": 257,
+        "bodyHead": "Local keyboard capture demo. Every keystroke stays on this machine, and the reco",
+        "bodyNote": "正文来自本页连接后收到的实时按键",
+        "findResult": "",
+        "trail": 24,
+        "btnStart": true,
+        "btnPause": false,
+        "btnPauseLabel": "暂停",
+        "btnStop": false,
+        "btnReset": true,
+        "durationLocked": true,
+        "customDisabled": true,
+        "scrollWidth": 1280,
+        "innerWidth": 1280,
+        "scrollHeight": 1321,
+        "innerHeight": 1000
+      }
+    },
+    {
+      "id": "paused",
+      "path": ".work/shots-v3g/web-ui-paused-full.png",
+      "state": {
+        "conn": "已连接",
+        "rec": "已暂停",
+        "recCaption": "暂停期间不捕获按键；恢复以服务端回执为准",
+        "feedback": "服务端已确认暂停。暂停期间不捕获按键。",
+        "archive": "尚未收到停止回执",
+        "download": "未发起",
+        "elapsed": "00:41",
+        "remaining": "不限时",
+        "characters": "257",
+        "wpm": "76",
+        "bodyLen": 257,
+        "bodyHead": "Local keyboard capture demo. Every keystroke stays on this machine, and the reco",
+        "bodyNote": "正文来自本页连接后收到的实时按键",
+        "findResult": "",
+        "trail": 24,
+        "btnStart": true,
+        "btnPause": false,
+        "btnPauseLabel": "继续",
+        "btnStop": false,
+        "btnReset": true,
+        "durationLocked": true,
+        "customDisabled": true,
+        "scrollWidth": 1280,
+        "innerWidth": 1280,
+        "scrollHeight": 1321,
+        "innerHeight": 1000
+      }
+    },
+    {
+      "id": "search",
+      "path": ".work/shots-v3g/web-ui-search-full.png",
+      "state": {
+        "conn": "已连接",
+        "rec": "记录中",
+        "recCaption": "已用时长按本页确认的会话起点计算",
+        "feedback": "服务端已确认继续记录。",
+        "archive": "尚未收到停止回执",
+        "download": "未发起",
+        "elapsed": "00:43",
+        "remaining": "不限时",
+        "characters": "257",
+        "wpm": "72",
+        "bodyLen": 257,
+        "bodyHead": "Local keyboard capture demo. Every keystroke stays on this machine, and the reco",
+        "bodyNote": "正文来自本页连接后收到的实时按键",
+        "findResult": "第 1 行，首次匹配。",
+        "trail": 24,
+        "btnStart": true,
+        "btnPause": false,
+        "btnPauseLabel": "暂停",
+        "btnStop": false,
+        "btnReset": true,
+        "durationLocked": true,
+        "customDisabled": true,
+        "scrollWidth": 1280,
+        "innerWidth": 1280,
+        "scrollHeight": 1321,
+        "innerHeight": 1000
+      }
+    },
+    {
+      "id": "stopped",
+      "path": ".work/shots-v3g/web-ui-stopped-result.png",
+      "state": {
+        "conn": "已连接",
+        "rec": "未在录制",
+        "recCaption": "后台当前没有录制会话",
+        "feedback": "服务端已确认：已停止。 服务端回执：保存函数返回成功（未做磁盘持久性/回读校验）。 已发起 Markdown 下载；浏览器是否保存成功无法确认。",
+        "archive": "服务端回执：保存函数返回成功（未做磁盘持久性/回读校验）",
+        "download": "已发起下载；浏览器是否保存成功无法确认",
+        "elapsed": "00:43",
+        "remaining": "不限时",
+        "characters": "257",
+        "wpm": "72",
+        "bodyLen": 257,
+        "bodyHead": "Local keyboard capture demo. Every keystroke stays on this machine, and the reco",
+        "bodyNote": "正文来自本页连接后收到的实时按键",
+        "findResult": "第 1 行，首次匹配。",
+        "trail": 24,
+        "btnStart": false,
+        "btnPause": true,
+        "btnPauseLabel": "暂停",
+        "btnStop": true,
+        "btnReset": false,
+        "durationLocked": false,
+        "customDisabled": true,
+        "scrollWidth": 1280,
+        "innerWidth": 1280,
+        "scrollHeight": 1321,
+        "innerHeight": 1000
+      }
+    },
+    {
+      "id": "width320",
+      "path": ".work/shots-v3g/web-ui-width320.png",
+      "state": {
+        "conn": "已连接",
+        "rec": "未在录制",
+        "recCaption": "后台当前没有录制会话",
+        "feedback": "已连接：后台当前没有录制会话，可以开始记录。",
+        "archive": "尚未收到停止回执",
+        "download": "未发起",
+        "elapsed": "—",
+        "remaining": "不限时",
+        "characters": "0",
+        "wpm": "—",
+        "bodyLen": 0,
+        "bodyHead": "",
+        "bodyNote": "正文来自本页连接后收到的实时按键",
+        "findResult": "",
+        "trail": 0,
+        "btnStart": false,
+        "btnPause": true,
+        "btnPauseLabel": "暂停",
+        "btnStop": true,
+        "btnReset": false,
+        "durationLocked": false,
+        "customDisabled": true,
+        "scrollWidth": 320,
+        "innerWidth": 320,
+        "scrollHeight": 1917,
+        "innerHeight": 900
+      }
+    },
+    {
+      "id": "disconnected",
+      "path": ".work/shots-v3g/web-ui-disconnected-unknown.png",
+      "state": {
+        "conn": "未连接",
+        "rec": "状态未知",
+        "recCaption": "连接已断开；以下为本页最后已知状态，之后未知",
+        "feedback": "连接已断开，后台状态未知；正在每 2 秒重试。",
+        "archive": "服务端回执：保存函数返回成功（未做磁盘持久性/回读校验）",
+        "download": "已发起下载；浏览器是否保存成功无法确认",
+        "elapsed": "00:43",
+        "remaining": "不限时",
+        "characters": "257",
+        "wpm": "72",
+        "bodyLen": 257,
+        "bodyHead": "Local keyboard capture demo. Every keystroke stays on this machine, and the reco",
+        "bodyNote": "正文截止到断开时刻；之后的内容未知",
+        "findResult": "第 1 行，首次匹配。",
+        "trail": 24,
+        "btnStart": true,
+        "btnPause": true,
+        "btnPauseLabel": "暂停",
+        "btnStop": true,
+        "btnReset": true,
+        "durationLocked": true,
+        "customDisabled": true,
+        "scrollWidth": 1280,
+        "innerWidth": 1280,
+        "scrollHeight": 1321,
+        "innerHeight": 1000
+      }
+    }
+  ],
+  "checks": [
+    {
+      "name": "desktop 无横向溢出",
+      "pass": true,
+      "actual": {
+        "scrollWidth": 1280,
+        "innerWidth": 1280,
+        "scrollHeight": 1321,
+        "innerHeight": 1000,
+        "contentBottom": 1273,
+        "lastEl": "footnote",
+        "tailGap": 48,
+        "bodyBg": "rgb(238, 243, 244)",
+        "bodyImgLayers": 5,
+        "htmlBg": "rgb(238, 241, 234)"
+      }
+    },
+    {
+      "name": "320 无横向溢出",
+      "pass": true,
+      "actual": {
+        "scrollWidth": 320,
+        "innerWidth": 320,
+        "scrollHeight": 1917,
+        "innerHeight": 900,
+        "contentBottom": 1887,
+        "lastEl": "footnote",
+        "tailGap": 30,
+        "bodyBg": "rgb(238, 243, 244)",
+        "bodyImgLayers": 5,
+        "htmlBg": "rgb(238, 241, 234)"
+      }
+    },
+    {
+      "name": "live 计时可用（本页发起）",
+      "pass": true,
+      "actual": "00:40"
+    },
+    {
+      "name": "live 正文无前导点/拼接",
+      "pass": true,
+      "actual": "Local keyboard capture demo. Every keystroke stays on this machine, and the reco"
+    },
+    {
+      "name": "paused 状态",
+      "pass": true,
+      "actual": "已暂停"
+    },
+    {
+      "name": "search 命中首次匹配",
+      "pass": true,
+      "actual": "第 1 行，首次匹配。"
+    },
+    {
+      "name": "stopped 存档结果分三行",
+      "pass": true,
+      "actual": "服务端回执：保存函数返回成功（未做磁盘持久性/回读校验）"
+    },
+    {
+      "name": "断线为状态未知",
+      "pass": true,
+      "actual": "状态未知/未连接"
+    }
+  ],
+  "layout": {
+    "desktop": {
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "scrollHeight": 1321,
+      "innerHeight": 1000,
+      "contentBottom": 1273,
+      "lastEl": "footnote",
+      "tailGap": 48,
+      "bodyBg": "rgb(238, 243, 244)",
+      "bodyImgLayers": 5,
+      "htmlBg": "rgb(238, 241, 234)"
+    },
+    "narrow320": {
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "scrollHeight": 1917,
+      "innerHeight": 900,
+      "contentBottom": 1887,
+      "lastEl": "footnote",
+      "tailGap": 30,
+      "bodyBg": "rgb(238, 243, 244)",
+      "bodyImgLayers": 5,
+      "htmlBg": "rgb(238, 241, 234)"
+    }
+  },
+  "note": "隔离演示：fail-closed 假 pynput + 合成按键 + 真实 handler/WebSocket；未启动真实捕获。本轮 repeat=1、typing-delay=20，确保截图正文从首句开始。",
+  "demoCommand": "python -B docs/demo/run_isolated_demo.py --record-dir .work/demo-recordings-v3g --stop-file .work/stop-v3g --repeat 1 --typing-delay 20"
+}

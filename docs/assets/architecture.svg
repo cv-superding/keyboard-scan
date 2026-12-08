@@ -1,5 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg viewBox="0 0 1038 626" role="img" lang="zh-CN" aria-labelledby="archify-diagram-title archify-diagram-description" data-animation="trace" data-preset="classic" data-quality-profile="showcase" data-node-ui="" data-reader-fit="intrinsic-height" data-reader-min-text="7.5" data-reader-primary-text="14" style="--flow-cycle: 4.454s; width: 1038px; height: 626px; min-width: 0px;" width="1038" height="626" xmlns="http://www.w3.org/2000/svg"><style>
+<svg viewBox="0 0 1320 700" role="img" lang="zh-CN" aria-labelledby="archify-diagram-title archify-diagram-description" data-preset="classic" data-quality-profile="showcase" style="" width="1320" height="700" xmlns="http://www.w3.org/2000/svg"><style>
 /*
 JetBrains Mono variable WOFF2 subsets from Google Fonts service revision v24.
 These fixed bytes are shared by the viewer and its SVG/raster exports.
@@ -134,43 +133,39 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
   
 svg { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', 'Noto Sans Mono CJK SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', monospace; }
-:root, [data-theme="dark"] { color-scheme: dark; --bg: #020617; --grid: #1e293b; --canvas-dot: rgba(148, 163, 184, 0.16); --text: #ffffff; --text-muted: #94a3b8; --text-dim: #475569; --text-faint: #7d8da1; --panel: rgba(15, 23, 42, 0.5); --panel-border: #1e293b; --lane-fill: rgba(15, 23, 42, 0.22); --lane-stroke: #334155; --arrow: #94a3b8; --arrow-emphasis: #34d399; --arrow-security: #e28295; --arrow-dashed: #9d8df1; --edge-label: var(--arrow); --mask: #0f172a; --frontend-fill: rgba(8, 51, 68, 0.4); --frontend-stroke: #22d3ee; --backend-fill: rgba(6, 78, 59, 0.4); --backend-stroke: #34d399; --database-fill: rgba(76, 29, 149, 0.4); --database-stroke: #a78bfa; --cloud-fill: rgba(120, 53, 15, 0.3); --cloud-stroke: #fbbf24; --security-fill: rgba(136, 19, 55, 0.4); --security-stroke: #fb7185; --messagebus-fill: rgba(251, 146, 60, 0.3); --messagebus-stroke: #fb923c; --external-fill: rgba(30, 41, 59, 0.5); --external-stroke: #94a3b8; --toolbar-bg: rgba(15, 23, 42, 0.8); --toolbar-border: #334155; --toolbar-text: #e2e8f0; --toolbar-hover: rgba(15, 23, 42, 0.95); --toolbar-menu-bg: #0f172a; }
-[data-theme="light"] { color-scheme: light; --bg: #f4f5f7; --grid: #e9edf2; --canvas-dot: #e2e7ec; --text: #111827; --text-muted: #5b6474; --text-dim: #9aa3b2; --text-faint: #6b7280; --panel: #ffffff; --panel-border: #e5e7eb; --lane-fill: rgba(248, 250, 252, 0.65); --lane-stroke: #cbd5e1; --arrow: #64748b; --arrow-emphasis: #059669; --arrow-security: #b43b57; --arrow-dashed: #6d4fc2; --edge-label: var(--text-muted); --mask: #ffffff; --frontend-fill: rgba(34, 211, 238, 0.15); --frontend-stroke: #0891b2; --reader-accent: #077f9c; --backend-fill: rgba(52, 211, 153, 0.18); --backend-stroke: #059669; --database-fill: rgba(167, 139, 250, 0.2); --database-stroke: #7c3aed; --cloud-fill: rgba(251, 191, 36, 0.18); --cloud-stroke: #d97706; --security-fill: rgba(251, 113, 133, 0.15); --security-stroke: #e11d48; --messagebus-fill: rgba(251, 146, 60, 0.15); --messagebus-stroke: #ea580c; --external-fill: rgba(148, 163, 184, 0.18); --external-stroke: #64748b; --toolbar-bg: rgba(255, 255, 255, 0.92); --toolbar-border: #cbd5e1; --toolbar-text: #334155; --toolbar-hover: #ffffff; --toolbar-menu-bg: #ffffff; }
-[data-preset="signal-flow"][data-theme="dark"] { --bg: #030711; --grid: #15233a; --panel: rgba(6, 14, 28, 0.78); --panel-border: #1d3350; --lane-fill: rgba(9, 22, 40, 0.5); --lane-stroke: #2c4564; --text: #f5fbff; --text-muted: #9eb0c7; --text-dim: #52667f; --text-faint: #7890ad; --mask: #07101e; --frontend-fill: rgba(6, 182, 212, 0.14); --frontend-stroke: #67e8f9; --backend-fill: rgba(16, 185, 129, 0.14); --backend-stroke: #5eead4; --database-fill: rgba(139, 92, 246, 0.16); --database-stroke: #c4b5fd; --cloud-fill: rgba(245, 158, 11, 0.13); --cloud-stroke: #fcd34d; --security-fill: rgba(244, 63, 94, 0.13); --security-stroke: #fda4af; --messagebus-fill: rgba(249, 115, 22, 0.13); --messagebus-stroke: #fdba74; --external-fill: rgba(71, 85, 105, 0.24); --external-stroke: #a5b4c7; --arrow: #7890ad; --arrow-emphasis: #2dd4bf; --arrow-security: var(--security-stroke); --arrow-dashed: var(--database-stroke); --edge-label: var(--arrow); --toolbar-bg: rgba(7, 16, 30, 0.86); --toolbar-border: #29415f; --toolbar-menu-bg: #07101e; }
-[data-preset="signal-flow"][data-theme="light"] { --bg: #f4f9fc; --grid: #d4e5ee; --panel: rgba(255, 255, 255, 0.82); --panel-border: #bfd5e2; --lane-fill: rgba(232, 243, 248, 0.62); --lane-stroke: #a9c5d5; --text: #102638; --text-muted: #587287; --text-dim: #8aa2b4; --text-faint: #5d778a; --mask: #ffffff; --frontend-fill: rgba(6, 182, 212, 0.09); --frontend-stroke: #0789a1; --reader-accent: #067e95; --backend-fill: rgba(5, 150, 105, 0.09); --backend-stroke: #087f69; --database-fill: rgba(124, 58, 237, 0.09); --database-stroke: #7254c7; --cloud-fill: rgba(217, 119, 6, 0.08); --cloud-stroke: #b9670b; --security-fill: rgba(225, 29, 72, 0.08); --security-stroke: #c53a59; --messagebus-fill: rgba(234, 88, 12, 0.08); --messagebus-stroke: #c65f27; --external-fill: rgba(100, 116, 139, 0.1); --external-stroke: #607a8c; --arrow: #7b97aa; --arrow-emphasis: #0d9488; --arrow-security: var(--security-stroke); --arrow-dashed: var(--database-stroke); --edge-label: var(--text-muted); }
-[data-preset="blueprint"][data-theme="dark"] { --bg: #06131f; --grid: #17425a; --panel: rgba(7, 27, 43, 0.9); --panel-border: #27627f; --lane-fill: rgba(10, 43, 66, 0.36); --lane-stroke: #34799a; --text: #e3f6ff; --text-muted: #91b8ca; --text-dim: #557e92; --text-faint: #739caf; --mask: #0a2031; --frontend-fill: rgba(26, 157, 193, 0.14); --frontend-stroke: #66d9ef; --backend-fill: rgba(31, 155, 124, 0.13); --backend-stroke: #69dfbd; --database-fill: rgba(120, 105, 196, 0.14); --database-stroke: #b4a8ff; --cloud-fill: rgba(197, 145, 43, 0.13); --cloud-stroke: #ffd166; --security-fill: rgba(199, 76, 104, 0.13); --security-stroke: #ff8da1; --messagebus-fill: rgba(207, 112, 49, 0.13); --messagebus-stroke: #ffad66; --external-fill: rgba(84, 119, 139, 0.18); --external-stroke: #a7cad9; --arrow: #78a3b7; --arrow-emphasis: #64dfc1; --arrow-security: var(--security-stroke); --arrow-dashed: var(--database-stroke); --edge-label: var(--arrow); --toolbar-bg: rgba(7, 28, 45, 0.92); --toolbar-border: #34799a; --toolbar-text: #d8f3ff; --toolbar-hover: rgba(18, 58, 83, 0.95); --toolbar-menu-bg: #0a2031; }
-[data-preset="blueprint"][data-theme="light"] { --bg: #edf7fa; --grid: #b5d5e1; --panel: rgba(249, 253, 255, 0.94); --panel-border: #78aabd; --lane-fill: rgba(210, 232, 240, 0.42); --lane-stroke: #83b2c4; --text: #123344; --text-muted: #4e7486; --text-dim: #86a6b4; --text-faint: #577786; --mask: #f9fdff; --frontend-fill: rgba(8, 145, 178, 0.08); --frontend-stroke: #087f9c; --backend-fill: rgba(5, 128, 101, 0.08); --backend-stroke: #08755f; --database-fill: rgba(100, 75, 180, 0.08); --database-stroke: #6757a8; --cloud-fill: rgba(181, 120, 15, 0.08); --cloud-stroke: #a86609; --security-fill: rgba(190, 48, 80, 0.07); --security-stroke: #b32f50; --messagebus-fill: rgba(196, 81, 22, 0.07); --messagebus-stroke: #b65120; --external-fill: rgba(79, 112, 128, 0.08); --external-stroke: #506f7e; --arrow: #6d93a5; --arrow-emphasis: #087f69; --arrow-security: var(--security-stroke); --arrow-dashed: var(--database-stroke); --edge-label: var(--text-muted); --toolbar-bg: rgba(247, 252, 254, 0.94); --toolbar-border: #8ab5c5; --toolbar-text: #294f61; --toolbar-hover: #ffffff; --toolbar-menu-bg: #f9fdff; }
-[data-preset="editorial"][data-theme="dark"] { --bg: #181611; --grid: #39342a; --panel: rgba(35, 31, 24, 0.96); --panel-border: #625a4a; --lane-fill: rgba(52, 46, 35, 0.46); --lane-stroke: #726957; --text: #f4eddf; --text-muted: #b9ae9b; --text-dim: #776e60; --text-faint: #9d917e; --mask: #231f18; --frontend-fill: rgba(43, 133, 142, 0.16); --frontend-stroke: #7fc6c7; --backend-fill: rgba(63, 132, 92, 0.16); --backend-stroke: #8fc29e; --database-fill: rgba(117, 91, 141, 0.17); --database-stroke: #c0a4d0; --cloud-fill: rgba(170, 119, 49, 0.16); --cloud-stroke: #d8ad68; --security-fill: rgba(157, 69, 65, 0.17); --security-stroke: #df9085; --messagebus-fill: rgba(174, 79, 42, 0.16); --messagebus-stroke: #df946f; --external-fill: rgba(126, 115, 96, 0.18); --external-stroke: #b8ad99; --arrow: #948978; --arrow-emphasis: #dd6b3d; --arrow-security: var(--security-stroke); --arrow-dashed: var(--database-stroke); --edge-label: var(--arrow); --toolbar-bg: rgba(35, 31, 24, 0.92); --toolbar-border: #625a4a; --toolbar-text: #eee5d5; --toolbar-hover: #302a20; --toolbar-menu-bg: #231f18; }
-[data-preset="editorial"][data-theme="light"] { --bg: #f2eee5; --grid: #d8d0c2; --panel: rgba(251, 248, 241, 0.97); --panel-border: #c4b9a6; --lane-fill: rgba(229, 221, 207, 0.42); --lane-stroke: #b8aa94; --text: #242018; --text-muted: #6f6658; --text-dim: #a09788; --text-faint: #796f60; --mask: #fbf8f1; --frontend-fill: rgba(31, 117, 126, 0.09); --frontend-stroke: #287e84; --reader-accent: #267a80; --backend-fill: rgba(42, 119, 75, 0.09); --backend-stroke: #397b53; --database-fill: rgba(105, 75, 130, 0.09); --database-stroke: #765d86; --cloud-fill: rgba(157, 103, 31, 0.1); --cloud-stroke: #9a671f; --security-fill: rgba(153, 58, 52, 0.09); --security-stroke: #9e463f; --messagebus-fill: rgba(182, 70, 27, 0.09); --messagebus-stroke: #ad4b25; --external-fill: rgba(101, 91, 75, 0.09); --external-stroke: #746b5e; --arrow: #8a806f; --arrow-emphasis: #bb4c23; --arrow-security: var(--security-stroke); --arrow-dashed: var(--database-stroke); --edge-label: var(--text-muted); --toolbar-bg: rgba(251, 248, 241, 0.94); --toolbar-border: #c4b9a6; --toolbar-text: #40392f; --toolbar-hover: #fffdf8; --toolbar-menu-bg: #fbf8f1; }
-svg { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono", "Noto Sans Mono CJK SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", monospace; width: 100%; min-width: min(900px, 100%); display: block; transform-origin: 0px 0px; transition: transform 0.18s; }
+:root, [data-theme="dark"] { --bg: #020617; --grid: #1e293b; --text: #ffffff; --text-muted: #94a3b8; --text-dim: #475569; --text-faint: #7d8da1; --panel: rgba(15, 23, 42, 0.5); --panel-border: #1e293b; --lane-fill: rgba(15, 23, 42, 0.22); --lane-stroke: #334155; --arrow: #64748b; --arrow-emphasis: #34d399; --mask: #0f172a; --frontend-fill: rgba(8, 51, 68, 0.4); --frontend-stroke: #22d3ee; --backend-fill: rgba(6, 78, 59, 0.4); --backend-stroke: #34d399; --database-fill: rgba(76, 29, 149, 0.4); --database-stroke: #a78bfa; --cloud-fill: rgba(120, 53, 15, 0.3); --cloud-stroke: #fbbf24; --security-fill: rgba(136, 19, 55, 0.4); --security-stroke: #fb7185; --messagebus-fill: rgba(251, 146, 60, 0.3); --messagebus-stroke: #fb923c; --external-fill: rgba(30, 41, 59, 0.5); --external-stroke: #94a3b8; --toolbar-bg: rgba(15, 23, 42, 0.8); --toolbar-border: #334155; --toolbar-text: #e2e8f0; --toolbar-hover: rgba(15, 23, 42, 0.95); --toolbar-menu-bg: #0f172a; }
+[data-theme="light"] { --bg: #f8fafc; --grid: #e2e8f0; --text: #0f172a; --text-muted: #64748b; --text-dim: #94a3b8; --text-faint: #64748b; --panel: #ffffff; --panel-border: #e2e8f0; --lane-fill: rgba(248, 250, 252, 0.65); --lane-stroke: #cbd5e1; --arrow: #94a3b8; --arrow-emphasis: #059669; --mask: #ffffff; --frontend-fill: rgba(34, 211, 238, 0.15); --frontend-stroke: #0891b2; --backend-fill: rgba(52, 211, 153, 0.18); --backend-stroke: #059669; --database-fill: rgba(167, 139, 250, 0.2); --database-stroke: #7c3aed; --cloud-fill: rgba(251, 191, 36, 0.18); --cloud-stroke: #d97706; --security-fill: rgba(251, 113, 133, 0.15); --security-stroke: #e11d48; --messagebus-fill: rgba(251, 146, 60, 0.15); --messagebus-stroke: #ea580c; --external-fill: rgba(148, 163, 184, 0.18); --external-stroke: #64748b; --toolbar-bg: rgba(255, 255, 255, 0.92); --toolbar-border: #cbd5e1; --toolbar-text: #334155; --toolbar-hover: #ffffff; --toolbar-menu-bg: #ffffff; }
+[data-preset="signal-flow"][data-theme="dark"] { --bg: #030711; --grid: #15233a; --panel: rgba(6, 14, 28, 0.78); --panel-border: #1d3350; --lane-fill: rgba(9, 22, 40, 0.5); --lane-stroke: #2c4564; --text: #f5fbff; --text-muted: #9eb0c7; --text-dim: #52667f; --text-faint: #7890ad; --mask: #07101e; --frontend-fill: rgba(6, 182, 212, 0.14); --frontend-stroke: #67e8f9; --backend-fill: rgba(16, 185, 129, 0.14); --backend-stroke: #5eead4; --database-fill: rgba(139, 92, 246, 0.16); --database-stroke: #c4b5fd; --cloud-fill: rgba(245, 158, 11, 0.13); --cloud-stroke: #fcd34d; --security-fill: rgba(244, 63, 94, 0.13); --security-stroke: #fda4af; --messagebus-fill: rgba(249, 115, 22, 0.13); --messagebus-stroke: #fdba74; --external-fill: rgba(71, 85, 105, 0.24); --external-stroke: #a5b4c7; --arrow: #7890ad; --arrow-emphasis: #2dd4bf; --toolbar-bg: rgba(7, 16, 30, 0.86); --toolbar-border: #29415f; --toolbar-menu-bg: #07101e; }
+[data-preset="signal-flow"][data-theme="light"] { --bg: #f4f9fc; --grid: #d4e5ee; --panel: rgba(255, 255, 255, 0.82); --panel-border: #bfd5e2; --lane-fill: rgba(232, 243, 248, 0.62); --lane-stroke: #a9c5d5; --text: #102638; --text-muted: #587287; --text-dim: #8aa2b4; --text-faint: #668397; --mask: #ffffff; --frontend-fill: rgba(6, 182, 212, 0.09); --frontend-stroke: #0789a1; --backend-fill: rgba(5, 150, 105, 0.09); --backend-stroke: #087f69; --database-fill: rgba(124, 58, 237, 0.09); --database-stroke: #7254c7; --cloud-fill: rgba(217, 119, 6, 0.08); --cloud-stroke: #b9670b; --security-fill: rgba(225, 29, 72, 0.08); --security-stroke: #c53a59; --messagebus-fill: rgba(234, 88, 12, 0.08); --messagebus-stroke: #c65f27; --external-fill: rgba(100, 116, 139, 0.1); --external-stroke: #607a8c; --arrow: #7b97aa; --arrow-emphasis: #0d9488; }
+[data-preset="blueprint"][data-theme="dark"] { --bg: #06131f; --grid: #17425a; --panel: rgba(7, 27, 43, 0.9); --panel-border: #27627f; --lane-fill: rgba(10, 43, 66, 0.36); --lane-stroke: #34799a; --text: #e3f6ff; --text-muted: #91b8ca; --text-dim: #557e92; --text-faint: #739caf; --mask: #0a2031; --frontend-fill: rgba(26, 157, 193, 0.14); --frontend-stroke: #66d9ef; --backend-fill: rgba(31, 155, 124, 0.13); --backend-stroke: #69dfbd; --database-fill: rgba(120, 105, 196, 0.14); --database-stroke: #b4a8ff; --cloud-fill: rgba(197, 145, 43, 0.13); --cloud-stroke: #ffd166; --security-fill: rgba(199, 76, 104, 0.13); --security-stroke: #ff8da1; --messagebus-fill: rgba(207, 112, 49, 0.13); --messagebus-stroke: #ffad66; --external-fill: rgba(84, 119, 139, 0.18); --external-stroke: #a7cad9; --arrow: #78a3b7; --arrow-emphasis: #64dfc1; --toolbar-bg: rgba(7, 28, 45, 0.92); --toolbar-border: #34799a; --toolbar-text: #d8f3ff; --toolbar-hover: rgba(18, 58, 83, 0.95); --toolbar-menu-bg: #0a2031; }
+[data-preset="blueprint"][data-theme="light"] { --bg: #edf7fa; --grid: #b5d5e1; --panel: rgba(249, 253, 255, 0.94); --panel-border: #78aabd; --lane-fill: rgba(210, 232, 240, 0.42); --lane-stroke: #83b2c4; --text: #123344; --text-muted: #4e7486; --text-dim: #86a6b4; --text-faint: #668c9d; --mask: #f9fdff; --frontend-fill: rgba(8, 145, 178, 0.08); --frontend-stroke: #087f9c; --backend-fill: rgba(5, 128, 101, 0.08); --backend-stroke: #08755f; --database-fill: rgba(100, 75, 180, 0.08); --database-stroke: #6757a8; --cloud-fill: rgba(181, 120, 15, 0.08); --cloud-stroke: #a86609; --security-fill: rgba(190, 48, 80, 0.07); --security-stroke: #b32f50; --messagebus-fill: rgba(196, 81, 22, 0.07); --messagebus-stroke: #b65120; --external-fill: rgba(79, 112, 128, 0.08); --external-stroke: #506f7e; --arrow: #6d93a5; --arrow-emphasis: #087f69; --toolbar-bg: rgba(247, 252, 254, 0.94); --toolbar-border: #8ab5c5; --toolbar-text: #294f61; --toolbar-hover: #ffffff; --toolbar-menu-bg: #f9fdff; }
+[data-preset="editorial"][data-theme="dark"] { --bg: #181611; --grid: #39342a; --panel: rgba(35, 31, 24, 0.96); --panel-border: #625a4a; --lane-fill: rgba(52, 46, 35, 0.46); --lane-stroke: #726957; --text: #f4eddf; --text-muted: #b9ae9b; --text-dim: #776e60; --text-faint: #9d917e; --mask: #231f18; --frontend-fill: rgba(43, 133, 142, 0.16); --frontend-stroke: #7fc6c7; --backend-fill: rgba(63, 132, 92, 0.16); --backend-stroke: #8fc29e; --database-fill: rgba(117, 91, 141, 0.17); --database-stroke: #c0a4d0; --cloud-fill: rgba(170, 119, 49, 0.16); --cloud-stroke: #d8ad68; --security-fill: rgba(157, 69, 65, 0.17); --security-stroke: #df9085; --messagebus-fill: rgba(174, 79, 42, 0.16); --messagebus-stroke: #df946f; --external-fill: rgba(126, 115, 96, 0.18); --external-stroke: #b8ad99; --arrow: #948978; --arrow-emphasis: #dd6b3d; --toolbar-bg: rgba(35, 31, 24, 0.92); --toolbar-border: #625a4a; --toolbar-text: #eee5d5; --toolbar-hover: #302a20; --toolbar-menu-bg: #231f18; }
+[data-preset="editorial"][data-theme="light"] { --bg: #f2eee5; --grid: #d8d0c2; --panel: rgba(251, 248, 241, 0.97); --panel-border: #c4b9a6; --lane-fill: rgba(229, 221, 207, 0.42); --lane-stroke: #b8aa94; --text: #242018; --text-muted: #6f6658; --text-dim: #a09788; --text-faint: #817767; --mask: #fbf8f1; --frontend-fill: rgba(31, 117, 126, 0.09); --frontend-stroke: #287e84; --backend-fill: rgba(42, 119, 75, 0.09); --backend-stroke: #397b53; --database-fill: rgba(105, 75, 130, 0.09); --database-stroke: #765d86; --cloud-fill: rgba(157, 103, 31, 0.1); --cloud-stroke: #9a671f; --security-fill: rgba(153, 58, 52, 0.09); --security-stroke: #9e463f; --messagebus-fill: rgba(182, 70, 27, 0.09); --messagebus-stroke: #ad4b25; --external-fill: rgba(101, 91, 75, 0.09); --external-stroke: #746b5e; --arrow: #8a806f; --arrow-emphasis: #bb4c23; --toolbar-bg: rgba(251, 248, 241, 0.94); --toolbar-border: #c4b9a6; --toolbar-text: #40392f; --toolbar-hover: #fffdf8; --toolbar-menu-bg: #fbf8f1; }
+svg { width: 100%; min-width: min(900px, 100%); display: block; transform-origin: 0px 0px; transition: transform 0.18s; }
 @keyframes archify-lens-in { 
   0% { opacity: 0; transform: translateY(5px) scale(0.985); }
   100% { opacity: 1; transform: translateY(0px) scale(1); }
 }
-svg [data-node-id][data-node-drilldowns] { cursor: pointer; }
-svg a.archify-drilldown-link { text-decoration: none; color: inherit; cursor: pointer; }
-svg .archify-drilldown-mark-disc { fill: color-mix(in srgb, var(--backend-stroke) 88%, var(--panel)); stroke: color-mix(in srgb, var(--backend-stroke) 55%, var(--toolbar-border)); stroke-width: 1; }
-svg .archify-drilldown-mark-arrow { stroke: var(--panel); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 @keyframes archify-guide-in { 
   0% { opacity: 0; transform: translateY(-5px) scale(0.985); }
   100% { opacity: 1; transform: translateY(0px) scale(1); }
 }
-[data-theme="dark"] .toolbar #btn-theme::before { background: rgba(148, 163, 184, 0.16); }
-[data-theme="dark"] .toolbar #btn-theme::after { left: calc(100% - 1.6875rem); background: rgb(59, 74, 99); box-shadow: rgba(0, 0, 0, 0.4) 0px 1px 3px; }
-[data-theme="dark"] .toolbar #theme-icon { left: calc(100% - 1.5rem); color: rgb(199, 210, 254); }
+svg[data-chapter-handoff] [data-node-id][data-chapter-role="stay"] { opacity: 1; }
+svg[data-chapter-handoff] [data-node-id][data-chapter-role="enter"] { opacity: 0.78; }
+svg[data-chapter-handoff] [data-node-id][data-chapter-role="leave"] { opacity: 0.26; }
+@keyframes archify-chapter-anchor { 
+  0% { opacity: 0.35; stroke-dashoffset: 8; }
+  45% { opacity: 1; }
+  100% { opacity: 0.72; stroke-dashoffset: 0; }
+}
+@keyframes archify-story-caption-in { 
+  0% { opacity: 0; transform: translateY(3px); }
+  100% { opacity: 1; transform: translateY(0px); }
+}
 [data-theme="light"] #theme-icon { mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cg fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='3.1'/%3E%3Cpath d='M10 2.2v1.4M10 16.4v1.4M2.2 10h1.4M16.4 10h1.4M4.5 4.5l1 1M14.5 14.5l1 1M15.5 4.5l-1 1M5.5 14.5l-1 1'/%3E%3C/g%3E%3C/svg%3E"); }
 [data-theme="dark"] #theme-icon { mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M15.2 12.7A6.3 6.3 0 017.3 4.8a6.3 6.3 0 107.9 7.9Z' fill='none' stroke='black' stroke-width='1.7' stroke-linejoin='round'/%3E%3C/svg%3E"); }
-[data-theme="dark"] .toolbar .preset-menu, [data-theme="dark"] .toolbar .export-menu { border-color: rgba(148, 163, 184, 0.16); box-shadow: rgba(0, 0, 0, 0.3) 0px 1px 2px, rgba(0, 0, 0, 0.6) 0px 18px 44px -12px; }
-[data-theme="light"] .preset-option-swatch.classic { background: radial-gradient(circle at 1px 1px, rgb(217, 222, 229) 0.6px, transparent 0.9px) 0px 0px / 5px 5px, rgb(255, 255, 255); }
-[data-theme="light"] .preset-option-swatch.classic::before { border-color: rgb(27, 135, 163); background: rgba(14, 116, 144, 0.08); box-shadow: rgba(17, 24, 39, 0.12) 0px 2px 4px; }
-@keyframes archify-motion-dot-breathe { 
-  0%, 100% { opacity: 1; transform: scale(1); }
-  46% { opacity: 0.55; transform: scale(0.72); }
-}
 .c-grid { stroke: var(--grid); fill: none; }
 .c-mask { fill: var(--mask); stroke: none; }
-.c-lane-rule { stroke: var(--lane-stroke); fill: none; opacity: 0.7; }
-.c-lane-wash { fill: var(--lane-fill); stroke: none; }
 .c-frontend { fill: var(--frontend-fill); stroke: var(--frontend-stroke); }
 .c-backend { fill: var(--backend-fill); stroke: var(--backend-stroke); }
 .c-database { fill: var(--database-fill); stroke: var(--database-stroke); }
@@ -188,11 +183,6 @@ svg .archify-drilldown-mark-arrow { stroke: var(--panel); stroke-width: 1.6; str
 .t-security { fill: var(--security-stroke); }
 .t-messagebus { fill: var(--messagebus-stroke); }
 .t-external { fill: var(--external-stroke); }
-.t-edge-default { fill: var(--edge-label); }
-.t-edge-emphasis { fill: var(--arrow-emphasis); }
-.t-edge-security { fill: var(--arrow-security); }
-.t-edge-dashed { fill: var(--arrow-dashed); }
-svg[data-preset="classic"] .c-grid { stroke: transparent; }
 svg .semantic-sigil { fill: none; stroke: currentcolor; stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; opacity: 0.76; pointer-events: none; }
 svg .semantic-sigil &gt; * { vector-effect: non-scaling-stroke; }
 svg .semantic-sigil .sigil-fill { fill: currentcolor; stroke: none; }
@@ -210,59 +200,22 @@ svg .brand-mark-fallback { fill: none; stroke: rgb(71, 85, 105); stroke-width: 1
 svg[data-preset="blueprint"] .brand-mark-badge, svg[data-preset="blueprint"] .brand-mark-frame { rx: 1px; }
 svg [data-detail] { transition: opacity 160ms; }
 svg [data-detail-anchor] { transform-box: fill-box; transform-origin: center center; transition: transform 160ms; }
-svg[data-focus-active] [data-focus-match][data-detail], svg[data-focus-active] [data-focus-match] [data-detail], svg[data-reach-active] [data-reach-match][data-detail], svg[data-reach-active] [data-reach-match] [data-detail], svg[data-lens-active] [data-lens-match][data-detail], svg[data-lens-active] [data-lens-match] [data-detail], svg[data-legend-preview-active] [data-legend-preview-match][data-detail], svg[data-legend-preview-active] [data-legend-preview-match] [data-detail], svg[data-intent-trace-active] [data-intent-trace-match][data-detail], svg[data-intent-trace-active] [data-intent-trace-match] [data-detail], svg[data-route-active] [data-route-match][data-detail], svg[data-route-active] [data-route-match] [data-detail], svg[data-relationship-preview-active] [data-relationship-preview][data-detail], svg[data-relationship-preview-active] [data-relationship-preview] [data-detail], svg [data-node-id]:hover [data-detail], svg [data-node-id]:focus-visible [data-detail] { opacity: 1; pointer-events: auto; }
-svg[data-focus-active] [data-focus-match] [data-detail-anchor], svg[data-reach-active] [data-reach-match] [data-detail-anchor], svg[data-lens-active] [data-lens-match] [data-detail-anchor], svg[data-legend-preview-active] [data-legend-preview-match] [data-detail-anchor], svg[data-intent-trace-active] [data-intent-trace-match] [data-detail-anchor], svg[data-route-active] [data-route-match] [data-detail-anchor], svg [data-node-id]:hover [data-detail-anchor], svg [data-node-id]:focus-visible [data-detail-anchor] { transform: none; }
+svg[data-focus-active] [data-focus-match][data-detail], svg[data-focus-active] [data-focus-match] [data-detail], svg[data-reach-active] [data-reach-match][data-detail], svg[data-reach-active] [data-reach-match] [data-detail], svg[data-lens-active] [data-lens-match][data-detail], svg[data-lens-active] [data-lens-match] [data-detail], svg[data-legend-preview-active] [data-legend-preview-match][data-detail], svg[data-legend-preview-active] [data-legend-preview-match] [data-detail], svg[data-intent-trace-active] [data-intent-trace-match][data-detail], svg[data-intent-trace-active] [data-intent-trace-match] [data-detail], svg[data-route-active] [data-route-match][data-detail], svg[data-route-active] [data-route-match] [data-detail], svg[data-story-active] [data-story-step][data-detail], svg[data-story-active] [data-story-step] [data-detail], svg[data-relationship-preview-active] [data-relationship-preview][data-detail], svg[data-relationship-preview-active] [data-relationship-preview] [data-detail], svg [data-node-id]:hover [data-detail], svg [data-node-id]:focus-visible [data-detail] { opacity: 1; pointer-events: auto; }
+svg[data-focus-active] [data-focus-match] [data-detail-anchor], svg[data-reach-active] [data-reach-match] [data-detail-anchor], svg[data-lens-active] [data-lens-match] [data-detail-anchor], svg[data-legend-preview-active] [data-legend-preview-match] [data-detail-anchor], svg[data-intent-trace-active] [data-intent-trace-match] [data-detail-anchor], svg[data-route-active] [data-route-match] [data-detail-anchor], svg[data-story-active] [data-story-step] [data-detail-anchor], svg [data-node-id]:hover [data-detail-anchor], svg [data-node-id]:focus-visible [data-detail-anchor] { transform: none; }
 .a-default { stroke: var(--arrow); fill: none; }
 .a-emphasis { stroke: var(--arrow-emphasis); fill: none; }
-.a-security { stroke: var(--arrow-security); fill: none; stroke-dasharray: 5, 5; }
-.a-dashed { stroke: var(--arrow-dashed); fill: none; stroke-dasharray: 4, 4; }
+.a-security { stroke: var(--security-stroke); fill: none; stroke-dasharray: 5, 5; }
+.a-dashed { stroke: var(--database-stroke); fill: none; stroke-dasharray: 4, 4; }
 .m-default { fill: var(--arrow); }
 .m-emphasis { fill: var(--arrow-emphasis); }
-.m-security { fill: var(--arrow-security); }
-.m-dashed { fill: var(--arrow-dashed); }
-.c-change-swatch-added { fill: var(--backend-fill); stroke: var(--backend-stroke); }
-.c-change-swatch-modified { fill: var(--cloud-fill); stroke: var(--cloud-stroke); }
-.c-change-swatch-removed { fill: var(--security-fill); stroke: var(--security-stroke); }
-.c-change-badge-added { fill: color-mix(in srgb, var(--backend-stroke) 18%, var(--mask)); stroke: var(--backend-stroke); }
-.c-change-badge-modified { fill: color-mix(in srgb, var(--cloud-stroke) 18%, var(--mask)); stroke: var(--cloud-stroke); }
-.c-change-badge-removed { fill: color-mix(in srgb, var(--security-stroke) 18%, var(--mask)); stroke: var(--security-stroke); }
-.c-change-swatch-removed { stroke-dasharray: 0.1, 2.6; stroke-linecap: round; stroke-width: 1.4; }
-.c-change-swatch-unchanged { fill: var(--mask); stroke: var(--text-dim); }
-.t-change-added, .t-change-badge-added { fill: var(--backend-stroke); }
-.t-change-modified, .t-change-badge-modified { fill: var(--cloud-stroke); }
-.t-change-removed, .t-change-badge-removed { fill: var(--security-stroke); }
-.m-change-added { fill: var(--backend-stroke); }
-.m-change-modified { fill: var(--cloud-stroke); }
-.m-change-removed { fill: var(--security-stroke); }
-svg [data-change="added"] &gt; :is(rect, circle, ellipse, polygon, path)[class^="c-"]:not(.c-mask) { stroke: var(--backend-stroke); stroke-width: 1.75; }
-svg [data-change="modified"] &gt; :is(rect, circle, ellipse, polygon, path)[class^="c-"]:not(.c-mask) { stroke: var(--cloud-stroke); stroke-width: 1.75; }
-svg [data-change="removed"] &gt; :is(rect, circle, ellipse, polygon, path)[class^="c-"]:not(.c-mask) { stroke: var(--security-stroke); stroke-width: 1.6; stroke-dasharray: 0.1, 3.4; stroke-linecap: round; }
-svg rect[data-change="added"][data-graph-role], svg [data-change="added"] &gt; rect.c-lane-wash, svg [data-change="added"] &gt; rect.c-lane-rule { stroke: var(--backend-stroke); stroke-width: 1.25; stroke-dasharray: none; }
-svg rect[data-change="modified"][data-graph-role], svg [data-change="modified"] &gt; rect.c-lane-wash, svg [data-change="modified"] &gt; rect.c-lane-rule { stroke: var(--cloud-stroke); stroke-width: 1.25; stroke-dasharray: none; }
-svg rect[data-change="removed"][data-graph-role], svg [data-change="removed"] &gt; rect.c-lane-wash, svg [data-change="removed"] &gt; rect.c-lane-rule { stroke: var(--security-stroke); stroke-width: 1.4; stroke-dasharray: 0.1, 3.4; stroke-linecap: round; }
-svg path[data-change="added"][data-edge-from], svg [data-change="added"][data-edge-from] &gt; path { stroke: var(--backend-stroke); stroke-width: 1.75; }
-svg path[data-change="modified"][data-edge-from], svg [data-change="modified"][data-edge-from] &gt; path { stroke: var(--cloud-stroke); stroke-width: 1.75; }
-svg path[data-change="removed"][data-edge-from], svg [data-change="removed"][data-edge-from] &gt; path { stroke: var(--security-stroke); stroke-width: 1.6; stroke-dasharray: 0.1, 3.4; stroke-linecap: round; }
-svg [data-change]:not([data-change="unchanged"])[data-edge-from] &gt; text:not([data-detail]):not([class*="t-change-badge"]), svg [data-change]:not([data-change="unchanged"])[data-edge-from] &gt; g &gt; text:not([class*="t-change-badge"]) { fill: var(--text); }
-svg [data-change="removed"], svg text[data-change="removed"] { opacity: 0.62; }
-svg [data-change="removed"] &gt; text[data-node-label], svg [data-change="removed"][data-graph-role] &gt; text, svg [data-change="removed"][data-edge-from] text, svg text[data-change="removed"], svg [data-er-row][data-change="removed"] &gt; text, svg [data-class-row][data-change="removed"] &gt; text { text-decoration: line-through; }
-svg [data-emphasis] &gt; :is(rect, circle, ellipse, polygon, path)[class^="c-"]:not(.c-mask), svg path[data-emphasis][data-edge-from], svg [data-emphasis][data-edge-from] &gt; path { stroke-width: 2.4; }
-svg [data-emphasis] &gt; text[data-node-label] { font-weight: 800; }
-svg [data-change-context="subdued"] { opacity: 0.48; }
-svg [data-change-context="subdued"] &gt; :is(rect, circle, ellipse, polygon, path)[class^="c-"]:not(.c-mask) { stroke-dasharray: none; }
-svg [data-node-id][data-change-context] &gt; :is(rect, circle, ellipse, polygon, path):not(.c-mask, .wf-solid, .wf-span, .wf-open, .tree-root, .tree-branch, .tree-leaf, .cl-type, .er-table):is(.c-frontend, .c-backend, .c-database, .c-cloud, .c-security, .c-messagebus, .c-external) { fill: color-mix(in srgb, var(--text-dim) 6%, var(--mask)) !important; stroke: color-mix(in srgb, var(--text-dim) 72%, var(--mask)) !important; }
-svg [data-node-id][data-change="added"] &gt; :is(rect, circle, ellipse, polygon, path):not(.c-mask, .wf-solid, .wf-span, .wf-open, .tree-root, .tree-branch, .tree-leaf, .cl-type, .er-table):is(.c-frontend, .c-backend, .c-database, .c-cloud, .c-security, .c-messagebus, .c-external) { fill: color-mix(in srgb, var(--backend-stroke) 11%, var(--mask)) !important; stroke: var(--backend-stroke) !important; }
-svg [data-node-id][data-change="modified"] &gt; :is(rect, circle, ellipse, polygon, path):not(.c-mask, .wf-solid, .wf-span, .wf-open, .tree-root, .tree-branch, .tree-leaf, .cl-type, .er-table):is(.c-frontend, .c-backend, .c-database, .c-cloud, .c-security, .c-messagebus, .c-external) { fill: color-mix(in srgb, var(--cloud-stroke) 12%, var(--mask)) !important; stroke: var(--cloud-stroke) !important; }
-svg [data-node-id][data-change="removed"] &gt; :is(rect, circle, ellipse, polygon, path):not(.c-mask, .wf-solid, .wf-span, .wf-open, .tree-root, .tree-branch, .tree-leaf, .cl-type, .er-table):is(.c-frontend, .c-backend, .c-database, .c-cloud, .c-security, .c-messagebus, .c-external) { fill: color-mix(in srgb, var(--security-stroke) 7%, var(--mask)) !important; stroke: var(--security-stroke) !important; }
-svg path[data-change-context][data-edge-from]:is(.a-emphasis, .a-security, .a-dashed), svg [data-change-context][data-edge-from] &gt; path:is(.a-emphasis, .a-security, .a-dashed) { stroke: var(--arrow); }
-svg [data-change-context][data-edge-from] text:is(.t-edge-emphasis, .t-edge-security, .t-edge-dashed) { fill: var(--edge-label); }
-svg g[data-composition-frame-kind]:is([data-change], [data-change-context]) &gt; [data-graph-role="structural-frame-label-mask"] { fill: var(--mask) !important; stroke: var(--lane-stroke) !important; }
-svg g[data-composition-frame-kind]:is([data-change], [data-change-context]) &gt; text[data-boundary-label] { fill: var(--text-muted); }
-svg rect[data-graph-role="structural-frame"][data-change-context]:is(.c-security-group, .c-region) { stroke: var(--lane-stroke); }
-.c-activation-review { fill: color-mix(in srgb, var(--text-dim) 14%, var(--mask)); stroke: color-mix(in srgb, var(--text-dim) 80%, var(--mask)); }
-svg [data-node-id] { cursor: pointer; transition: opacity 0.18s, fill-opacity 0.18s, stroke-opacity 0.18s, filter 0.18s; }
-svg [data-edge-from], svg [data-graph-role="automatic-crossover-underlay"] { transition: opacity 0.18s, filter 0.18s; }
+.m-security { fill: var(--security-stroke); }
+.m-dashed { fill: var(--database-stroke); }
+svg [data-node-id] { cursor: pointer; transition: opacity 0.18s, filter 0.18s; }
+svg [data-edge-from] { transition: opacity 0.18s, filter 0.18s; }
 svg [data-node-id]:hover, svg [data-node-id]:focus-visible { filter: drop-shadow(0 0 7px var(--frontend-stroke)); outline: none; }
+svg [data-node-id]:hover .source-evidence-beacon, svg [data-node-id]:focus-visible .source-evidence-beacon, svg [data-node-id][data-focus-selected] .source-evidence-beacon { opacity: 1; filter: drop-shadow(0 0 4px color-mix(in srgb, var(--backend-stroke) 72%, transparent)); }
+svg[data-preset="signal-flow"] .source-evidence-beacon { opacity: 0.9; }
+svg[data-preset="blueprint"] .source-evidence-beacon rect { rx: 0.8px; filter: none; }
 svg [data-legend-kind][role="button"] { cursor: pointer; }
 svg [data-legend-kind]:focus { outline: none; }
 svg [data-legend-hit] { fill: transparent; stroke: transparent; stroke-width: 1.4; pointer-events: all; vector-effect: non-scaling-stroke; transition: stroke 150ms, stroke-width 150ms, filter 150ms; }
@@ -289,19 +242,11 @@ svg[data-preset="signal-flow"] .semantic-lens-flow[data-direction="out"], svg[da
 svg[data-preset="signal-flow"] .semantic-lens-flow[data-direction="in"], svg[data-preset="signal-flow"] .semantic-lens-flow[data-direction="reverse"] { filter: drop-shadow(0 0 6px var(--database-stroke)); }
 svg[data-preset="signal-flow"] .semantic-lens-flow[data-direction="within"] { filter: drop-shadow(0 0 6px var(--messagebus-stroke)); }
 svg[data-preset="blueprint"] .semantic-lens-flow { stroke-width: 2.45; stroke-linecap: square; filter: none; opacity: 0.78; }
-svg[data-legend-preview-active] [data-graph-role="automatic-crossover"] &gt; [data-graph-role="automatic-crossover-underlay"], svg[data-lens-active] [data-graph-role="automatic-crossover"] &gt; [data-graph-role="automatic-crossover-underlay"] { opacity: 0.11; }
-svg[data-legend-preview-active] [data-graph-role="automatic-crossover"]:has(&gt; [data-legend-preview-match]) &gt; [data-graph-role="automatic-crossover-underlay"], svg[data-lens-active] [data-graph-role="automatic-crossover"]:has(&gt; [data-lens-match]) &gt; [data-graph-role="automatic-crossover-underlay"] { opacity: 1; }
-svg[data-legend-preview-active] [data-graph-role="automatic-crossover"]:has(&gt; [data-legend-preview-peer]) &gt; [data-graph-role="automatic-crossover-underlay"], svg[data-lens-active] [data-graph-role="automatic-crossover"]:has(&gt; [data-lens-peer]) &gt; [data-graph-role="automatic-crossover-underlay"] { opacity: 0.62; }
 svg[data-focus-active] [data-node-id], svg[data-focus-active] [data-edge-from] { opacity: 0.13; }
-svg[data-focus-active] [data-graph-role="automatic-crossover"] &gt; [data-graph-role="automatic-crossover-underlay"] { opacity: 0.13; }
-svg[data-focus-active] [data-lifecycle-rail] { opacity: 0; }
 svg[data-focus-active] [data-focus-match] { opacity: 1; }
-svg[data-focus-active] [data-graph-role="automatic-crossover"]:has(&gt; [data-focus-match]) &gt; [data-graph-role="automatic-crossover-underlay"] { opacity: 1; }
 svg[data-focus-active] [data-focus-selected] { filter: drop-shadow(0 0 10px var(--frontend-stroke)); }
 svg[data-reach-active] [data-node-id], svg[data-reach-active] [data-edge-from] { opacity: 0.09; }
-svg[data-reach-active] [data-graph-role="automatic-crossover"] &gt; [data-graph-role="automatic-crossover-underlay"] { opacity: 0.09; }
 svg[data-reach-active] [data-reach-match] { opacity: 1; }
-svg[data-reach-active] [data-graph-role="automatic-crossover"]:has(&gt; [data-reach-match]) &gt; [data-graph-role="automatic-crossover-underlay"] { opacity: 1; }
 svg[data-reach-active="upstream"] [data-reach-origin] { filter: drop-shadow(0 0 11px var(--database-stroke)); }
 svg[data-reach-active="downstream"] [data-reach-origin] { filter: drop-shadow(0 0 11px var(--backend-stroke)); }
 svg[data-reach-active="upstream"] [data-edge-from][data-reach-match] { filter: drop-shadow(0 0 4px color-mix(in srgb, var(--database-stroke) 72%, transparent)); }
@@ -309,15 +254,10 @@ svg[data-reach-active="downstream"] [data-edge-from][data-reach-match] { filter:
 svg[data-preset="blueprint"][data-reach-active] [data-reach-origin], svg[data-preset="blueprint"][data-reach-active] [data-edge-from][data-reach-match] { filter: none; }
 svg[data-preset="blueprint"] .relationship-hit-target:focus-visible .relationship-focus-rail { stroke-linecap: square; filter: none; }
 svg[data-relationship-direct-active] [data-node-id], svg[data-relationship-direct-active] [data-edge-from] { opacity: 0.16; }
-svg[data-relationship-direct-active] [data-graph-role="automatic-crossover"] &gt; [data-graph-role="automatic-crossover-underlay"] { opacity: 0.16; }
 svg[data-relationship-direct-active] [data-relationship-preview], svg[data-relationship-direct-active] [data-relationship-preview-node] { opacity: 1; }
-svg[data-relationship-direct-active] [data-graph-role="automatic-crossover"]:has(&gt; [data-relationship-preview]) &gt; [data-graph-role="automatic-crossover-underlay"] { opacity: 1; }
-svg[data-focus-active]:not([data-relationship-pin-active]) .relationship-hit-rail, svg[data-route-picking] .relationship-hit-rail, svg[data-route-active] .relationship-hit-rail, svg[data-lens-active] .relationship-hit-rail { pointer-events: none; }
+svg[data-focus-active]:not([data-relationship-pin-active]) .relationship-hit-rail, svg[data-story-active] .relationship-hit-rail, svg[data-route-picking] .relationship-hit-rail, svg[data-route-active] .relationship-hit-rail, svg[data-lens-active] .relationship-hit-rail, svg[data-chapter-preview] .relationship-hit-rail { pointer-events: none; }
 svg[data-relationship-preview-active] [data-focus-match] { opacity: 0.18; }
-svg[data-relationship-preview-active] [data-graph-role="automatic-crossover"]:has(&gt; [data-focus-match]) &gt; [data-graph-role="automatic-crossover-underlay"] { opacity: 0.18; }
-svg[data-relationship-preview-active] [data-lifecycle-rail] { opacity: 0; }
 svg[data-relationship-preview-active] [data-relationship-preview], svg[data-relationship-preview-active] [data-relationship-preview-node] { opacity: 1; }
-svg[data-relationship-preview-active] [data-graph-role="automatic-crossover"]:has(&gt; [data-relationship-preview]) &gt; [data-graph-role="automatic-crossover-underlay"] { opacity: 1; }
 svg[data-relationship-preview-active] [data-relationship-preview] { filter: drop-shadow(0 0 5px var(--arrow-emphasis)); }
 svg[data-relationship-preview-active] [data-relationship-preview] path, svg[data-relationship-preview-active] path[data-relationship-preview], svg[data-relationship-preview-active] [data-relationship-preview] line, svg[data-relationship-preview-active] line[data-relationship-preview], svg[data-relationship-preview-active] [data-relationship-preview] polyline, svg[data-relationship-preview-active] polyline[data-relationship-preview] { stroke-width: 2.75; }
 svg[data-relationship-preview-active] [data-relationship-preview-source] { filter: drop-shadow(0 0 7px var(--frontend-stroke)); }
@@ -328,14 +268,8 @@ svg[data-preset="editorial"] .relationship-flow-pulse { stroke: var(--arrow-emph
 svg[data-preset="signal-flow"] .semantic-flow-token { filter: drop-shadow(currentcolor 0px 0px 5px); }
 svg[data-preset="blueprint"] .semantic-flow-token { filter: none; }
 svg[data-preset="editorial"] .semantic-flow-token { filter: none; }
-svg[data-intent-trace-active] [data-node-id] { fill-opacity: 0.2; stroke-opacity: 0.2; }
-svg [data-node-id] &gt; .c-mask { fill-opacity: 1; }
-svg[data-intent-trace-active] [data-node-id][data-intent-trace-match] { fill-opacity: 1; stroke-opacity: 1; }
-svg[data-intent-trace-active] [data-edge-from] { opacity: 0.2; }
-svg[data-intent-trace-active] [data-graph-role="automatic-crossover"] &gt; [data-graph-role="automatic-crossover-underlay"] { opacity: 0.2; }
-svg[data-intent-trace-active] [data-lifecycle-rail] { opacity: 0; }
+svg[data-intent-trace-active] [data-node-id], svg[data-intent-trace-active] [data-edge-from] { opacity: 0.2; }
 svg[data-intent-trace-active] [data-intent-trace-match] { opacity: 1; }
-svg[data-intent-trace-active] [data-graph-role="automatic-crossover"]:has(&gt; [data-intent-trace-match]) &gt; [data-graph-role="automatic-crossover-underlay"] { opacity: 1; }
 svg[data-intent-trace-active] [data-intent-trace-selected] { filter: drop-shadow(0 0 10px var(--frontend-stroke)); }
 svg[data-preset="blueprint"] [data-intent-trace-selected], svg[data-preset="blueprint"] .intent-trace-flow { filter: none; stroke-linecap: square; }
 svg[data-preset="editorial"] [data-intent-trace-selected], svg[data-preset="editorial"] .intent-trace-flow { filter: none; }
@@ -344,18 +278,13 @@ svg[data-route-picking="target"] [data-route-candidate], svg[data-route-picking=
 svg[data-route-picking] [data-node-id] { cursor: crosshair; }
 svg[data-route-picking] [data-route-start] { filter: drop-shadow(0 0 10px var(--frontend-stroke)); }
 svg[data-route-active] [data-node-id], svg[data-route-active] [data-edge-from] { opacity: 0.11; }
-svg[data-route-active] [data-graph-role="automatic-crossover"] &gt; [data-graph-role="automatic-crossover-underlay"] { opacity: 0.11; }
 svg[data-route-active] [data-route-match] { opacity: 1; }
-svg[data-route-active] [data-graph-role="automatic-crossover"]:has(&gt; [data-route-match]) &gt; [data-graph-role="automatic-crossover-underlay"] { opacity: 1; }
 svg[data-route-active] [data-route-start] { filter: drop-shadow(0 0 11px var(--frontend-stroke)); }
 svg[data-route-active] [data-route-end] { filter: drop-shadow(0 0 11px var(--security-stroke)); }
 svg[data-route-active] [data-route-step]:not([data-route-start]):not([data-route-end]) { filter: drop-shadow(0 0 7px var(--backend-stroke)); }
 svg[data-route-journey] [data-route-match][data-route-journey-state="past"] { opacity: 0.62; }
 svg[data-route-journey] [data-route-match][data-route-journey-state="future"] { opacity: 0.34; }
 svg[data-route-journey] [data-route-match][data-route-journey-state="current"] { opacity: 1; }
-svg[data-route-journey] [data-graph-role="automatic-crossover"]:has(&gt; [data-route-match][data-route-journey-state="past"]) &gt; [data-graph-role="automatic-crossover-underlay"] { opacity: 0.62; }
-svg[data-route-journey] [data-graph-role="automatic-crossover"]:has(&gt; [data-route-match][data-route-journey-state="future"]) &gt; [data-graph-role="automatic-crossover-underlay"] { opacity: 0.34; }
-svg[data-route-journey] [data-graph-role="automatic-crossover"]:has(&gt; [data-route-match][data-route-journey-state="current"]) &gt; [data-graph-role="automatic-crossover-underlay"] { opacity: 1; }
 svg[data-route-journey] [data-node-id][data-route-journey-current] { filter: drop-shadow(0 0 10px var(--backend-stroke)); }
 svg[data-route-journey] [data-edge-from][data-route-journey-current] { opacity: 1; filter: drop-shadow(0 0 6px var(--backend-stroke)); }
 svg[data-preset="blueprint"] [data-route-start], svg[data-preset="blueprint"] [data-route-end], svg[data-preset="blueprint"] [data-route-step], svg[data-preset="blueprint"] .route-probe-flow { filter: none; stroke-linecap: square; }
@@ -371,17 +300,43 @@ svg[data-preset="blueprint"] [data-node-id]:hover, svg[data-preset="blueprint"] 
 svg[data-preset="blueprint"][data-focus-active] [data-focus-selected] { filter: drop-shadow(0 0 3px var(--frontend-stroke)); }
 svg[data-preset="blueprint"][data-focus-active][data-reach-active] [data-focus-selected][data-reach-origin] { filter: none; }
 svg[data-preset="blueprint"][data-relationship-preview-active] [data-relationship-preview], svg[data-preset="blueprint"][data-relationship-preview-active] [data-relationship-preview-source], svg[data-preset="blueprint"][data-relationship-preview-active] [data-relationship-preview-target] { filter: drop-shadow(0 0 3px var(--frontend-stroke)); }
+svg[data-story-beat] [data-story-step] { opacity: 0.22; filter: saturate(0.42); transition: opacity 180ms, filter 180ms; }
+svg[data-story-beat] [data-story-step][data-story-beat-state="past"] { opacity: 0.72; filter: saturate(0.82); }
+svg[data-story-beat] [data-story-step][data-story-beat-state="next"] { opacity: 0.5; filter: saturate(0.66); }
+svg[data-story-beat] [data-story-step][data-story-beat-state="active"] { opacity: 1; filter: drop-shadow(0 0 7px var(--frontend-stroke)); animation: 360ms cubic-bezier(0.22, 1, 0.36, 1) 0s 1 normal both running archify-story-beat-node; }
+svg[data-story-beat] [data-edge-from][data-story-beat-step] { opacity: 0.16; transition: opacity 160ms; }
+svg[data-story-beat] [data-edge-from][data-story-beat-step][data-story-beat-state="past"] { opacity: 0.58; }
+svg[data-story-beat] [data-edge-from][data-story-beat-step][data-story-beat-state="next"] { opacity: 0.34; }
+svg[data-story-beat] [data-edge-from][data-story-beat-step][data-story-beat-state="active"] { opacity: 1; }
+svg[data-story-beat] .story-trail-flow { opacity: 0; transition: opacity 160ms; }
+svg[data-story-beat] .story-trail-flow[data-story-beat-state="past"] { opacity: 0.34; }
+svg[data-story-beat] .story-trail-flow[data-story-beat-state="next"] { opacity: 0.2; }
+svg[data-story-beat] .story-trail-flow[data-story-beat-state="active"] { opacity: 0.92; }
+svg[data-story-beat] .story-trail-flow[data-story-pulse="true"] { stroke-dasharray: 2, 13; stroke-dashoffset: 30; opacity: 0.92; animation: 0.78s linear 0s 1 normal both running archify-story-flow; }
+svg[data-preset="blueprint"] .story-trail-flow { stroke-linecap: square; filter: none; opacity: 0.5; }
+svg[data-preset="blueprint"][data-story-beat] [data-story-step][data-story-beat-state="active"] { filter: none; animation: auto ease 0s 1 normal none running none; }
+svg[data-preset="editorial"] .story-trail-flow { filter: none; }
+svg[data-preset="editorial"][data-story-beat] [data-story-step][data-story-beat-state="active"] { filter: drop-shadow(0 2px 2px color-mix(in srgb, var(--text) 16%, transparent)); }
+svg[data-chapter-preview] [data-node-id], svg[data-chapter-preview] [data-edge-from] { opacity: 0.1 !important; filter: none !important; transition: none !important; }
+svg[data-chapter-preview] .story-trail-overlay { opacity: 0.08 !important; }
+svg[data-chapter-preview] [data-node-id][data-chapter-preview-role="stay"] { opacity: 0.76 !important; filter: saturate(0.7) !important; }
+svg[data-chapter-preview] [data-node-id][data-chapter-preview-role="enter"] { opacity: 1 !important; filter: saturate(1.2) !important; }
+svg[data-chapter-preview] [data-node-id][data-chapter-preview-role="leave"] { opacity: 0.28 !important; filter: grayscale(0.72) !important; }
+svg[data-preset="blueprint"][data-chapter-preview] [data-node-id] { filter: none !important; }
 .c-security-group { fill: transparent; stroke: var(--security-stroke); stroke-dasharray: 4, 4; }
 .c-region { fill: rgba(251, 191, 36, 0.05); stroke: var(--cloud-stroke); stroke-dasharray: 8, 4; }
 .c-lane { fill: var(--lane-fill); stroke: var(--lane-stroke); stroke-dasharray: 6, 6; }
-svg[data-animation="trace"] { --flow-cycle: 6.4s; --flow-halo-peak: 0.17; --flow-glow-peak: 0.5; --flow-tail-peak: 0.42; --flow-head-peak: 0.95; --flow-wake-peak: 0.3; --flow-ripple-peak: 0.65; }
-svg[data-preset="editorial"] .ambient-flow-fill { --flow-peak: 0.2; }
-svg[data-preset="editorial"] .ambient-flow-playhead-glow { --flow-peak: 0.14; }
-svg[data-preset="blueprint"] .ambient-edge-flow { stroke-linecap: square; }
-svg[data-preset="editorial"] { --flow-halo-peak: 0.07; --flow-glow-peak: 0.28; --flow-tail-peak: 0.2; --flow-head-peak: 0.7; --flow-wake-peak: 0.14; --flow-ripple-peak: 0.3; }
-@keyframes archify-node-enter { 
-  0% { opacity: 0; }
-  100% { opacity: 1; }
+svg[data-preset="signal-flow"][data-animation="trace"] [data-animate="edge"] { stroke-linecap: round; filter: drop-shadow(0 0 3px var(--arrow-emphasis)); animation-duration: 1.75s; }
+svg[data-preset="signal-flow"][data-animation="trace"] [data-animate="node"] { animation-duration: 3.1s; }
+svg[data-preset="blueprint"][data-animation="trace"] [data-animate="edge"] { stroke-linecap: square; filter: none; animation-duration: 2.15s; }
+svg[data-preset="blueprint"][data-animation="trace"] [data-animate="node"] { animation-name: archify-blueprint-node-pulse; animation-duration: 3.8s; }
+svg[data-preset="editorial"][data-animation="trace"] [data-animate="edge"] { filter: none; animation-duration: 2.2s; }
+svg[data-preset="editorial"][data-animation="trace"] [data-animate="node"] { animation-name: archify-editorial-node-pulse; animation-duration: 3.5s; }
+@keyframes archify-edge-flow { 
+  0% { stroke-dasharray: 10, 8; stroke-dashoffset: 54; opacity: 0.42; }
+  88% { stroke-dasharray: 10, 8; stroke-dashoffset: 0; opacity: 1; }
+  99.9% { stroke-dasharray: 10, 8; stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 1; }
 }
 @keyframes archify-node-pulse { 
   0%, 72%, 100% { filter: none; stroke-width: 1.5; }
@@ -404,9 +359,17 @@ svg[data-preset="editorial"] { --flow-halo-peak: 0.07; --flow-glow-peak: 0.28; -
   0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--backend-stroke) 52%, transparent); }
   55%, 100% { box-shadow: transparent 0px 0px 0px 0.32rem; }
 }
+@keyframes archify-guided-progress { 
+  0% { transform: scaleX(var(--guided-progress-start, 0)); }
+  100% { transform: scaleX(1); }
+}
+@keyframes archify-story-flow { 
+  100% { stroke-dashoffset: 0; }
+}
 @keyframes archify-intent-trace-flow { 
-  0% { opacity: 0.94; stroke-dashoffset: 0; }
-  100% { opacity: 0.94; stroke-dashoffset: -1; }
+  0% { opacity: 0.28; stroke-dashoffset: 0; }
+  12%, 78% { opacity: 0.94; }
+  100% { opacity: 0; stroke-dashoffset: -1; }
 }
 @keyframes archify-route-probe-flow { 
   0% { stroke-dashoffset: 0; opacity: 0.96; }
@@ -433,6 +396,11 @@ svg[data-preset="editorial"] { --flow-halo-peak: 0.07; --flow-glow-peak: 0.28; -
   13%, 82% { opacity: 1; }
   100% { opacity: 0; }
 }
+@keyframes archify-story-beat-node { 
+  0% { opacity: 0.48; filter: saturate(0.6); }
+  58% { opacity: 1; filter: drop-shadow(0 0 10px var(--frontend-stroke)); }
+  100% { opacity: 1; filter: drop-shadow(0 0 7px var(--frontend-stroke)); }
+}
 @keyframes archify-share-cue-enter { 
   0% { opacity: 0; transform: translate(-50%, -0.45rem); }
   100% { opacity: 1; transform: translate(-50%, 0px); }
@@ -441,555 +409,14 @@ svg[data-preset="editorial"] { --flow-halo-peak: 0.07; --flow-glow-peak: 0.28; -
   0%, 100% { opacity: 1; transform: scale(1); }
   50% { opacity: 0.48; transform: scale(0.78); }
 }
-@keyframes archify-relay-ripple { 
-  0% { r: 2px; opacity: var(--flow-peak, 0.6); }
-  16.838%, 100% { r: 20px; opacity: 0; }
-}
-@keyframes archify-relay-comet-0 { 
-  0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  2.694% { opacity: var(--flow-peak, 0.9); }
-  33.676% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
-  37.268%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
-}
-@keyframes archify-relay-wake-0 { 
-  0% { stroke-dashoffset: var(--flow-len, 0px); opacity: var(--flow-peak, 0.3); animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  33.676% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
-  53.882%, 100% { stroke-dashoffset: 0px; opacity: 0; }
-}
-@keyframes archify-relay-comet-1 { 
-  0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  1.886% { opacity: var(--flow-peak, 0.9); }
-  9.429% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
-  13.021%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
-}
-@keyframes archify-relay-wake-1 { 
-  0%, 2.829% { opacity: 0; }
-  9.429% { opacity: var(--flow-peak, 0.3); }
-  29.635%, 100% { stroke-dashoffset: 0px; opacity: 0; }
-}
-@keyframes archify-relay-comet-2 { 
-  0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  1.886% { opacity: var(--flow-peak, 0.9); }
-  9.429% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
-  13.021%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
-}
-@keyframes archify-relay-wake-2 { 
-  0% { stroke-dashoffset: var(--flow-len, 0px); opacity: var(--flow-peak, 0.3); animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  9.429% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
-  29.635%, 100% { stroke-dashoffset: 0px; opacity: 0; }
-}
-@keyframes archify-relay-comet-3 { 
-  0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  2.004% { opacity: var(--flow-peak, 0.9); }
-  10.022% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
-  13.614%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
-}
-@keyframes archify-relay-wake-3 { 
-  0% { stroke-dashoffset: var(--flow-len, 0px); opacity: var(--flow-peak, 0.3); animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  10.022% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
-  30.227%, 100% { stroke-dashoffset: 0px; opacity: 0; }
-}
-@keyframes archify-relay-comet-4 { 
-  0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  1.886% { opacity: var(--flow-peak, 0.9); }
-  9.429% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
-  13.021%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
-}
-@keyframes archify-relay-wake-4 { 
-  0% { stroke-dashoffset: var(--flow-len, 0px); opacity: var(--flow-peak, 0.3); animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  9.429% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
-  29.635%, 100% { stroke-dashoffset: 0px; opacity: 0; }
-}
-@keyframes archify-relay-comet-5 { 
-  0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  2.694% { opacity: var(--flow-peak, 0.9); }
-  16.517% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
-  20.109%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
-}
-@keyframes archify-relay-wake-5 { 
-  0% { stroke-dashoffset: var(--flow-len, 0px); opacity: var(--flow-peak, 0.3); animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  16.517% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
-  36.723%, 100% { stroke-dashoffset: 0px; opacity: 0; }
-}
-@keyframes archify-relay-comet-6 { 
-  0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  2.694% { opacity: var(--flow-peak, 0.9); }
-  25.014% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
-  28.606%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
-}
-@keyframes archify-relay-wake-6 { 
-  0% { stroke-dashoffset: var(--flow-len, 0px); opacity: var(--flow-peak, 0.3); animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  25.014% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
-  45.22%, 100% { stroke-dashoffset: 0px; opacity: 0; }
-}
-@keyframes archify-relay-comet-7 { 
-  0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  2.694% { opacity: var(--flow-peak, 0.9); }
-  15.231% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
-  18.823%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
-}
-@keyframes archify-relay-wake-7 { 
-  0% { stroke-dashoffset: var(--flow-len, 0px); opacity: var(--flow-peak, 0.3); animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  15.231% { stroke-dashoffset: 0px; opacity: var(--flow-peak, 0.3); }
-  35.437%, 100% { stroke-dashoffset: 0px; opacity: 0; }
-}
-@keyframes archify-relay-comet-8 { 
-  0% { stroke-dashoffset: calc(var(--flow-len, 0px) + var(--flow-shift, 0px)); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1); }
-  2.694% { opacity: var(--flow-peak, 0.9); }
-  22.609% { stroke-dashoffset: var(--flow-shift, 0px); opacity: var(--flow-peak, 0.9); }
-  26.201%, 100% { stroke-dashoffset: var(--flow-shift, 0px); opacity: 0; }
-}
-@keyframes archify-relay-wake-8 { 
-  0%, 6.783% { opacity: 0; }
-  22.609% { opacity: var(--flow-peak, 0.3); }
-  42.815%, 100% { stroke-dashoffset: 0px; opacity: 0; }
-}
-@keyframes archify-relay-node-0 { 
-  0%, 100% { filter: var(--ambient-node-base-filter, none); }
-  0% { filter: var(--ambient-node-base-filter, none); }
-  2.694%, 9.429% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
-  26.941% { filter: var(--ambient-node-base-filter, none); }
-}
-@keyframes archify-relay-node-1 { 
-  0%, 100% { filter: var(--ambient-node-base-filter, none); }
-  0% { filter: var(--ambient-node-base-filter, none); }
-  2.694%, 9.429% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
-  26.941% { filter: var(--ambient-node-base-filter, none); }
-}
-@keyframes archify-relay-node-2 { 
-  0%, 100% { filter: var(--ambient-node-base-filter, none); }
-  0% { filter: var(--ambient-node-base-filter, none); }
-  2.694%, 9.429% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
-  26.941% { filter: var(--ambient-node-base-filter, none); }
-}
-@keyframes archify-relay-node-3 { 
-  0%, 100% { filter: var(--ambient-node-base-filter, none); }
-  9.429% { filter: var(--ambient-node-base-filter, none); }
-  12.123%, 18.859% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
-  36.37% { filter: var(--ambient-node-base-filter, none); }
-}
-@keyframes archify-relay-node-4 { 
-  0%, 100% { filter: var(--ambient-node-base-filter, none); }
-  21.104% { filter: var(--ambient-node-base-filter, none); }
-  23.798%, 30.533% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
-  48.045% { filter: var(--ambient-node-base-filter, none); }
-}
-@keyframes archify-relay-node-5 { 
-  0%, 100% { filter: var(--ambient-node-base-filter, none); }
-  21.104% { filter: var(--ambient-node-base-filter, none); }
-  23.798%, 30.533% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
-  48.045% { filter: var(--ambient-node-base-filter, none); }
-}
-@keyframes archify-relay-node-6 { 
-  0%, 100% { filter: var(--ambient-node-base-filter, none); }
-  48.363% { filter: var(--ambient-node-base-filter, none); }
-  51.057%, 57.793% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
-  75.304% { filter: var(--ambient-node-base-filter, none); }
-}
-@keyframes archify-relay-node-7 { 
-  0%, 100% { filter: var(--ambient-node-base-filter, none); }
-  0% { filter: var(--ambient-node-base-filter, none); }
-  2.694%, 9.429% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
-  26.941% { filter: var(--ambient-node-base-filter, none); }
-}
-@keyframes archify-relay-node-8 { 
-  0%, 100% { filter: var(--ambient-node-base-filter, none); }
-  22.609% { filter: var(--ambient-node-base-filter, none); }
-  25.303%, 32.038% { filter: var(--ambient-node-base-filter,) drop-shadow(0 0 10px var(--arrow-emphasis)); }
-  49.55% { filter: var(--ambient-node-base-filter, none); }
-}
-svg[data-node-ui] [data-node-id] &gt; rect:not(.c-mask) { stroke-width: 1.25px; }
-:is([data-theme="dark"] svg[data-node-ui], svg[data-node-ui][data-theme="dark"]) [data-node-id] &gt; rect:not(.c-mask).c-frontend { fill: color-mix(in srgb, var(--frontend-stroke) 13%, var(--mask)); stroke: color-mix(in srgb, var(--frontend-stroke) 72%, var(--mask)); }
-:is([data-theme="dark"] svg[data-node-ui], svg[data-node-ui][data-theme="dark"]) [data-node-id] &gt; rect:not(.c-mask).c-backend { fill: color-mix(in srgb, var(--backend-stroke) 13%, var(--mask)); stroke: color-mix(in srgb, var(--backend-stroke) 72%, var(--mask)); }
-:is([data-theme="dark"] svg[data-node-ui], svg[data-node-ui][data-theme="dark"]) [data-node-id] &gt; rect:not(.c-mask).c-database { fill: color-mix(in srgb, var(--database-stroke) 13%, var(--mask)); stroke: color-mix(in srgb, var(--database-stroke) 72%, var(--mask)); }
-:is([data-theme="dark"] svg[data-node-ui], svg[data-node-ui][data-theme="dark"]) [data-node-id] &gt; rect:not(.c-mask).c-cloud { fill: color-mix(in srgb, var(--cloud-stroke) 13%, var(--mask)); stroke: color-mix(in srgb, var(--cloud-stroke) 72%, var(--mask)); }
-:is([data-theme="dark"] svg[data-node-ui], svg[data-node-ui][data-theme="dark"]) [data-node-id] &gt; rect:not(.c-mask).c-security { fill: color-mix(in srgb, var(--security-stroke) 13%, var(--mask)); stroke: color-mix(in srgb, var(--security-stroke) 72%, var(--mask)); }
-:is([data-theme="dark"] svg[data-node-ui], svg[data-node-ui][data-theme="dark"]) [data-node-id] &gt; rect:not(.c-mask).c-messagebus { fill: color-mix(in srgb, var(--messagebus-stroke) 13%, var(--mask)); stroke: color-mix(in srgb, var(--messagebus-stroke) 72%, var(--mask)); }
-:is([data-theme="dark"] svg[data-node-ui], svg[data-node-ui][data-theme="dark"]) [data-node-id] &gt; rect:not(.c-mask).c-external { fill: color-mix(in srgb, var(--external-stroke) 13%, var(--mask)); stroke: color-mix(in srgb, var(--external-stroke) 72%, var(--mask)); }
-svg[data-node-ui]:is([data-preset="classic"], [data-preset="signal-flow"], [data-preset="editorial"]) .c-region { fill: color-mix(in srgb, var(--cloud-stroke) 3%, transparent); stroke: color-mix(in srgb, var(--cloud-stroke) 42%, var(--lane-stroke)); stroke-dasharray: none; }
-svg[data-node-ui] .c-security-group { stroke: color-mix(in srgb, var(--security-stroke) 58%, var(--lane-stroke)); }
-svg[data-node-ui]:is([data-preset="classic"], [data-preset="signal-flow"], [data-preset="editorial"]) .c-security-group { stroke-dasharray: 4, 3; }
-svg[data-node-ui]:is([data-preset="classic"], [data-preset="signal-flow"], [data-preset="editorial"]) .c-lane { stroke: var(--lane-stroke); stroke-dasharray: none; }
-svg[data-node-ui] [data-graph-role="structural-frame-label-mask"] { rx: 5px; fill: color-mix(in srgb, var(--cloud-stroke) 10%, var(--mask)); stroke: color-mix(in srgb, var(--cloud-stroke) 38%, var(--mask)); stroke-width: 0.8px; }
-svg[data-node-ui] [data-composition-frame-kind="security-group"] &gt; [data-graph-role="structural-frame-label-mask"] { fill: color-mix(in srgb, var(--security-stroke) 9%, var(--mask)); stroke: color-mix(in srgb, var(--security-stroke) 36%, var(--mask)); }
-svg[data-node-ui] .phase-rule { opacity: 0.5; stroke-dasharray: none; }
-svg[data-node-ui] .phase-chip { stroke: var(--lane-stroke); stroke-width: 0.75px; }
-svg[data-node-ui] g[data-edge-from] &gt; rect.c-mask { rx: 7px; stroke: var(--lane-stroke); stroke-width: 0.75px; }
-svg[data-node-ui][data-preset="blueprint"] :is([data-graph-role="structural-frame-label-mask"], g[data-edge-from] &gt; rect.c-mask, .phase-chip) { rx: 2px; }
-svg[data-node-ui][data-preset="editorial"] :is([data-graph-role="structural-frame-label-mask"], g[data-edge-from] &gt; rect.c-mask, .phase-chip) { rx: 3px; }
-:root, svg { --bg: #020617; --grid: #1e293b; --canvas-dot: rgba(148, 163, 184, 0.16); --text: #ffffff; --text-muted: #94a3b8; --text-dim: #475569; --text-faint: #7d8da1; --panel: rgba(15, 23, 42, 0.5); --panel-border: #1e293b; --lane-fill: rgba(15, 23, 42, 0.22); --lane-stroke: #334155; --arrow: #94a3b8; --arrow-emphasis: #34d399; --arrow-security: #e28295; --arrow-dashed: #9d8df1; --edge-label: #94a3b8; --mask: #0f172a; --frontend-fill: rgba(8, 51, 68, 0.4); --frontend-stroke: #22d3ee; --backend-fill: rgba(6, 78, 59, 0.4); --backend-stroke: #34d399; --database-fill: rgba(76, 29, 149, 0.4); --database-stroke: #a78bfa; --cloud-fill: rgba(120, 53, 15, 0.3); --cloud-stroke: #fbbf24; --security-fill: rgba(136, 19, 55, 0.4); --security-stroke: #fb7185; --messagebus-fill: rgba(251, 146, 60, 0.3); --messagebus-stroke: #fb923c; --external-fill: rgba(30, 41, 59, 0.5); --external-stroke: #94a3b8; --toolbar-bg: rgba(15, 23, 42, 0.8); --toolbar-border: #334155; --toolbar-text: #e2e8f0; --toolbar-hover: rgba(15, 23, 42, 0.95); --toolbar-menu-bg: #0f172a; --reader-accent: #077f9c; --flow-cycle: ; --flow-halo-peak: ; --flow-glow-peak: ; --flow-tail-peak: ; --flow-head-peak: ; --flow-wake-peak: ; --flow-ripple-peak: ; --flow-peak: ; }
-@media (prefers-color-scheme: light) { :root, svg { --bg: #f4f5f7; --grid: #e9edf2; --canvas-dot: #e2e7ec; --text: #111827; --text-muted: #5b6474; --text-dim: #9aa3b2; --text-faint: #6b7280; --panel: #ffffff; --panel-border: #e5e7eb; --lane-fill: rgba(248, 250, 252, 0.65); --lane-stroke: #cbd5e1; --arrow: #64748b; --arrow-emphasis: #059669; --arrow-security: #b43b57; --arrow-dashed: #6d4fc2; --edge-label: #5b6474; --mask: #ffffff; --frontend-fill: rgba(34, 211, 238, 0.15); --frontend-stroke: #0891b2; --backend-fill: rgba(52, 211, 153, 0.18); --backend-stroke: #059669; --database-fill: rgba(167, 139, 250, 0.2); --database-stroke: #7c3aed; --cloud-fill: rgba(251, 191, 36, 0.18); --cloud-stroke: #d97706; --security-fill: rgba(251, 113, 133, 0.15); --security-stroke: #e11d48; --messagebus-fill: rgba(251, 146, 60, 0.15); --messagebus-stroke: #ea580c; --external-fill: rgba(148, 163, 184, 0.18); --external-stroke: #64748b; --toolbar-bg: rgba(255, 255, 255, 0.92); --toolbar-border: #cbd5e1; --toolbar-text: #334155; --toolbar-hover: #ffffff; --toolbar-menu-bg: #ffffff; --reader-accent: #077f9c; --flow-cycle: ; --flow-halo-peak: ; --flow-glow-peak: ; --flow-tail-peak: ; --flow-head-peak: ; --flow-wake-peak: ; --flow-ripple-peak: ; --flow-peak: ; } }
-svg[data-theme="light"] { --bg: #f4f5f7; --grid: #e9edf2; --canvas-dot: #e2e7ec; --text: #111827; --text-muted: #5b6474; --text-dim: #9aa3b2; --text-faint: #6b7280; --panel: #ffffff; --panel-border: #e5e7eb; --lane-fill: rgba(248, 250, 252, 0.65); --lane-stroke: #cbd5e1; --arrow: #64748b; --arrow-emphasis: #059669; --arrow-security: #b43b57; --arrow-dashed: #6d4fc2; --edge-label: #5b6474; --mask: #ffffff; --frontend-fill: rgba(34, 211, 238, 0.15); --frontend-stroke: #0891b2; --backend-fill: rgba(52, 211, 153, 0.18); --backend-stroke: #059669; --database-fill: rgba(167, 139, 250, 0.2); --database-stroke: #7c3aed; --cloud-fill: rgba(251, 191, 36, 0.18); --cloud-stroke: #d97706; --security-fill: rgba(251, 113, 133, 0.15); --security-stroke: #e11d48; --messagebus-fill: rgba(251, 146, 60, 0.15); --messagebus-stroke: #ea580c; --external-fill: rgba(148, 163, 184, 0.18); --external-stroke: #64748b; --toolbar-bg: rgba(255, 255, 255, 0.92); --toolbar-border: #cbd5e1; --toolbar-text: #334155; --toolbar-hover: #ffffff; --toolbar-menu-bg: #ffffff; --reader-accent: #077f9c; --flow-cycle: ; --flow-halo-peak: ; --flow-glow-peak: ; --flow-tail-peak: ; --flow-head-peak: ; --flow-wake-peak: ; --flow-ripple-peak: ; --flow-peak: ; }
-svg[data-theme="dark"] { --bg: #020617; --grid: #1e293b; --canvas-dot: rgba(148, 163, 184, 0.16); --text: #ffffff; --text-muted: #94a3b8; --text-dim: #475569; --text-faint: #7d8da1; --panel: rgba(15, 23, 42, 0.5); --panel-border: #1e293b; --lane-fill: rgba(15, 23, 42, 0.22); --lane-stroke: #334155; --arrow: #94a3b8; --arrow-emphasis: #34d399; --arrow-security: #e28295; --arrow-dashed: #9d8df1; --edge-label: #94a3b8; --mask: #0f172a; --frontend-fill: rgba(8, 51, 68, 0.4); --frontend-stroke: #22d3ee; --backend-fill: rgba(6, 78, 59, 0.4); --backend-stroke: #34d399; --database-fill: rgba(76, 29, 149, 0.4); --database-stroke: #a78bfa; --cloud-fill: rgba(120, 53, 15, 0.3); --cloud-stroke: #fbbf24; --security-fill: rgba(136, 19, 55, 0.4); --security-stroke: #fb7185; --messagebus-fill: rgba(251, 146, 60, 0.3); --messagebus-stroke: #fb923c; --external-fill: rgba(30, 41, 59, 0.5); --external-stroke: #94a3b8; --toolbar-bg: rgba(15, 23, 42, 0.8); --toolbar-border: #334155; --toolbar-text: #e2e8f0; --toolbar-hover: rgba(15, 23, 42, 0.95); --toolbar-menu-bg: #0f172a; --reader-accent: #077f9c; --flow-cycle: ; --flow-halo-peak: ; --flow-glow-peak: ; --flow-tail-peak: ; --flow-head-peak: ; --flow-wake-peak: ; --flow-ripple-peak: ; --flow-peak: ; }
+:root, svg { --bg: #020617; --grid: #1e293b; --text: #ffffff; --text-muted: #94a3b8; --text-dim: #475569; --text-faint: #7d8da1; --panel: rgba(15, 23, 42, 0.5); --panel-border: #1e293b; --lane-fill: rgba(15, 23, 42, 0.22); --lane-stroke: #334155; --arrow: #64748b; --arrow-emphasis: #34d399; --mask: #0f172a; --frontend-fill: rgba(8, 51, 68, 0.4); --frontend-stroke: #22d3ee; --backend-fill: rgba(6, 78, 59, 0.4); --backend-stroke: #34d399; --database-fill: rgba(76, 29, 149, 0.4); --database-stroke: #a78bfa; --cloud-fill: rgba(120, 53, 15, 0.3); --cloud-stroke: #fbbf24; --security-fill: rgba(136, 19, 55, 0.4); --security-stroke: #fb7185; --messagebus-fill: rgba(251, 146, 60, 0.3); --messagebus-stroke: #fb923c; --external-fill: rgba(30, 41, 59, 0.5); --external-stroke: #94a3b8; --toolbar-bg: rgba(15, 23, 42, 0.8); --toolbar-border: #334155; --toolbar-text: #e2e8f0; --toolbar-hover: rgba(15, 23, 42, 0.95); --toolbar-menu-bg: #0f172a; }
+@media (prefers-color-scheme: light) { :root, svg { --bg: #f8fafc; --grid: #e2e8f0; --text: #0f172a; --text-muted: #64748b; --text-dim: #94a3b8; --text-faint: #64748b; --panel: #ffffff; --panel-border: #e2e8f0; --lane-fill: rgba(248, 250, 252, 0.65); --lane-stroke: #cbd5e1; --arrow: #94a3b8; --arrow-emphasis: #059669; --mask: #ffffff; --frontend-fill: rgba(34, 211, 238, 0.15); --frontend-stroke: #0891b2; --backend-fill: rgba(52, 211, 153, 0.18); --backend-stroke: #059669; --database-fill: rgba(167, 139, 250, 0.2); --database-stroke: #7c3aed; --cloud-fill: rgba(251, 191, 36, 0.18); --cloud-stroke: #d97706; --security-fill: rgba(251, 113, 133, 0.15); --security-stroke: #e11d48; --messagebus-fill: rgba(251, 146, 60, 0.15); --messagebus-stroke: #ea580c; --external-fill: rgba(148, 163, 184, 0.18); --external-stroke: #64748b; --toolbar-bg: rgba(255, 255, 255, 0.92); --toolbar-border: #cbd5e1; --toolbar-text: #334155; --toolbar-hover: #ffffff; --toolbar-menu-bg: #ffffff; } }
+svg[data-theme="light"] { --bg: #f8fafc; --grid: #e2e8f0; --text: #0f172a; --text-muted: #64748b; --text-dim: #94a3b8; --text-faint: #64748b; --panel: #ffffff; --panel-border: #e2e8f0; --lane-fill: rgba(248, 250, 252, 0.65); --lane-stroke: #cbd5e1; --arrow: #94a3b8; --arrow-emphasis: #059669; --mask: #ffffff; --frontend-fill: rgba(34, 211, 238, 0.15); --frontend-stroke: #0891b2; --backend-fill: rgba(52, 211, 153, 0.18); --backend-stroke: #059669; --database-fill: rgba(167, 139, 250, 0.2); --database-stroke: #7c3aed; --cloud-fill: rgba(251, 191, 36, 0.18); --cloud-stroke: #d97706; --security-fill: rgba(251, 113, 133, 0.15); --security-stroke: #e11d48; --messagebus-fill: rgba(251, 146, 60, 0.15); --messagebus-stroke: #ea580c; --external-fill: rgba(148, 163, 184, 0.18); --external-stroke: #64748b; --toolbar-bg: rgba(255, 255, 255, 0.92); --toolbar-border: #cbd5e1; --toolbar-text: #334155; --toolbar-hover: #ffffff; --toolbar-menu-bg: #ffffff; }
+svg[data-theme="dark"] { --bg: #020617; --grid: #1e293b; --text: #ffffff; --text-muted: #94a3b8; --text-dim: #475569; --text-faint: #7d8da1; --panel: rgba(15, 23, 42, 0.5); --panel-border: #1e293b; --lane-fill: rgba(15, 23, 42, 0.22); --lane-stroke: #334155; --arrow: #64748b; --arrow-emphasis: #34d399; --mask: #0f172a; --frontend-fill: rgba(8, 51, 68, 0.4); --frontend-stroke: #22d3ee; --backend-fill: rgba(6, 78, 59, 0.4); --backend-stroke: #34d399; --database-fill: rgba(76, 29, 149, 0.4); --database-stroke: #a78bfa; --cloud-fill: rgba(120, 53, 15, 0.3); --cloud-stroke: #fbbf24; --security-fill: rgba(136, 19, 55, 0.4); --security-stroke: #fb7185; --messagebus-fill: rgba(251, 146, 60, 0.3); --messagebus-stroke: #fb923c; --external-fill: rgba(30, 41, 59, 0.5); --external-stroke: #94a3b8; --toolbar-bg: rgba(15, 23, 42, 0.8); --toolbar-border: #334155; --toolbar-text: #e2e8f0; --toolbar-hover: rgba(15, 23, 42, 0.95); --toolbar-menu-bg: #0f172a; }
 rect.c-bg-rect { fill: var(--bg); }
-</style><rect x="0" y="0" width="1038" height="626" class="c-bg-rect"/><metadata id="archify-software-notices">NOTICE
-Archify
-Copyright (c) 2026 tt-a1i (Archify)
-Copyright (c) 2025 Cocoon AI
-
-Archify is distributed under the Apache License, Version 2.0 (LICENSE),
-except where a file, package manifest, or third-party notice specifies otherwise.
-The separately versioned DeepSeek Harness adapter remains MIT; its bundled
-Skill retains the license of the immutable source selected in release.json.
-
-Code and contributions received under the MIT License through pre-transition
-commit 82c7e0f089a02a4d514714adf37dc2061682da5f remain available under their
-original terms. Previously published releases keep their existing licenses. The complete historical MIT
-copyright and permission notice is preserved in LICENSE-MIT. This transition
-does not revoke existing MIT grants or assert a new patent grant on behalf
-of historical contributors.
-
-Archify originated from Cocoon-AI/architecture-diagram-generator:
-https://github.com/Cocoon-AI/architecture-diagram-generator
-
-Third-party components retain their own licenses; see THIRD_PARTY_NOTICES.md
-and the license files beside those components. Names and logos do not imply
-official endorsement, and the software license grants no general trademark
-permission.
-
-These software licenses cover Archify's embedded runtime and templates, not
-ownership of a user's authored content, business data, or source repository.
-
-LICENSE
-
-                                 Apache License
-                           Version 2.0, January 2004
-                        http://www.apache.org/licenses/
-
-   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
-
-   1. Definitions.
-
-      "License" shall mean the terms and conditions for use, reproduction,
-      and distribution as defined by Sections 1 through 9 of this document.
-
-      "Licensor" shall mean the copyright owner or entity authorized by
-      the copyright owner that is granting the License.
-
-      "Legal Entity" shall mean the union of the acting entity and all
-      other entities that control, are controlled by, or are under common
-      control with that entity. For the purposes of this definition,
-      "control" means (i) the power, direct or indirect, to cause the
-      direction or management of such entity, whether by contract or
-      otherwise, or (ii) ownership of fifty percent (50%) or more of the
-      outstanding shares, or (iii) beneficial ownership of such entity.
-
-      "You" (or "Your") shall mean an individual or Legal Entity
-      exercising permissions granted by this License.
-
-      "Source" form shall mean the preferred form for making modifications,
-      including but not limited to software source code, documentation
-      source, and configuration files.
-
-      "Object" form shall mean any form resulting from mechanical
-      transformation or translation of a Source form, including but
-      not limited to compiled object code, generated documentation,
-      and conversions to other media types.
-
-      "Work" shall mean the work of authorship, whether in Source or
-      Object form, made available under the License, as indicated by a
-      copyright notice that is included in or attached to the work
-      (an example is provided in the Appendix below).
-
-      "Derivative Works" shall mean any work, whether in Source or Object
-      form, that is based on (or derived from) the Work and for which the
-      editorial revisions, annotations, elaborations, or other modifications
-      represent, as a whole, an original work of authorship. For the purposes
-      of this License, Derivative Works shall not include works that remain
-      separable from, or merely link (or bind by name) to the interfaces of,
-      the Work and Derivative Works thereof.
-
-      "Contribution" shall mean any work of authorship, including
-      the original version of the Work and any modifications or additions
-      to that Work or Derivative Works thereof, that is intentionally
-      submitted to Licensor for inclusion in the Work by the copyright owner
-      or by an individual or Legal Entity authorized to submit on behalf of
-      the copyright owner. For the purposes of this definition, "submitted"
-      means any form of electronic, verbal, or written communication sent
-      to the Licensor or its representatives, including but not limited to
-      communication on electronic mailing lists, source code control systems,
-      and issue tracking systems that are managed by, or on behalf of, the
-      Licensor for the purpose of discussing and improving the Work, but
-      excluding communication that is conspicuously marked or otherwise
-      designated in writing by the copyright owner as "Not a Contribution."
-
-      "Contributor" shall mean Licensor and any individual or Legal Entity
-      on behalf of whom a Contribution has been received by Licensor and
-      subsequently incorporated within the Work.
-
-   2. Grant of Copyright License. Subject to the terms and conditions of
-      this License, each Contributor hereby grants to You a perpetual,
-      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
-      copyright license to reproduce, prepare Derivative Works of,
-      publicly display, publicly perform, sublicense, and distribute the
-      Work and such Derivative Works in Source or Object form.
-
-   3. Grant of Patent License. Subject to the terms and conditions of
-      this License, each Contributor hereby grants to You a perpetual,
-      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
-      (except as stated in this section) patent license to make, have made,
-      use, offer to sell, sell, import, and otherwise transfer the Work,
-      where such license applies only to those patent claims licensable
-      by such Contributor that are necessarily infringed by their
-      Contribution(s) alone or by combination of their Contribution(s)
-      with the Work to which such Contribution(s) was submitted. If You
-      institute patent litigation against any entity (including a
-      cross-claim or counterclaim in a lawsuit) alleging that the Work
-      or a Contribution incorporated within the Work constitutes direct
-      or contributory patent infringement, then any patent licenses
-      granted to You under this License for that Work shall terminate
-      as of the date such litigation is filed.
-
-   4. Redistribution. You may reproduce and distribute copies of the
-      Work or Derivative Works thereof in any medium, with or without
-      modifications, and in Source or Object form, provided that You
-      meet the following conditions:
-
-      (a) You must give any other recipients of the Work or
-          Derivative Works a copy of this License; and
-
-      (b) You must cause any modified files to carry prominent notices
-          stating that You changed the files; and
-
-      (c) You must retain, in the Source form of any Derivative Works
-          that You distribute, all copyright, patent, trademark, and
-          attribution notices from the Source form of the Work,
-          excluding those notices that do not pertain to any part of
-          the Derivative Works; and
-
-      (d) If the Work includes a "NOTICE" text file as part of its
-          distribution, then any Derivative Works that You distribute must
-          include a readable copy of the attribution notices contained
-          within such NOTICE file, excluding those notices that do not
-          pertain to any part of the Derivative Works, in at least one
-          of the following places: within a NOTICE text file distributed
-          as part of the Derivative Works; within the Source form or
-          documentation, if provided along with the Derivative Works; or,
-          within a display generated by the Derivative Works, if and
-          wherever such third-party notices normally appear. The contents
-          of the NOTICE file are for informational purposes only and
-          do not modify the License. You may add Your own attribution
-          notices within Derivative Works that You distribute, alongside
-          or as an addendum to the NOTICE text from the Work, provided
-          that such additional attribution notices cannot be construed
-          as modifying the License.
-
-      You may add Your own copyright statement to Your modifications and
-      may provide additional or different license terms and conditions
-      for use, reproduction, or distribution of Your modifications, or
-      for any such Derivative Works as a whole, provided Your use,
-      reproduction, and distribution of the Work otherwise complies with
-      the conditions stated in this License.
-
-   5. Submission of Contributions. Unless You explicitly state otherwise,
-      any Contribution intentionally submitted for inclusion in the Work
-      by You to the Licensor shall be under the terms and conditions of
-      this License, without any additional terms or conditions.
-      Notwithstanding the above, nothing herein shall supersede or modify
-      the terms of any separate license agreement you may have executed
-      with Licensor regarding such Contributions.
-
-   6. Trademarks. This License does not grant permission to use the trade
-      names, trademarks, service marks, or product names of the Licensor,
-      except as required for reasonable and customary use in describing the
-      origin of the Work and reproducing the content of the NOTICE file.
-
-   7. Disclaimer of Warranty. Unless required by applicable law or
-      agreed to in writing, Licensor provides the Work (and each
-      Contributor provides its Contributions) on an "AS IS" BASIS,
-      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
-      implied, including, without limitation, any warranties or conditions
-      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
-      PARTICULAR PURPOSE. You are solely responsible for determining the
-      appropriateness of using or redistributing the Work and assume any
-      risks associated with Your exercise of permissions under this License.
-
-   8. Limitation of Liability. In no event and under no legal theory,
-      whether in tort (including negligence), contract, or otherwise,
-      unless required by applicable law (such as deliberate and grossly
-      negligent acts) or agreed to in writing, shall any Contributor be
-      liable to You for damages, including any direct, indirect, special,
-      incidental, or consequential damages of any character arising as a
-      result of this License or out of the use or inability to use the
-      Work (including but not limited to damages for loss of goodwill,
-      work stoppage, computer failure or malfunction, or any and all
-      other commercial damages or losses), even if such Contributor
-      has been advised of the possibility of such damages.
-
-   9. Accepting Warranty or Additional Liability. While redistributing
-      the Work or Derivative Works thereof, You may choose to offer,
-      and charge a fee for, acceptance of support, warranty, indemnity,
-      or other liability obligations and/or rights consistent with this
-      License. However, in accepting such obligations, You may act only
-      on Your own behalf and on Your sole responsibility, not on behalf
-      of any other Contributor, and only if You agree to indemnify,
-      defend, and hold each Contributor harmless for any liability
-      incurred by, or claims asserted against, such Contributor by reason
-      of your accepting any such warranty or additional liability.
-
-   END OF TERMS AND CONDITIONS
-
-   APPENDIX: How to apply the Apache License to your work.
-
-      To apply the Apache License to your work, attach the following
-      boilerplate notice, with the fields enclosed by brackets "[]"
-      replaced with your own identifying information. (Don't include
-      the brackets!)  The text should be enclosed in the appropriate
-      comment syntax for the file format. We also recommend that a
-      file or class name and description of purpose be included on the
-      same "printed page" as the copyright notice for easier
-      identification within third-party archives.
-
-   Copyright [yyyy] [name of copyright owner]
-
-   Licensed under the Apache License, Version 2.0 (the "License");
-   you may not use this file except in compliance with the License.
-   You may obtain a copy of the License at
-
-       http://www.apache.org/licenses/LICENSE-2.0
-
-   Unless required by applicable law or agreed to in writing, software
-   distributed under the License is distributed on an "AS IS" BASIS,
-   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-   See the License for the specific language governing permissions and
-   limitations under the License.
-
-LICENSE-MIT
-MIT License
-
-Copyright (c) 2026 tt-a1i (Archify)
-Copyright (c) 2025 Cocoon AI
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
-THIRD_PARTY_NOTICES.md
-# Third-party notices
-
-Archify includes optional vector data for third-party brand marks. These marks
-are provided only to identify technologies and services in user-authored
-diagrams. Their inclusion does not imply sponsorship, endorsement, partnership,
-or affiliation with Archify.
-
-Archify's license and historical MIT grants are described in LICENSE, NOTICE,
-and LICENSE-MIT. The software license does not
-replace the copyright licenses, trademark policies, or brand guidelines that
-apply to third-party marks. Users are responsible for confirming that their
-particular use is permitted.
-
-## Simple Icons
-
-Most of the built-in vector paths and their metadata were generated from
-[Simple Icons 16.28.0](https://github.com/simple-icons/simple-icons/tree/16.28.0).
-Simple Icons makes its collection work available under
-[CC0 1.0 Universal](https://github.com/simple-icons/simple-icons/blob/16.28.0/LICENSE.md).
-
-As Simple Icons explains in its
-[disclaimer](https://github.com/simple-icons/simple-icons/blob/16.28.0/DISCLAIMER.md),
-CC0 for the collection does not mean that every underlying icon is CC0. License
-and brand-guideline metadata may be incomplete or change over time. The absence
-of an individual license entry is not a grant of permission.
-
-Archify embeds the selected icons as vector-path data and may render them in a
-user-selected color. The following individual licenses were recorded in the
-pinned Simple Icons 16.28.0 metadata:
-
-| Mark | Recorded source | Recorded license | Archify treatment |
-|---|---|---|---|
-| Angular | [Angular press kit](https://angular.dev/press-kit) | [`CC-BY-4.0`](https://creativecommons.org/licenses/by/4.0/) | Embedded as vector-path data; color may be changed by the authored diagram. |
-| Apache Airflow | [Apache logos](https://apache.org/logos) | [`Apache-2.0`](https://www.apache.org/licenses/LICENSE-2.0) | Embedded as vector-path data; Apache trademarks remain subject to the [ASF trademark policy](https://www.apache.org/foundation/marks/). |
-| Apache Kafka | [Apache logos](https://apache.org/logos) | [`Apache-2.0`](https://www.apache.org/licenses/LICENSE-2.0) | Embedded as vector-path data; Apache trademarks remain subject to the [ASF trademark policy](https://www.apache.org/foundation/marks/). |
-| .NET | [.NET brand repository](https://github.com/dotnet/brand/blob/c7d0f51b8ec59531332d05fb27a5b758a7a3d689/logo/dotnet-logo.svg) | [`CC0-1.0`](https://creativecommons.org/publicdomain/zero/1.0/) | Embedded as vector-path data; color may be changed by the authored diagram. |
-| JavaScript | [JS community logo](https://github.com/voodootikigod/logo.js/blob/1544bdeed6d618a6cfe4f0650d04ab8d9cfa76d9/js.svg) | [`MIT`](https://github.com/voodootikigod/logo.js/blob/1544bdeed6d618a6cfe4f0650d04ab8d9cfa76d9/LICENSE) | Embedded as vector-path data; color may be changed by the authored diagram. |
-| Jenkins | [Jenkins artwork source](https://get.jenkins.io/art/) | [`CC-BY-SA-3.0`](https://creativecommons.org/licenses/by-sa/3.0/) | Embedded as vector-path data; color may be changed by the authored diagram. Jenkins retains its trademark rights. |
-| Rust | [Rust project](https://www.rust-lang.org) | [`CC-BY-SA-4.0`](https://creativecommons.org/licenses/by-sa/4.0/) | Embedded as vector-path data; color may be changed by the authored diagram. See the [Rust media guide](https://www.rust-lang.org/policies/media-guide). |
-| Vue.js | [Vue logo source](https://github.com/vuejs/art/blob/a1c78b74569b70a25300925b4eacfefcc143b8f6/logo.svg) | [`CC-BY-NC-SA-4.0`](https://creativecommons.org/licenses/by-nc-sa/4.0/) | Embedded as vector-path data; color may be changed by the authored diagram. The non-commercial and share-alike conditions remain applicable; see the [Vue artwork terms](https://github.com/vuejs/art/blob/a1c78b74569b70a25300925b4eacfefcc143b8f6/README.md). |
-
-The source, guideline, and known license fields for every packaged mark are
-preserved in `renderers/shared/generated-brand-marks.mjs`.
-
-## OpenAI mark
-
-The OpenAI vector path is recorded from the
-[OpenAI brand guidelines](https://openai.com/brand/), not from Simple Icons.
-Use remains subject to those current guidelines and any applicable trademark
-rights. Its inclusion does not state or imply endorsement by OpenAI.
-
-## JetBrains Mono
-
-Delivered Archify viewer artifacts embed the JetBrains Mono variable font
-subsets served by Google Fonts. For characters covered by these subsets, font
-selection does not depend on a network request or a locally installed copy.
-Uncovered characters (including CJK) still use the system fallback stack;
-browser and operating-system rasterization can differ.
-JetBrains Mono is maintained at
-[github.com/JetBrains/JetBrainsMono](https://github.com/JetBrains/JetBrainsMono)
-and is distributed under the SIL Open Font License 1.1. The complete license
-text is preserved in `assets/JetBrainsMono-OFL.txt` in the packaged Skill and
-in the font CSS carried by standalone HTML and SVG exports.
-
-## Pele
-
-The explainer renders Mermaid chart fences with an unmodified subset of
-[Pele 1.3.0](https://github.com/obsidianmd/pele), copyright (c) 2026 kepano,
-distributed under the MIT License. The subset and its license text are in
-`explainer/vendor/pele/` in the packaged Skill. Charts are rendered to static
-SVG when a page is built; delivered pages contain no Pele code.
-
-## No additional rights granted
-
-Brand names, logos, and trademarks remain the property of their respective
-owners. This notice records provenance and known terms; it does not grant rights
-that Archify does not hold, and it does not state that every packaged mark has
-been cleared for every commercial, promotional, or redistributive use.
-
-## Story HTML parser
-
-The Node story scanner and builder include parse5 7.3.0 (MIT) and entities
-6.0.1 (BSD-2-Clause), bundled into `story/vendor/html-parser.mjs`. The parser is
-not embedded in generated HTML. Pinned sources, rebuild instructions and the
-complete licenses are in `story/vendor/`.
-
-## Code Analysis external diagnostics
-
-The Code Analysis module includes the unmodified
-[OASIS SARIF 2.1.0 schema](https://github.com/oasis-tcs/sarif-spec/blob/1742a253eb654bf8a4ed7c60eaef7412b2c23553/sarif-2.1/schema/sarif-schema-2.1.0.json)
-from revision `1742a253`. Its repository content is governed by the
-[OASIS license terms and policies](https://github.com/oasis-tcs/sarif-spec/blob/1742a253eb654bf8a4ed7c60eaef7412b2c23553/LICENSE.md),
-including RF on RAND Terms Mode. The original terms are preserved in
-`modules/code-analysis/import/vendor/OASIS-LICENSE.md` in the packaged Skill.
-
-The line-context fingerprint algorithm is adapted from
-[github/codeql-action](https://github.com/github/codeql-action/blob/592d162ba3b2f5a3411d2cbf01df9f82c492f269/src/fingerprints.ts),
-revision `592d162b`, copyright (c) 2020 GitHub, under the MIT License.
-The complete license is preserved in
-`modules/code-analysis/import/vendor/CODEQL-LICENSE.txt` in the packaged Skill.
-
-## Code Analysis Atlas 3D
-
-The Atlas 3D view includes the unmodified minified build of
-[three.js](https://github.com/mrdoob/three.js) r128 (`three@0.128.0` on npm,
-`build/three.min.js`), copyright 2010-2021 three.js authors, under the MIT
-License. It is embedded in the analysis page and runs only when Atlas 3D is
-opened. The complete license is preserved in
-`modules/code-analysis/overlay/vendor/THREE-LICENSE.txt` in the packaged Skill.</metadata>
+</style><rect width="100%" height="100%" class="c-bg-rect"/>
         <title id="archify-diagram-title">keyboard-scan 系统架构</title>
-        <desc id="archify-diagram-description">三种入口共用 Recorder 内核 · 仅本机回环 · 证据固定在 HEAD 383f301</desc>
+        <desc id="archify-diagram-description">由 Archify 生成的架构图。</desc>
         <!-- Definitions -->
         <defs>
           <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
@@ -1008,253 +435,246 @@ opened. The complete license is preserved in
             <path d="M 40 0 L 0 0 0 40" class="c-grid" stroke-width="0.5"/>
           </pattern>
         </defs>
-        <style>
-          svg[data-node-ui] [data-node-id] &gt; rect:not(.c-mask) { stroke-width: 1.25px; }
-          :is([data-theme="dark"] svg[data-node-ui], svg[data-node-ui][data-theme="dark"]) [data-node-id] &gt; rect:not(.c-mask).c-frontend { fill: color-mix(in srgb, var(--frontend-stroke) 13%, var(--mask)); stroke: color-mix(in srgb, var(--frontend-stroke) 72%, var(--mask)); }
-          :is([data-theme="dark"] svg[data-node-ui], svg[data-node-ui][data-theme="dark"]) [data-node-id] &gt; rect:not(.c-mask).c-backend { fill: color-mix(in srgb, var(--backend-stroke) 13%, var(--mask)); stroke: color-mix(in srgb, var(--backend-stroke) 72%, var(--mask)); }
-          :is([data-theme="dark"] svg[data-node-ui], svg[data-node-ui][data-theme="dark"]) [data-node-id] &gt; rect:not(.c-mask).c-database { fill: color-mix(in srgb, var(--database-stroke) 13%, var(--mask)); stroke: color-mix(in srgb, var(--database-stroke) 72%, var(--mask)); }
-          :is([data-theme="dark"] svg[data-node-ui], svg[data-node-ui][data-theme="dark"]) [data-node-id] &gt; rect:not(.c-mask).c-cloud { fill: color-mix(in srgb, var(--cloud-stroke) 13%, var(--mask)); stroke: color-mix(in srgb, var(--cloud-stroke) 72%, var(--mask)); }
-          :is([data-theme="dark"] svg[data-node-ui], svg[data-node-ui][data-theme="dark"]) [data-node-id] &gt; rect:not(.c-mask).c-security { fill: color-mix(in srgb, var(--security-stroke) 13%, var(--mask)); stroke: color-mix(in srgb, var(--security-stroke) 72%, var(--mask)); }
-          :is([data-theme="dark"] svg[data-node-ui], svg[data-node-ui][data-theme="dark"]) [data-node-id] &gt; rect:not(.c-mask).c-messagebus { fill: color-mix(in srgb, var(--messagebus-stroke) 13%, var(--mask)); stroke: color-mix(in srgb, var(--messagebus-stroke) 72%, var(--mask)); }
-          :is([data-theme="dark"] svg[data-node-ui], svg[data-node-ui][data-theme="dark"]) [data-node-id] &gt; rect:not(.c-mask).c-external { fill: color-mix(in srgb, var(--external-stroke) 13%, var(--mask)); stroke: color-mix(in srgb, var(--external-stroke) 72%, var(--mask)); }
-          svg[data-node-ui]:is([data-preset="classic"], [data-preset="signal-flow"], [data-preset="editorial"]) .c-region { fill: color-mix(in srgb, var(--cloud-stroke) 3%, transparent); stroke: color-mix(in srgb, var(--cloud-stroke) 42%, var(--lane-stroke)); stroke-dasharray: none; }
-          svg[data-node-ui] .c-security-group { stroke: color-mix(in srgb, var(--security-stroke) 58%, var(--lane-stroke)); }
-          svg[data-node-ui]:is([data-preset="classic"], [data-preset="signal-flow"], [data-preset="editorial"]) .c-security-group { stroke-dasharray: 4 3; }
-          svg[data-node-ui]:is([data-preset="classic"], [data-preset="signal-flow"], [data-preset="editorial"]) .c-lane { stroke: var(--lane-stroke); stroke-dasharray: none; }
-          svg[data-node-ui] [data-graph-role="structural-frame-label-mask"] { rx: 5px; fill: color-mix(in srgb, var(--cloud-stroke) 10%, var(--mask)); stroke: color-mix(in srgb, var(--cloud-stroke) 38%, var(--mask)); stroke-width: .8px; }
-          svg[data-node-ui] [data-composition-frame-kind="security-group"] &gt; [data-graph-role="structural-frame-label-mask"] { fill: color-mix(in srgb, var(--security-stroke) 9%, var(--mask)); stroke: color-mix(in srgb, var(--security-stroke) 36%, var(--mask)); }
-          svg[data-node-ui] .phase-rule { opacity: .5; stroke-dasharray: none; }
-          svg[data-node-ui] .phase-chip { stroke: var(--lane-stroke); stroke-width: .75px; }
-          svg[data-node-ui] g[data-edge-from] &gt; rect.c-mask { rx: 7px; stroke: var(--lane-stroke); stroke-width: .75px; }
-          svg[data-node-ui][data-preset="blueprint"] :is([data-graph-role="structural-frame-label-mask"], g[data-edge-from] &gt; rect.c-mask, .phase-chip) { rx: 2px; }
-          svg[data-node-ui][data-preset="editorial"] :is([data-graph-role="structural-frame-label-mask"], g[data-edge-from] &gt; rect.c-mask, .phase-chip) { rx: 3px; }
-        </style>
 
         <!-- Background Grid -->
         <rect width="100%" height="100%" fill="url(#grid)"/>
 
         <!-- Boundaries (behind everything) -->
-        <rect data-graph-role="structural-frame" data-composition-frame-kind="security-group" data-composition-frame-id="0" data-composition-frame-label="本机 127.0.0.1 回环" x="220" y="440" width="490" height="114" rx="8" class="c-security-group" stroke-width="1"/>
+
 
         <!-- Connection paths (before components for correct z-order) -->
-        <g data-graph-role="automatic-crossover" style="--step:0">
-          <path data-graph-role="automatic-crossover-underlay" d="M 190 336 L 561.95 336 Q 569.95 336 569.95 328 L 569.95 264" fill="none" stroke="var(--mask)" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="user" data-edge-to="recorder" data-edge-label="全局按键（系统钩子）" data-edge-key="0" data-edge-id="keys-into-hook" data-composition-points="190,336;569.95,336;569.95,264" data-composition-crossover="halo" data-composition-independent="true" d="M 190 336 L 561.95 336 Q 569.95 336 569.95 328 L 569.95 264" class="a-emphasis" data-animate="edge" style="--step: 0;" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
-        </g>
-        <g data-graph-role="automatic-crossover" style="--step:1">
-          <path data-graph-role="automatic-crossover-underlay" d="M 585 200 L 585 120" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="recorder" data-edge-to="ime" data-edge-label="读组字/上屏串" data-edge-key="1" data-edge-id="recorder-reads-ime" data-composition-points="585,200;585,120" data-composition-crossover="halo" data-composition-independent="true" d="M 585 200 L 585 120" class="a-dashed" data-animate="edge" style="--step: 1;" stroke-width="1.5" marker-end="url(#arrowhead-dashed)"/>
-        </g>
-        <g data-graph-role="automatic-crossover" style="--step:2">
-          <path data-graph-role="automatic-crossover-underlay" d="M 680 232 L 760 232" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="recorder" data-edge-to="stats" data-edge-label="持锁写入" data-edge-key="2" data-edge-id="recorder-writes-buffer" data-composition-points="680,232;760,232" data-composition-crossover="halo" data-composition-independent="true" d="M 680 232 L 760 232" class="a-default" data-animate="edge" style="--step: 2;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        </g>
-        <g data-graph-role="automatic-crossover" style="--step:3">
-          <path data-graph-role="automatic-crossover-underlay" d="M 404 174 L 404 208 Q 404 216 412 216 L 490 216" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="gui" data-edge-to="recorder" data-edge-label="start_capture()" data-edge-key="3" data-edge-id="gui-drives-recorder" data-composition-points="404,174;404,216;490,216" data-composition-crossover="halo" data-composition-independent="true" d="M 404 174 L 404 208 Q 404 216 412 216 L 490 216" class="a-default" data-animate="edge" style="--step: 3;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        </g>
-        <g data-graph-role="automatic-crossover" style="--step:4">
-          <path data-graph-role="automatic-crossover-underlay" d="M 420 272 L 502 272 Q 506 272 506 268 L 506 264" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="tray" data-edge-to="recorder" data-edge-label="start_capture()" data-edge-key="4" data-edge-id="tray-drives-recorder" data-composition-points="420,272;506,272;506,264" data-composition-crossover="halo" data-composition-independent="true" d="M 420 272 L 502 272 Q 506 272 506 268 L 506 264" class="a-default" data-animate="edge" style="--step: 4;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        </g>
-        <g data-graph-role="automatic-crossover" style="--step:5">
-          <path data-graph-role="automatic-crossover-underlay" d="M 585 470 L 585 264" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="server" data-edge-to="recorder" data-edge-label="start_capture() / 转发事件" data-edge-key="5" data-edge-id="server-drives-recorder" data-composition-points="585,470;585,264" data-composition-crossover="halo" data-composition-independent="true" d="M 585 470 L 585 264" class="a-default" data-animate="edge" style="--step: 5;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        </g>
-        <g data-graph-role="automatic-crossover" style="--step:6">
-          <path data-graph-role="automatic-crossover-underlay" d="M 940 232 L 956 232 Q 964 232 964 240 L 964 494 Q 964 502 956 502 L 940 502" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="stats" data-edge-to="files" data-edge-label="定时快照保存" data-edge-key="6" data-edge-id="stats-to-files" data-composition-points="940,232;964,232;964,502;940,502" data-composition-crossover="halo" data-composition-independent="true" d="M 940 232 L 956 232 Q 964 232 964 240 L 964 494 Q 964 502 956 502 L 940 502" class="a-default" data-animate="edge" style="--step: 6;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        </g>
-        <g data-graph-role="automatic-crossover" style="--step:7">
-          <path data-graph-role="automatic-crossover-underlay" d="M 440 502 L 456 502 Q 464 502 464 494 L 464 460 Q 464 452 472 452 L 563 452 Q 571 452 571 460 L 571 470" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="web" data-edge-to="server" data-edge-label="WS 控制 ⇄ 按键推送" data-edge-key="7" data-edge-id="web-to-server" data-composition-points="440,502;464,502;464,452;571,452;571,470" data-composition-crossover="halo" data-composition-independent="true" d="M 440 502 L 456 502 Q 464 502 464 494 L 464 460 Q 464 452 472 452 L 563 452 Q 571 452 571 460 L 571 470" class="a-default" data-animate="edge" style="--step: 7;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        </g>
-        <g data-graph-role="automatic-crossover" style="--step:8">
-          <path data-graph-role="automatic-crossover-underlay" d="M 585 534 L 585 550 Q 585 558 577 558 L 353 558 Q 345 558 345 550 L 345 534" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="server" data-edge-to="web" data-edge-label="HTTP 仅提供页面" data-edge-key="8" data-edge-id="server-to-web" data-composition-points="585,534;585,558;345,558;345,534" data-composition-crossover="halo" data-composition-independent="true" d="M 585 534 L 585 550 Q 585 558 577 558 L 353 558 Q 345 558 345 550 L 345 534" class="a-dashed" data-animate="edge" style="--step: 8;" stroke-width="1.5" marker-end="url(#arrowhead-dashed)"/>
-        </g>
+        <path data-edge-from="desktops" data-edge-to="recorder" data-edge-label="start_capture()" data-edge-key="0" data-edge-id="desktops-drive-recorder" data-composition-points="230,90;295,90;295,183;360,183" d="M 230 90 L 287 90 Q 295 90 295 98 L 295 175 Q 295 183 303 183 L 360 183" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="user" data-edge-to="recorder" data-edge-label="全局按键（系统钩子）" data-edge-key="1" data-edge-id="keys-into-hook" data-composition-points="190,240;275,240;275,197;360,197" d="M 190 240 L 267 240 Q 275 240 275 232 L 275 205 Q 275 197 283 197 L 360 197" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+        <path data-edge-from="recorder" data-edge-to="ime" data-edge-label="读组字 / 上屏串" data-edge-key="2" data-edge-id="recorder-reads-ime" data-composition-points="455,160;455,86" d="M 455 160 L 455 86" class="a-dashed" stroke-width="1.5" marker-end="url(#arrowhead-dashed)"/>
+        <path data-edge-from="recorder" data-edge-to="stats" data-edge-label="持锁写入" data-edge-key="3" data-edge-id="recorder-writes-buffer" data-composition-points="550,190;680,190" d="M 550 190 L 680 190" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="stats" data-edge-to="files" data-edge-label="定时快照保存" data-edge-key="4" data-edge-id="stats-to-files" data-composition-points="860,190;1000,190" d="M 860 190 L 1000 190" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="web" data-edge-to="server" data-edge-label="WS 控制 / 按键推送" data-edge-key="5" data-edge-id="web-to-server" data-composition-points="230,450;360,450" d="M 230 450 L 360 450" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="server" data-edge-to="recorder" data-edge-label="start_capture() / 转发事件" data-edge-key="6" data-edge-id="server-drives-recorder" data-composition-points="455,420;455,220" d="M 455 420 L 455 220" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="server" data-edge-to="chain" data-edge-label="登记投递顺序" data-edge-key="7" data-edge-id="server-to-chain" data-composition-points="550,450;680,450" d="M 550 450 L 680 450" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="server" data-edge-to="stop" data-edge-label="手动 / 到时停止" data-edge-key="8" data-edge-id="server-to-stop" data-composition-points="455,480;455,580" d="M 455 480 L 455 580" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="chain" data-edge-to="evict" data-edge-label="超预算 / 到期即淘汰" data-edge-key="9" data-edge-id="chain-to-evict" data-composition-points="770,480;770,580" d="M 770 480 L 770 580" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="stop" data-edge-to="files" data-edge-label="save_markdown 返回布尔" data-edge-key="10" data-edge-id="stop-writes-files" data-composition-points="455,640;455,670;1090,670;1090,220;1090,220" d="M 455 640 L 455 662 Q 455 670 463 670 L 1082 670 Q 1090 670 1090 662 L 1090 220 L 1090 220" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
 
         <!-- Components -->
+        <g id="node-desktops" data-node-id="desktops" data-node-label="app.py / app_tray.py" tabindex="0" role="button" aria-label="聚焦app.py / app_tray.py，窗口版 / 托盘版, 架构组件" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="窗口版 / 托盘版" data-node-tag="各自 GUI 线程" data-node-context="架构组件">
+          <title>app.py / app_tray.py · 窗口版 / 托盘版 · 架构组件 · 各自 GUI 线程</title>
+          <rect x="40" y="60" width="190" height="60" rx="6" class="c-mask"/>
+          <rect x="40" y="60" width="190" height="60" rx="6" class="c-frontend" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(46 66) scale(0.6875)">
+            <rect x="2" y="3" width="12" height="10" rx="2"/>
+            <path d="M2 6.5h12"/>
+            <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
+            <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
+          </g>
+          <text data-node-label="" x="135" y="88" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">app.py / app_tray.py</text>
+        <text x="135" y="104" class="t-muted" font-size="9" text-anchor="middle">窗口版 / 托盘版</text>
+        <text x="135" y="112" class="t-frontend" font-size="7" text-anchor="middle">各自 GUI 线程</text>
+        </g>
+
         <g id="node-user" data-node-id="user" data-node-label="用户键盘" tabindex="0" role="button" aria-label="聚焦用户键盘，任意前台窗口, 架构组件" aria-pressed="false" data-node-kind="external" data-node-sublabel="任意前台窗口" data-node-context="架构组件">
           <title>用户键盘 · 任意前台窗口 · 架构组件</title>
-          <rect x="40" y="320" width="150" height="64" rx="8" class="c-mask"/>
-          <rect x="40" y="320" width="150" height="64" rx="8" class="c-external" data-animate="node" style="--step: 0; --flow-node-name: archify-relay-node-0;" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="person" class="semantic-sigil s-external" transform="translate(46 326) scale(0.6875)">
-            <circle cx="8" cy="4.5" r="2.5"/><path d="M3 14v-2a5 5 0 0 1 10 0v2"/>
+          <rect x="40" y="210" width="150" height="60" rx="6" class="c-mask"/>
+          <rect x="40" y="210" width="150" height="60" rx="6" class="c-external" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(46 216) scale(0.6875)">
+            <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
+            <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
           </g>
-          <text data-node-label="" x="115" y="350" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">用户键盘</text>
-        <text x="115" y="366" class="t-muted" font-size="10.5" text-anchor="middle">任意前台窗口</text>
-        </g>
-
-        <g id="node-gui" data-node-id="gui" data-node-label="app.py 窗口版" tabindex="0" role="button" aria-label="聚焦app.py 窗口版，tkinter GUI, 架构组件" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="tkinter GUI" data-node-tag="GUI 线程" data-node-context="架构组件">
-          <title>app.py 窗口版 · tkinter GUI · 架构组件 · GUI 线程</title>
-          <rect x="250" y="110" width="170" height="64" rx="8" class="c-mask"/>
-          <rect x="250" y="110" width="170" height="64" rx="8" class="c-frontend" data-animate="node" style="--step: 3; --flow-node-name: archify-relay-node-1;" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(256 116) scale(0.6875)">
-            <rect x="2" y="3" width="12" height="10" rx="2"/>
-            <path d="M2 6.5h12"/>
-            <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
-            <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
-          </g>
-          <text data-node-label="" x="335" y="140" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">app.py 窗口版</text>
-        <text x="335" y="156" class="t-muted" font-size="9" text-anchor="middle">tkinter GUI</text>
-        <text x="335" y="166" class="t-frontend" font-size="7" text-anchor="middle">GUI 线程</text>
-        </g>
-
-        <g id="node-tray" data-node-id="tray" data-node-label="app_tray.py 托盘版" tabindex="0" role="button" aria-label="聚焦app_tray.py 托盘版，pystray 无窗口, 架构组件" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="pystray 无窗口" data-node-tag="托盘线程" data-node-context="架构组件">
-          <title>app_tray.py 托盘版 · pystray 无窗口 · 架构组件 · 托盘线程</title>
-          <rect x="250" y="240" width="170" height="64" rx="8" class="c-mask"/>
-          <rect x="250" y="240" width="170" height="64" rx="8" class="c-frontend" data-animate="node" style="--step: 4; --flow-node-name: archify-relay-node-2;" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(256 246) scale(0.6875)">
-            <rect x="2" y="3" width="12" height="10" rx="2"/>
-            <path d="M2 6.5h12"/>
-            <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
-            <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
-          </g>
-          <text data-node-label="" x="335" y="270" class="t-primary" font-size="11.2" font-weight="600" text-anchor="middle">app_tray.py 托盘版</text>
-        <text x="335" y="286" class="t-muted" font-size="9" text-anchor="middle">pystray 无窗口</text>
-        <text x="335" y="296" class="t-frontend" font-size="7" text-anchor="middle">托盘线程</text>
-        </g>
-
-        <g id="node-web" data-node-id="web" data-node-label="keyboard-recorder.html" tabindex="0" role="button" aria-label="聚焦keyboard-recorder.html，Web 前端 · ws://127.0.0.1:8765, 本机 127.0.0.1 回环" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="Web 前端 · ws://127.0.0.1:8765" data-node-tag="浏览器" data-node-context="本机 127.0.0.1 回环">
-          <title>keyboard-recorder.html · Web 前端 · ws://127.0.0.1:8765 · 本机 127.0.0.1 回环 · 浏览器</title>
-          <rect x="250" y="470" width="190" height="64" rx="8" class="c-mask"/>
-          <rect x="250" y="470" width="190" height="64" rx="8" class="c-frontend" data-animate="node" style="--step: 7; --flow-node-name: archify-relay-node-8;" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(256 476) scale(0.6875)">
-            <rect x="2" y="3" width="12" height="10" rx="2"/>
-            <path d="M2 6.5h12"/>
-            <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
-            <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
-          </g>
-          <text data-node-label="" x="345" y="500" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">keyboard-recorder.html</text>
-        <text x="345" y="516" class="t-muted" font-size="9" text-anchor="middle">Web 前端 · ws://127.0.0.1:8765</text>
-        <text x="345" y="526" class="t-frontend" font-size="7" text-anchor="middle">浏览器</text>
-        </g>
-
-        <g id="node-server" data-node-id="server" data-node-label="server.py 后台服务" tabindex="0" role="button" aria-label="聚焦server.py 后台服务，asyncio · WebSocket/HTTP, 本机 127.0.0.1 回环" aria-pressed="false" data-node-kind="backend" data-node-sublabel="asyncio · WebSocket/HTTP" data-node-tag="仅 127.0.0.1" data-node-context="本机 127.0.0.1 回环">
-          <title>server.py 后台服务 · asyncio · WebSocket/HTTP · 本机 127.0.0.1 回环 · 仅 127.0.0.1</title>
-          <rect x="490" y="470" width="190" height="64" rx="8" class="c-mask"/>
-          <rect x="490" y="470" width="190" height="64" rx="8" class="c-backend" data-animate="node" style="--step: 5; --flow-node-name: archify-relay-node-7;" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(496 476) scale(0.6875)">
-            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
-          </g>
-          <text data-node-label="" x="585" y="500" class="t-primary" font-size="13.1" font-weight="600" text-anchor="middle">server.py 后台服务</text>
-        <text x="585" y="516" class="t-muted" font-size="9" text-anchor="middle">asyncio · WebSocket/HTTP</text>
-        <text x="585" y="526" class="t-backend" font-size="7" text-anchor="middle">仅 127.0.0.1</text>
-        </g>
-
-        <g id="node-recorder" data-node-id="recorder" data-node-label="capture.Recorder" tabindex="0" role="button" aria-label="聚焦capture.Recorder，统一捕获内核, 架构组件" aria-pressed="false" data-node-kind="backend" data-node-sublabel="统一捕获内核" data-node-tag="pynput 钩子线程" data-node-context="架构组件">
-          <title>capture.Recorder · 统一捕获内核 · 架构组件 · pynput 钩子线程</title>
-          <rect x="490" y="200" width="190" height="64" rx="8" class="c-mask"/>
-          <rect x="490" y="200" width="190" height="64" rx="8" class="c-backend" data-animate="node" style="--step: 1; --flow-node-name: archify-relay-node-3;" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(496 206) scale(0.6875)">
-            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
-          </g>
-          <text data-node-label="" x="585" y="230" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">capture.Recorder</text>
-        <text x="585" y="246" class="t-muted" font-size="9" text-anchor="middle">统一捕获内核</text>
-        <text x="585" y="256" class="t-backend" font-size="7" text-anchor="middle">pynput 钩子线程</text>
+          <text data-node-label="" x="115" y="238" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">用户键盘</text>
+        <text x="115" y="254" class="t-muted" font-size="9" text-anchor="middle">任意前台窗口</text>
         </g>
 
         <g id="node-ime" data-node-id="ime" data-node-label="Win32 IME / 前台窗口" tabindex="0" role="button" aria-label="聚焦Win32 IME / 前台窗口，ImmGetCompositionStringW, 架构组件" aria-pressed="false" data-node-kind="external" data-node-sublabel="ImmGetCompositionStringW" data-node-context="架构组件">
           <title>Win32 IME / 前台窗口 · ImmGetCompositionStringW · 架构组件</title>
-          <rect x="490" y="60" width="190" height="60" rx="8" class="c-mask"/>
-          <rect x="490" y="60" width="190" height="60" rx="8" class="c-external" data-animate="node" style="--step: 2; --flow-node-name: archify-relay-node-4;" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(496 66) scale(0.6875)">
+          <rect x="360" y="30" width="190" height="56" rx="6" class="c-mask"/>
+          <rect x="360" y="30" width="190" height="56" rx="6" class="c-external" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(366 36) scale(0.6875)">
             <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
             <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
           </g>
-          <text data-node-label="" x="585" y="88" class="t-primary" font-size="11.8" font-weight="600" text-anchor="middle">Win32 IME / 前台窗口</text>
-        <text x="585" y="104" class="t-muted" font-size="10.5" text-anchor="middle">ImmGetCompositionStringW</text>
+          <text data-node-label="" x="455" y="56" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Win32 IME / 前台窗口</text>
+        <text x="455" y="72" class="t-muted" font-size="9" text-anchor="middle">ImmGetCompositionStringW</text>
+        </g>
+
+        <g id="node-recorder" data-node-id="recorder" data-node-label="capture.Recorder" tabindex="0" role="button" aria-label="聚焦capture.Recorder，统一捕获内核, 架构组件" aria-pressed="false" data-node-kind="backend" data-node-sublabel="统一捕获内核" data-node-tag="pynput 钩子线程" data-node-context="架构组件">
+          <title>capture.Recorder · 统一捕获内核 · 架构组件 · pynput 钩子线程</title>
+          <rect x="360" y="160" width="190" height="60" rx="6" class="c-mask"/>
+          <rect x="360" y="160" width="190" height="60" rx="6" class="c-backend" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(366 166) scale(0.6875)">
+            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
+          </g>
+          <text data-node-label="" x="455" y="188" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">capture.Recorder</text>
+        <text x="455" y="204" class="t-muted" font-size="9" text-anchor="middle">统一捕获内核</text>
+        <text x="455" y="212" class="t-backend" font-size="7" text-anchor="middle">pynput 钩子线程</text>
         </g>
 
         <g id="node-stats" data-node-id="stats" data-node-label="buffer + stats" tabindex="0" role="button" aria-label="聚焦buffer + stats，进程内内存 · 锁保护, 架构组件" aria-pressed="false" data-node-kind="database" data-node-sublabel="进程内内存 · 锁保护" data-node-tag="上限 100 万字符" data-node-context="架构组件">
           <title>buffer + stats · 进程内内存 · 锁保护 · 架构组件 · 上限 100 万字符</title>
-          <rect x="760" y="200" width="180" height="64" rx="8" class="c-mask"/>
-          <rect x="760" y="200" width="180" height="64" rx="8" class="c-database" data-animate="node" style="--step: 3; --flow-node-name: archify-relay-node-5;" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(766 206) scale(0.6875)">
+          <rect x="680" y="160" width="180" height="60" rx="6" class="c-mask"/>
+          <rect x="680" y="160" width="180" height="60" rx="6" class="c-database" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(686 166) scale(0.6875)">
             <ellipse cx="8" cy="4" rx="5" ry="2"/>
             <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
           </g>
-          <text data-node-label="" x="850" y="230" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">buffer + stats</text>
-        <text x="850" y="246" class="t-muted" font-size="9" text-anchor="middle">进程内内存 · 锁保护</text>
-        <text x="850" y="256" class="t-database" font-size="7" text-anchor="middle">上限 100 万字符</text>
+          <text data-node-label="" x="770" y="188" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">buffer + stats</text>
+        <text x="770" y="204" class="t-muted" font-size="9" text-anchor="middle">进程内内存 · 锁保护</text>
+        <text x="770" y="212" class="t-database" font-size="7" text-anchor="middle">上限 100 万字符</text>
         </g>
 
         <g id="node-files" data-node-id="files" data-node-label="recordings/" tabindex="0" role="button" aria-label="聚焦recordings/，.md 报告 + .txt 正文, 架构组件" aria-pressed="false" data-node-kind="database" data-node-sublabel=".md 报告 + .txt 正文" data-node-tag="仅本地磁盘" data-node-context="架构组件">
           <title>recordings/ · .md 报告 + .txt 正文 · 架构组件 · 仅本地磁盘</title>
-          <rect x="760" y="470" width="180" height="64" rx="8" class="c-mask"/>
-          <rect x="760" y="470" width="180" height="64" rx="8" class="c-database" data-animate="node" style="--step: 7; --flow-node-name: archify-relay-node-6;" stroke-width="1.5"/>
-          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(766 476) scale(0.6875)">
+          <rect x="1000" y="160" width="180" height="60" rx="6" class="c-mask"/>
+          <rect x="1000" y="160" width="180" height="60" rx="6" class="c-database" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(1006 166) scale(0.6875)">
             <ellipse cx="8" cy="4" rx="5" ry="2"/>
             <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
           </g>
-          <text data-node-label="" x="850" y="500" class="t-primary" font-size="14" font-weight="600" text-anchor="middle">recordings/</text>
-        <text x="850" y="516" class="t-muted" font-size="9" text-anchor="middle">.md 报告 + .txt 正文</text>
-        <text x="850" y="526" class="t-database" font-size="7" text-anchor="middle">仅本地磁盘</text>
+          <text data-node-label="" x="1090" y="188" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">recordings/</text>
+        <text x="1090" y="204" class="t-muted" font-size="9" text-anchor="middle">.md 报告 + .txt 正文</text>
+        <text x="1090" y="212" class="t-database" font-size="7" text-anchor="middle">仅本地磁盘</text>
+        </g>
+
+        <g id="node-web" data-node-id="web" data-node-label="keyboard-recorder.html" tabindex="0" role="button" aria-label="聚焦keyboard-recorder.html，Web 前端 · ws://127.0.0.1:8765, 架构组件" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="Web 前端 · ws://127.0.0.1:8765" data-node-tag="浏览器" data-node-context="架构组件">
+          <title>keyboard-recorder.html · Web 前端 · ws://127.0.0.1:8765 · 架构组件 · 浏览器</title>
+          <rect x="40" y="420" width="190" height="60" rx="6" class="c-mask"/>
+          <rect x="40" y="420" width="190" height="60" rx="6" class="c-frontend" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(46 426) scale(0.6875)">
+            <rect x="2" y="3" width="12" height="10" rx="2"/>
+            <path d="M2 6.5h12"/>
+            <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
+            <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
+          </g>
+          <text data-node-label="" x="135" y="448" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">keyboard-recorder.html</text>
+        <text x="135" y="464" class="t-muted" font-size="9" text-anchor="middle">Web 前端 · ws://127.0.0.1:8765</text>
+        <text x="135" y="472" class="t-frontend" font-size="7" text-anchor="middle">浏览器</text>
+        </g>
+
+        <g id="node-server" data-node-id="server" data-node-label="server.py 后台服务" tabindex="0" role="button" aria-label="聚焦server.py 后台服务，asyncio · WebSocket/HTTP, 架构组件" aria-pressed="false" data-node-kind="backend" data-node-sublabel="asyncio · WebSocket/HTTP" data-node-tag="仅 127.0.0.1" data-node-context="架构组件">
+          <title>server.py 后台服务 · asyncio · WebSocket/HTTP · 架构组件 · 仅 127.0.0.1</title>
+          <rect x="360" y="420" width="190" height="60" rx="6" class="c-mask"/>
+          <rect x="360" y="420" width="190" height="60" rx="6" class="c-backend" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(366 426) scale(0.6875)">
+            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
+          </g>
+          <text data-node-label="" x="455" y="448" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">server.py 后台服务</text>
+        <text x="455" y="464" class="t-muted" font-size="9" text-anchor="middle">asyncio · WebSocket/HTTP</text>
+        <text x="455" y="472" class="t-backend" font-size="7" text-anchor="middle">仅 127.0.0.1</text>
+        </g>
+
+        <g id="node-chain" data-node-id="chain" data-node-label="每连接发送链" tabindex="0" role="button" aria-label="聚焦每连接发送链，FIFO · 256 条预算, 架构组件" aria-pressed="false" data-node-kind="messagebus" data-node-sublabel="FIFO · 256 条预算" data-node-tag="共享 5s 绝对期限" data-node-context="架构组件">
+          <title>每连接发送链 · FIFO · 256 条预算 · 架构组件 · 共享 5s 绝对期限</title>
+          <rect x="680" y="420" width="180" height="60" rx="6" class="c-mask"/>
+          <rect x="680" y="420" width="180" height="60" rx="6" class="c-messagebus" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="messagebus" class="semantic-sigil s-messagebus" transform="translate(686 426) scale(0.6875)">
+            <path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/>
+            <circle cx="5" cy="4.5" r="1" class="sigil-fill"/>
+            <circle cx="10.5" cy="8" r="1" class="sigil-fill"/>
+            <circle cx="7" cy="11.5" r="1" class="sigil-fill"/>
+          </g>
+          <text data-node-label="" x="770" y="448" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">每连接发送链</text>
+        <text x="770" y="464" class="t-muted" font-size="9" text-anchor="middle">FIFO · 256 条预算</text>
+        <text x="770" y="472" class="t-messagebus" font-size="7" text-anchor="middle">共享 5s 绝对期限</text>
+        </g>
+
+        <g id="node-stop" data-node-id="stop" data-node-label="do_stop + 保存回执" tabindex="0" role="button" aria-label="聚焦do_stop + 保存回执，旧定时句柄守卫, 架构组件" aria-pressed="false" data-node-kind="backend" data-node-sublabel="旧定时句柄守卫" data-node-tag="stopped.saved 布尔" data-node-context="架构组件">
+          <title>do_stop + 保存回执 · 旧定时句柄守卫 · 架构组件 · stopped.saved 布尔</title>
+          <rect x="360" y="580" width="190" height="60" rx="6" class="c-mask"/>
+          <rect x="360" y="580" width="190" height="60" rx="6" class="c-backend" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(366 586) scale(0.6875)">
+            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
+          </g>
+          <text data-node-label="" x="455" y="608" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">do_stop + 保存回执</text>
+        <text x="455" y="624" class="t-muted" font-size="9" text-anchor="middle">旧定时句柄守卫</text>
+        <text x="455" y="632" class="t-backend" font-size="7" text-anchor="middle">stopped.saved 布尔</text>
+        </g>
+
+        <g id="node-evict" data-node-id="evict" data-node-label="淘汰与关闭" tabindex="0" role="button" aria-label="聚焦淘汰与关闭，关闭 + 取消共用 2s, 架构组件" aria-pressed="false" data-node-kind="security" data-node-sublabel="关闭 + 取消共用 2s" data-node-tag="未完任务保留追踪" data-node-context="架构组件">
+          <title>淘汰与关闭 · 关闭 + 取消共用 2s · 架构组件 · 未完任务保留追踪</title>
+          <rect x="680" y="580" width="180" height="60" rx="6" class="c-mask"/>
+          <rect x="680" y="580" width="180" height="60" rx="6" class="c-security" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(686 586) scale(0.6875)">
+            <path d="M8 2.2 13 4v3.5c0 3.1-1.8 5.4-5 6.5-3.2-1.1-5-3.4-5-6.5V4Z"/>
+            <path d="m5.8 8 1.5 1.5 3-3"/>
+          </g>
+          <text data-node-label="" x="770" y="608" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">淘汰与关闭</text>
+        <text x="770" y="624" class="t-muted" font-size="9" text-anchor="middle">关闭 + 取消共用 2s</text>
+        <text x="770" y="632" class="t-security" font-size="7" text-anchor="middle">未完任务保留追踪</text>
         </g>
 
         <!-- Connection labels -->
-        <g data-edge-from="user" data-edge-to="recorder" data-edge-label="全局按键（系统钩子）" data-edge-key="0" data-edge-id="keys-into-hook">
-          <rect x="326.975" y="316" width="106" height="14" rx="3" class="c-mask"/>
-          <text x="379.975" y="326" class="t-edge-emphasis" font-size="8" text-anchor="middle">全局按键（系统钩子）</text>
+        <g data-edge-from="desktops" data-edge-to="recorder" data-edge-label="start_capture()" data-edge-key="0" data-edge-id="desktops-drive-recorder">
+          <rect x="254" y="116.5" width="82" height="14" rx="3" class="c-mask"/>
+          <text x="295" y="126.5" class="t-muted" font-size="8" text-anchor="middle">start_capture()</text>
         </g>
-        <g data-edge-from="recorder" data-edge-to="ime" data-edge-label="读组字/上屏串" data-edge-key="1" data-edge-id="recorder-reads-ime">
-          <rect x="548.8" y="180" width="72.4" height="14" rx="3" class="c-mask"/>
-          <text x="585" y="190" class="t-edge-dashed" font-size="9.5" font-weight="500" text-anchor="middle">读组字/上屏串</text>
+        <g data-edge-from="user" data-edge-to="recorder" data-edge-label="全局按键（系统钩子）" data-edge-key="1" data-edge-id="keys-into-hook">
+          <rect x="222" y="198.5" width="106" height="14" rx="3" class="c-mask"/>
+          <text x="275" y="208.5" class="t-backend" font-size="8" text-anchor="middle">全局按键（系统钩子）</text>
         </g>
-        <g data-edge-from="recorder" data-edge-to="stats" data-edge-label="持锁写入" data-edge-key="2" data-edge-id="recorder-writes-buffer">
-          <rect x="695.8" y="212" width="48.4" height="14" rx="3" class="c-mask"/>
-          <text x="720" y="222" class="t-edge-default" font-size="10" font-weight="500" text-anchor="middle">持锁写入</text>
+        <g data-edge-from="recorder" data-edge-to="ime" data-edge-label="读组字 / 上屏串" data-edge-key="2" data-edge-id="recorder-reads-ime">
+          <rect x="414" y="140" width="82" height="14" rx="3" class="c-mask"/>
+          <text x="455" y="150" class="t-messagebus" font-size="8" text-anchor="middle">读组字 / 上屏串</text>
         </g>
-        <g data-edge-from="gui" data-edge-to="recorder" data-edge-label="start_capture()" data-edge-key="3" data-edge-id="gui-drives-recorder">
-          <rect x="406" y="196" width="82" height="14" rx="3" class="c-mask"/>
-          <text x="447" y="206" class="t-edge-default" font-size="10" font-weight="500" textLength="78" lengthAdjust="spacingAndGlyphs" text-anchor="middle">start_capture()</text>
+        <g data-edge-from="recorder" data-edge-to="stats" data-edge-label="持锁写入" data-edge-key="3" data-edge-id="recorder-writes-buffer">
+          <rect x="590.8" y="170" width="48.4" height="14" rx="3" class="c-mask"/>
+          <text x="615" y="180" class="t-muted" font-size="8" text-anchor="middle">持锁写入</text>
         </g>
-        <g data-edge-from="tray" data-edge-to="recorder" data-edge-label="start_capture()" data-edge-key="4" data-edge-id="tray-drives-recorder">
-          <rect x="422" y="282" width="82" height="14" rx="3" class="c-mask"/>
-          <text x="463" y="292" class="t-edge-default" font-size="10" font-weight="500" textLength="78" lengthAdjust="spacingAndGlyphs" text-anchor="middle">start_capture()</text>
+        <g data-edge-from="stats" data-edge-to="files" data-edge-label="定时快照保存" data-edge-key="4" data-edge-id="stats-to-files">
+          <rect x="896.2" y="170" width="67.6" height="14" rx="3" class="c-mask"/>
+          <text x="930" y="180" class="t-muted" font-size="8" text-anchor="middle">定时快照保存</text>
         </g>
-        <g data-edge-from="server" data-edge-to="recorder" data-edge-label="start_capture() / 转发事件" data-edge-key="5" data-edge-id="server-drives-recorder">
-          <rect x="444.20000000000005" y="360" width="134.8" height="14" rx="3" class="c-mask"/>
-          <text x="511.6" y="370" class="t-edge-default" font-size="8.6" font-weight="500" text-anchor="middle">start_capture() / 转发事件</text>
+        <g data-edge-from="web" data-edge-to="server" data-edge-label="WS 控制 / 按键推送" data-edge-key="5" data-edge-id="web-to-server">
+          <rect x="246.8" y="430" width="96.39999999999999" height="14" rx="3" class="c-mask"/>
+          <text x="295" y="440" class="t-muted" font-size="8" text-anchor="middle">WS 控制 / 按键推送</text>
         </g>
-        <g data-edge-from="stats" data-edge-to="files" data-edge-label="定时快照保存" data-edge-key="6" data-edge-id="stats-to-files">
-          <rect x="930.2" y="347" width="67.6" height="14" rx="3" class="c-mask"/>
-          <text x="964" y="357" class="t-edge-default" font-size="9.6" font-weight="500" text-anchor="middle">定时快照保存</text>
+        <g data-edge-from="server" data-edge-to="recorder" data-edge-label="start_capture() / 转发事件" data-edge-key="6" data-edge-id="server-drives-recorder">
+          <rect x="387.6" y="400" width="134.8" height="14" rx="3" class="c-mask"/>
+          <text x="455" y="410" class="t-muted" font-size="8" text-anchor="middle">start_capture() / 转发事件</text>
         </g>
-        <g data-edge-from="web" data-edge-to="server" data-edge-label="WS 控制 ⇄ 按键推送" data-edge-key="7" data-edge-id="web-to-server">
-          <rect x="441.3" y="423.8108108108108" width="96.39999999999999" height="14" rx="3" class="c-mask"/>
-          <text x="489.5" y="433.8108108108108" class="t-edge-default" font-size="8" text-anchor="middle">WS 控制 ⇄ 按键推送</text>
+        <g data-edge-from="server" data-edge-to="chain" data-edge-label="登记投递顺序" data-edge-key="7" data-edge-id="server-to-chain">
+          <rect x="581.2" y="430" width="67.6" height="14" rx="3" class="c-mask"/>
+          <text x="615" y="440" class="t-muted" font-size="8" text-anchor="middle">登记投递顺序</text>
         </g>
-        <g data-edge-from="server" data-edge-to="web" data-edge-label="HTTP 仅提供页面" data-edge-key="8" data-edge-id="server-to-web">
-          <rect x="424" y="538" width="82" height="14" rx="3" class="c-mask"/>
-          <text x="465" y="548" class="t-edge-dashed" font-size="9.1" font-weight="500" text-anchor="middle">HTTP 仅提供页面</text>
+        <g data-edge-from="server" data-edge-to="stop" data-edge-label="手动 / 到时停止" data-edge-key="8" data-edge-id="server-to-stop">
+          <rect x="414" y="488" width="82" height="14" rx="3" class="c-mask"/>
+          <text x="455" y="498" class="t-muted" font-size="8" text-anchor="middle">手动 / 到时停止</text>
+        </g>
+        <g data-edge-from="chain" data-edge-to="evict" data-edge-label="超预算 / 到期即淘汰" data-edge-key="9" data-edge-id="chain-to-evict">
+          <rect x="719.4" y="488" width="101.2" height="14" rx="3" class="c-mask"/>
+          <text x="770" y="498" class="t-muted" font-size="8" text-anchor="middle">超预算 / 到期即淘汰</text>
+        </g>
+        <g data-edge-from="stop" data-edge-to="files" data-edge-label="save_markdown 返回布尔" data-edge-key="10" data-edge-id="stop-writes-files">
+          <rect x="714.7" y="650" width="115.6" height="14" rx="3" class="c-mask"/>
+          <text x="772.5" y="660" class="t-muted" font-size="8" text-anchor="middle">save_markdown 返回布尔</text>
         </g>
 
         <!-- Boundary labels (foreground masks keep routes out of titles) -->
-        <g data-graph-role="structural-frame-label" data-composition-frame-id="0" data-composition-frame-kind="security-group" data-composition-frame-label="本机 127.0.0.1 回环">
-          <rect data-graph-role="structural-frame-label-mask" x="224" y="450" width="112.6" height="16" rx="3" class="c-mask"/>
-          <text data-boundary-label="" x="228" y="463" class="t-security" font-size="9" font-weight="600">本机 127.0.0.1 回环</text>
-        </g>
+
 
         <!-- Legend -->
         <g data-legend="">
-          <text x="40" y="590" class="t-primary" font-size="12" font-weight="650">图例</text>
-          <g data-legend-semantic-kind="frontend" data-legend-x="40" data-legend-baseline="610" data-legend-width="68">
-            <rect x="40" y="601" width="16" height="10" rx="2.5" class="c-frontend" stroke-width="1"/>
-            <text x="62" y="610" class="t-muted" font-size="10" font-weight="500">前端</text>
+          <text x="40" y="664" class="t-primary" font-size="12" font-weight="650">图例</text>
+          <g data-legend-semantic-kind="frontend" data-legend-x="40" data-legend-baseline="684" data-legend-width="63">
+            <rect x="40" y="675" width="16" height="10" rx="2.5" class="c-frontend" stroke-width="1"/>
+            <text x="62" y="684" class="t-muted" font-size="10" font-weight="500">前端</text>
           </g>
-          <g data-legend-semantic-kind="backend" data-legend-x="130" data-legend-baseline="610" data-legend-width="68">
-            <rect x="130" y="601" width="16" height="10" rx="2.5" class="c-backend" stroke-width="1"/>
-            <text x="152" y="610" class="t-muted" font-size="10" font-weight="500">后端</text>
+          <g data-legend-semantic-kind="backend" data-legend-x="125" data-legend-baseline="684" data-legend-width="63">
+            <rect x="125" y="675" width="16" height="10" rx="2.5" class="c-backend" stroke-width="1"/>
+            <text x="147" y="684" class="t-muted" font-size="10" font-weight="500">后端</text>
           </g>
-          <g data-legend-semantic-kind="database" data-legend-x="220" data-legend-baseline="610" data-legend-width="81">
-            <rect x="220" y="601" width="16" height="10" rx="2.5" class="c-database" stroke-width="1"/>
-            <text x="242" y="610" class="t-muted" font-size="10" font-weight="500">数据库</text>
+          <g data-legend-semantic-kind="database" data-legend-x="210" data-legend-baseline="684" data-legend-width="73">
+            <rect x="210" y="675" width="16" height="10" rx="2.5" class="c-database" stroke-width="1"/>
+            <text x="232" y="684" class="t-muted" font-size="10" font-weight="500">数据库</text>
           </g>
-          <g data-legend-semantic-kind="external" data-legend-x="323" data-legend-baseline="610" data-legend-width="93">
-            <rect x="323" y="601" width="16" height="10" rx="2.5" class="c-external" stroke-width="1"/>
-            <text x="345" y="610" class="t-muted" font-size="10" font-weight="500">外部系统</text>
+          <g data-legend-semantic-kind="security" data-legend-x="305" data-legend-baseline="684" data-legend-width="63">
+            <rect x="305" y="675" width="16" height="10" rx="2.5" class="c-security" stroke-width="1"/>
+            <text x="327" y="684" class="t-muted" font-size="10" font-weight="500">安全</text>
+          </g>
+          <g data-legend-semantic-kind="messagebus" data-legend-x="390" data-legend-baseline="684" data-legend-width="83">
+            <rect x="390" y="675" width="16" height="10" rx="2.5" class="c-messagebus" stroke-width="1"/>
+            <text x="412" y="684" class="t-muted" font-size="10" font-weight="500">消息总线</text>
+          </g>
+          <g data-legend-semantic-kind="external" data-legend-x="495" data-legend-baseline="684" data-legend-width="83">
+            <rect x="495" y="675" width="16" height="10" rx="2.5" class="c-external" stroke-width="1"/>
+            <text x="517" y="684" class="t-muted" font-size="10" font-weight="500">外部系统</text>
           </g>
         </g>
       </svg>

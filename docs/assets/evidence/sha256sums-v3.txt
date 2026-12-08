@@ -1,0 +1,12 @@
+6417c6e6407c31c138e238a4dc66da91156138b768c9bf505257f2d56adc1214 *docs/assets/architecture.svg
+7204a97ef1e9ef2dc25174b25c67da40563490d92cc2686bdca2396589e568ec *docs/architecture-keyboard-scan.html
+40906da19cd4f712932e1e0d0c26c9d79e4053504af63550588bfc035d94478d *docs/assets/screenshots/v3-2026-12-08/architecture-html-1440.png
+fe41e2ffdd6c0a63913d9ae21747bcfefaaee346f33f7e8740ff9ce343a4b360 *docs/assets/screenshots/v3-2026-12-08/architecture-svg-1100.png
+f316f767a91bdcadf822c73c00b3d4e58be14a6e373dbfef0961d2fb982aee32 *docs/assets/screenshots/v3-2026-12-08/web-ui-disconnected-unknown.png
+464b22979ab1526dd4f94ba13bcbab6fa95fe8bf761e3a3de72c52771da6ca75 *docs/assets/screenshots/v3-2026-12-08/web-ui-live-full.png
+effee39330e8c1d03e167ffe548bad3c0cd67dc5e35fbcf06660b7d1f806edbd *docs/assets/screenshots/v3-2026-12-08/web-ui-paused-full.png
+888474b3ca89a7fd40ea9f11dabad5e78c2d0de916af2013b9c66981fe75fede *docs/assets/screenshots/v3-2026-12-08/web-ui-search-full.png
+2cf691477cf4c2af6670e2c05502c0c21bb4d845eeff6586a6e4ac0417efb75d *docs/assets/screenshots/v3-2026-12-08/web-ui-stopped-result.png
+afbf707218d67fc75357838e582346f25bbdc76580cd0b1a0e93bf206fab69c4 *docs/assets/screenshots/v3-2026-12-08/web-ui-width320.png
+cf0390d7022da4f8134592141fbad5717a8532c5f1b66cf3d279a1cd8ef05e8a *docs/assets/evidence/archify-controls-2026-12-08.json
+9bdb89bc98713261362d3137cc3de4625a8f3066a7cfafc8e1e0ba9682efc5bd *docs/assets/evidence/isolated-demo-v3.json

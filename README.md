@@ -18,9 +18,9 @@
 
 **所有数据仅保存在本机** `recordings/` **目录，网络服务只监听 127.0.0.1，不上传任何内容。**
 
-> **源码预发布（tag `v1.1.0-preview.1`）。** 本页对应 tag `v1.1.0-preview.1`，是**尚未合并到 `main`** 的源码预发布：本轮只交付源码与文档，**没有构建新 EXE**。Releases 中已有的 EXE 属于旧版 `v1.0.0`，**不是本版产物**，也不包含本页描述的 Web 端与停止链修复。获取本版源码请检出该 tag，见[方式二](#方式二从源码运行)。
+> **源码预发布（tag `v1.1.0-preview.2`）。** 本页对应 tag `v1.1.0-preview.2`，是**尚未合并到 `main`** 的源码预发布：只交付源码、文档与重新生成的架构素材，**没有构建可用的新 EXE**（构建探针见[从源码打包 EXE](#-从源码打包-exe)）。Releases 中已有的 EXE 属于旧版 `v1.0.0`，**不是本版产物**。获取本版源码请检出该 tag，见[方式二](#方式二从源码运行)。
 
-> **tag 内 README 是 2026-12-05 的发布快照。** `v1.1.0-preview.1` 标签内的文档冻结在发布当时；2026-12-08 的 PNG 视觉复核等后续文档更新只体现在发布分支 `release/v1.1.0-preview.1` 的最新提交中，**tag 不移动、历史不改写**。要看最新文档，请检出该分支最新提交（获取源码仍以原 tag 为准）。`main` 仍未合并本版，本版无新 EXE，旧 EXE 属 `v1.0.0`。
+> **旧 tag 完整保留、历史不改写。** `v1.1.0-preview.1` 与 `v1.0.0` 的 tag、Release 与资产都保持原样，本版是叠加在其后的新提交与新 tag。`main` 仍未合并本版。变更明细见 [`docs/CHANGELOG.md`](docs/CHANGELOG.md)。
 
 ## ✨ 功能特性
 
@@ -72,33 +72,33 @@
 
 下面几张截图来自**真实 Web 前端页面与真实服务端 handler / WebSocket 协议**：页面由 `server.py` 的 `Handler` 在 `127.0.0.1` 回环端口提供，前端通过真实 WebSocket 收发消息，浏览器侧按 Origin 白名单放行。截图使用 1280×1000 视口（全页截图，设备像素比 1）。
 
-> **录制后端已隔离，画面内为合成演示数据。** 截图时没有启动全局键盘钩子、没有读取真实前台窗口或输入法、没有写入项目既有 `recordings/`；合成按键由仓库内演示驱动 `docs/demo/run_isolated_demo.py` 注入到同一套 `Recorder` 逻辑。**这组图不代表「真实按键录制已在本机验证」**，只证明界面与前后端通信可用。图中「已用时间 / WPM」等数值由真实计时与真实收到的合成按键算出，不是预先写死的文案。
+> **录制后端已隔离，画面内为合成演示数据。** 截图时没有启动全局键盘钩子、没有读取真实前台窗口或输入法、没有写入项目既有 `recordings/`；合成按键由仓库内演示驱动 `docs/demo/run_isolated_demo.py` 注入到同一套 `Recorder` 逻辑（启动回执 `real_capture_started: false`）。**这组图不代表「真实按键录制已在本机验证」**，只证明界面与前后端通信可用。图中「已用时间 / WPM」等数值由真实计时与真实收到的合成按键算出，不是预先写死的文案。
 >
-> 新版截图在 `docs/assets/screenshots/v2-2026-12-05/`；旧版页面截图原样保留在 `docs/assets/screenshots/legacy-2026-12-04/` 以便对照，**旧图不代表当前界面**。2026-12-08 已用模型原生视觉逐张复核现行横幅、6 张界面截图与 2 张旧架构截图，文件与发布提交 `b5f9c514` 的资产一致：主要界面 PNG **没有视觉发布阻断问题**，可保留；背景渐变与纯白的分界、演示正文拼接痕迹、窄屏留白等属**非阻断建议**。截图仍只是静态外观核对，**不等于**按钮交互、真实录制或全面验收通过；2 张架构 PNG 仍只对应旧基线 `383f301`，不代表本版架构。复核记录见 `docs/visual-review-2026-12-08.md`。
+> 本版截图在 `docs/assets/screenshots/v3-2026-12-08/`；旧版截图原样保留在 `docs/assets/screenshots/v2-2026-12-05/` 与 `legacy-2026-12-04/` 以便对照，**旧图不代表当前界面**。v3 是修完背景分界与演示正文拼接问题后重新采集的一轮：6 张界面图（含 320 窄屏）全部由本轮隔离演示实拍，浏览器侧 8 项断言（无横向溢出、计时可用、正文无前导点/拼接、暂停、查找、停止三分结果、断线状态未知）全部通过。截图仍只是**静态外观**与页面状态核对，**不等于**真实录制、真实浏览器下载落盘或全面验收通过；复核记录见 `docs/visual-review-2026-12-08.md`。
 
-**记录中** —— 已连接且后台正在录制；本页亲手发起该会话，因此计时可用。下方是已用时间、字符数、WPM 与最近的按键轨迹：
+**记录中** —— 已连接且后台正在录制；本页亲手发起该会话，因此计时可用。下方是已用时间、字符数、WPM 与最近的按键轨迹。正文是连贯的多行演示文本，没有循环回卷拼出来的前导点：
 
-![记录中](docs/assets/screenshots/v2-2026-12-05/web-ui-live-full.png)
+![记录中](docs/assets/screenshots/v3-2026-12-08/web-ui-live-full.png)
 
 **已暂停** —— 收到服务端 `paused` 回执后状态变为「已暂停」、按钮变为「继续」：
 
-![已暂停](docs/assets/screenshots/v2-2026-12-05/web-ui-paused-full.png)
+![已暂停](docs/assets/screenshots/v3-2026-12-08/web-ui-paused-full.png)
 
 **内容查找** —— 输入关键词后按 Enter 或点「查找」，选中首次匹配并显示行号：
 
-![内容查找](docs/assets/screenshots/v2-2026-12-05/web-ui-search-full.png)
+![内容查找](docs/assets/screenshots/v3-2026-12-08/web-ui-search-full.png)
 
 **已停止** —— 停止回执把三件事分开写：服务端存档结果、浏览器下载尝试、以及本页是否掌握完整会话。图中「已发起下载」只表示浏览器开始下载，不证明落盘成功。服务端存档一行来自停止回执里的 `saved` 布尔值：`true` 表示服务端保存函数返回成功，**不等于**磁盘持久性或回读校验；`false` 或缺失时页面明确写「未确认」，不会显示成功：
 
-![已停止](docs/assets/screenshots/v2-2026-12-05/web-ui-stopped-result.png)
+![已停止](docs/assets/screenshots/v3-2026-12-08/web-ui-stopped-result.png)
 
 **断线状态未知** —— 后台服务中断后，连接标为「未连接」，录制状态明确写「状态未知」，不显示「已停止」；操作按钮全部禁用，页面每 2 秒重连：
 
-![断线未知](docs/assets/screenshots/v2-2026-12-05/web-ui-disconnected-unknown.png)
+![断线未知](docs/assets/screenshots/v3-2026-12-08/web-ui-disconnected-unknown.png)
 
-**320 CSS 像素窄屏** —— 未出现横向溢出，主操作按钮仍可点到：
+**320 CSS 像素窄屏** —— 未出现横向溢出，主操作按钮仍可点到；长页面的渐变底色一直铺到页脚，不再出现白色硬分界：
 
-![320 窄屏](docs/assets/screenshots/v2-2026-12-05/web-ui-width320.png)
+![320 窄屏](docs/assets/screenshots/v3-2026-12-08/web-ui-width320.png)
 
 ## 🏗 系统架构
 
@@ -106,8 +106,9 @@
 
 - 三个入口（`app.py` 窗口版、`app_tray.py` 托盘版、`server.py` 后台版）**共用同一个 `capture.Recorder` 内核**，捕获规则一致；只有 `server.py` 额外提供本机 Web 界面。
 - 钩子线程持锁更新 `buffer + stats`，界面刷新与保存线程只读快照；产物只有本机 `recordings/` 下的 `.md` 与 `.txt`。
-- 架构图由 [Archify](https://github.com/tt-a1i/archify) 基于**固定提交 `383f301` 的已提交源码**生成（13 处源码引用经校验），交互版见 [`docs/architecture-keyboard-scan.html`](docs/architecture-keyboard-scan.html)。GitHub 的 README 与文件页都不会执行其中的 JavaScript，**下载到本地用浏览器打开**才能拖拽、缩放与查看节点详情。
-- **该图未重生成。** 它反映的是 `383f301` 的源码，不包含本轮改动（WebSocket Origin 白名单、HTTP 页面路径白名单、停止链修复、按连接发送链、新版 Web 页面）。图的基线保持原样，以免用旧图冒充新版本完整架构；需要最新结构时请以本文件与源码为准。
+- 本版架构图由 [Archify](https://github.com/tt-a1i/archify) 基于**本轮实现提交 `916f4354e3f45f22d75fba033165e9bcaa5c0f02`** 的已提交源码重新生成：11 个组件、11 条连接，共 **20 处源码引用**逐条回查通过（`capture.py` / `server.py` / `app.py` / `app_tray.py` / `keyboard-recorder.html`），Archify 9/9 项产物检查通过，浏览器视觉检查 4 个视口 containment 全 pass。静态版为 [`docs/assets/architecture.svg`](docs/assets/architecture.svg)，交互版见 [`docs/architecture-keyboard-scan.html`](docs/architecture-keyboard-scan.html)。GitHub 的 README 与文件页都不会执行其中的 JavaScript，**下载到本地用浏览器打开**才能拖拽、缩放与查看节点详情。
+- 图里能直接对上本轮改动：`server.py` 的**每连接发送链**（FIFO、256 条预算、5s 绝对期限）、**淘汰与关闭**（关闭与取消共用 2s，未完任务保留追踪）、**`do_stop` + 保存回执**（旧定时句柄守卫、`stopped.saved` 布尔），以及 Web 前端的 `WS_URL` / `handleMessage` 协议入口。
+- 交互版 HTML 的现有控件已逐项实测（headless Chrome 真实点击，不是读 DOM 推断）：主题切换与切回、放大/缩小/复位（缩放 100%→150%→100%，复位归零平移）、节点选择与语义护照（点击 `capture.Recorder` 显示 2 条已验证来源）、关闭详情、导出菜单、**导出 PNG（746 KB）与导出 SVG（自包含）实际下载成功**、视觉风格切换、演示模式、节点查找。矩阵与截图见 `docs/assets/evidence/archify-controls-2026-12-08.json`。
 
 ## 📖 记录规则
 
@@ -160,7 +161,7 @@ _on_press(key)
 3. 选择时长 → 点击「开始记录」
 4. 切到任意窗口打字即可，程序会在后台自动捕获并保存
 
-> ⚠️ **该 EXE 是旧版 `v1.0.0` 的构建，不是 `v1.1.0-preview.1`。** 本版为源码预发布，未附带新 EXE；如需本页描述的 Web 端与停止链修复，请按[方式二](#方式二从源码运行)检出 `v1.1.0-preview.1` 源码运行。
+> ⚠️ **该 EXE 是旧版 `v1.0.0` 的构建，不是 `v1.1.0-preview.2`。** 本版为源码预发布，未附带新 EXE（本机缺少 `pynput`/`pystray`，构建出的探针产物无法安全启动，详见[从源码打包 EXE](#-从源码打包-exe)）；如需本页描述的 Web 端与停止链修复，请按[方式二](#方式二从源码运行)检出 `v1.1.0-preview.2` 源码运行。
 
 ### 方式二：从源码运行
 
@@ -169,11 +170,11 @@ _on_press(key)
 git clone https://github.com/cv-superding/keyboard-scan.git
 cd keyboard-scan
 git fetch --tags
-git checkout v1.1.0-preview.1
+git checkout v1.1.0-preview.2
 
 # 已有旧 clone 时：安全获取并切换，不清理你已有的工作区
 git fetch --tags origin
-git checkout v1.1.0-preview.1
+git checkout v1.1.0-preview.2
 
 # 1. 创建虚拟环境并安装依赖
 python -m venv venv
@@ -229,16 +230,20 @@ keyboard-scan/
 │   │       │   ├── web-ui-live-full.png
 │   │       │   ├── web-ui-paused-full.png
 │   │       │   └── web-ui-search-full.png
-│   │       ├── v2-2026-12-05/              # 新版页面截图（本轮实现）
+│   │       ├── v3-2026-12-08/              # 本版页面与架构截图（本轮隔离实拍）
 │   │       │   ├── web-ui-live-full.png        # 记录中
 │   │       │   ├── web-ui-paused-full.png      # 已暂停
 │   │       │   ├── web-ui-search-full.png      # 内容查找命中
 │   │       │   ├── web-ui-stopped-result.png   # 停止：存档/下载/会话三分结果
 │   │       │   ├── web-ui-disconnected-unknown.png  # 断线：录制状态未知
-│   │       │   └── web-ui-width320.png         # 320 CSS 像素窄屏
-│   │       ├── architecture-html-1280.png  # 架构图交互版截图（原样保留）
-│   │       └── architecture-svg-1100.png   # 架构图静态版截图（原样保留）
+│   │       │   ├── web-ui-width320.png         # 320 CSS 像素窄屏
+│   │       │   ├── architecture-html-1440.png  # 本版架构交互页（浅色全页）
+│   │       │   └── architecture-svg-1100.png   # 本版静态 SVG 渲染
+│   │       ├── v2-2026-12-05/              # 上一版页面截图（保留对照）
+│   │       ├── architecture-html-1280.png  # 旧基线架构截图（保留对照，非本版）
+│   │       └── architecture-svg-1100.png   # 旧基线架构截图（保留对照，非本版）
 │   ├── architecture-keyboard-scan.html     # 架构图交互版（下载后本地打开）
+│   ├── CHANGELOG.md                        # 版本变更记录
 │   └── demo/
 │       ├── run_isolated_demo.py            # 隔离演示驱动（合成数据，无真实捕获）
 │       └── generate_banner_single_account.py  # 横幅生成薄封装（无密钥常量）
@@ -306,6 +311,13 @@ venv\Scripts\pyinstaller --noconsole --uac-admin --onefile --name keyboard-recor
 
 `--uac-admin` 让 EXE 启动时自动请求管理员权限（全局钩子需要）。打包产物在 `dist/` 下。
 
+### 本机构建事实（2026-12-08，如实记录）
+
+- **工具链**：本机有 Python 3.13.5 与 PyInstaller 6.22.2，机制可用。用 `app.py` 入口按上述参数做了一次探针构建，PyInstaller 各阶段均 `completed successfully`，产出 `keyboard-recorder-probe.exe`（约 25.8 MB）。
+- **但产物不可用**：构建警告里有 `missing module named pynput - imported by capture (top-level)`，本机也没有 `pystray`。`capture.py` 在顶层 `import pynput`，缺它时 EXE 一启动就会失败；而该入口启动后还会尝试安装真实全局钩子，**本环境无法在“不启动真实监听”的前提下安全验证它**。因此本轮**没有发布任何 EXE 资产**，也**没有用旧 `v1.0.0` EXE 顶替**。
+- **要得到可发布 EXE 的最小条件**：在 Windows 上 `pip install pynput pystray`（以及 `websockets pillow`），然后重跑上面的 `pyinstaller` 命令；构建后仍需在允许加载真实键盘钩子的机器上单独验证启动与录制——那是本环境明确未做的部分。
+- 构建探针的 spec、日志与警告清单保留在 `.work/build-probe/`（未入库，含本机绝对路径）。
+
 ## ❓ FAQ
 
 **为什么建议管理员运行？**
@@ -331,6 +343,14 @@ PyInstaller 单文件 EXE 是误报重灾区，添加信任即可；不放心可
 
 ## 🐞 停止链：已修复与仍存在的边界
 
+### 已修复（2026-12-05 / 2026-12-08 补）
+
+**2026-12-08 素材层补修（不改捕获与协议）。**
+
+- 长页面背景渐变与纯白硬分界：根因是 `background-attachment: fixed` 只覆盖视口。改为在 `html` 层铺一条不重复的线性渐变、`body` 层用 `background-size: 100% 100%` 的四层径向渐变，底色铺满整份文档。桌面 1280 与 320 窄屏实测 `tailGap` 分别为 48px / 30px，无横向溢出。
+- 演示正文前导点 / 拼接：根因在演示驱动的打字循环无限回卷，把上一遍结尾的 `.` 拼到下一遍开头。改为有界重复（默认 3 遍）并用空行分隔，正文首行实测为 `Local keyboard capture demo.`，无前导点。
+- 架构素材：旧 SVG/截图仍停在 `383f301`，且说明卡标题重复、页脚取景不全。已基于 `916f435` 重新生成 SVG 与交互 HTML，并重截无黑边、页脚完整的新图。
+
 ### 已修复（2026-12-05）
 
 **`do_stop()` 的 `UnboundLocalError`。** 原实现读取并赋值模块级 `auto_stop_handle`，但函数内只声明了 `global recording`，于是第一行读取就抛 `UnboundLocalError`：捕获确实停了，但异常发生在保存与 `stopped` 广播之前，前端停在「记录中/已暂停」，本轮最终内容不落盘。
@@ -346,7 +366,7 @@ PyInstaller 单文件 EXE 是误报重灾区，添加信任即可；不放心可
 - **重连不能补齐历史。** `connected` 会带回当前真实录制状态与时长配置，但**不提供开始时间**，也不回放历史正文；中途打开或断线重连的页面会把已用时间显示为「—」、字符数标为「≥」，不会把本地重新计时冒充完整会话时长。
 - **暂停仍是 toggle。** `pause` 消息语义未改；页面在等待回执期间锁定按钮，超时或断线只提示「未确认」，不自动重试。
 - **未做真实端到端。** 上述验证都在 fail-closed 假 `pynput`、合成缓冲与隔离目录下完成，没有加载真实键盘钩子，也没有在真实浏览器长跑中复现。
-- **未验证的交付面（源码预发布保留）。** 真实键盘钩子在真实桌面上的行为、真实移动设备与辅助技术（读屏等）下的可用性、磁盘持久性与写后文件回读、浏览器下载是否真正落盘，均未验证。截图已于 2026-12-08 由模型原生视觉复核（范围见[界面预览](#-界面预览)与 `docs/visual-review-2026-12-08.md`），但那是**静态外观**核对，**不构成交互、真实录制或全面验收通过**；2 张架构 PNG 仍只对应旧基线 `383f301`，**不代表本版新增结构**。测试 63 项仍是实现者此前的离线结果，本次文档同步未重跑。
+- **未验证的交付面（源码预发布保留）。** 真实键盘钩子在真实桌面上的行为、真实移动设备与辅助技术（读屏等）下的可用性、磁盘持久性与写后文件回读、浏览器下载是否真正落盘，均未验证。界面截图（`v3-2026-12-08`）已于 2026-12-08 由模型原生视觉逐张查看，并由隔离演示的浏览器断言核对状态；架构图已基于 `916f435` 重新生成并逐项实测交互控件——但这些都是**静态外观 / 隔离环境下的交互**核对，**不构成真实录制、真实钩子或全面生产验收通过**。测试 63 项于 2026-12-08 在本机 Python 3.13.5 下重跑通过（`63 passed`），仍非 CI、非独立实跑。EXE 未构建出可用产物，原因见[本机构建事实](#本机构建事实2026-12-08如实记录)。
 
 ## 🎨 配色方案
 
@@ -374,21 +394,26 @@ README 里的截图和架构图都能在本地重新生成，全程不需要真�
 
 ```bash
 # 1) 隔离演示：真实页面 + 真实 handler/WebSocket，合成按键，录制目录指向临时位置
-python -B docs/demo/run_isolated_demo.py --record-dir .work/demo-recordings
+python -B docs/demo/run_isolated_demo.py --record-dir .work/demo-recordings --repeat 3
 #    然后浏览器打开 http://127.0.0.1:8011/ ；结束方式：Ctrl+C 或创建 .work/stop 文件
+#    演示正文默认重复 3 遍，每遍之间用空行分隔（--repeat 可调；--typing-delay 可延后开打）
 
-# 2) 架构图：基于固定提交重新校验并渲染
+# 2) 架构图：基于固定提交重新校验、交付并做浏览器视觉检查
 #    注意：以下命令依赖本地 .archify/ 生成目录，该目录不入库。
 #    未保留该目录时请先用 Archify 重新生成，或直接跳过此步——
 #    仓库已提供 docs/assets/architecture.svg 与 docs/architecture-keyboard-scan.html 可直接阅读。
-node <archify>/bin/archify.mjs finalize architecture \
-  .archify/architecture-keyboard-scan-20261204-204831/candidate.json \
-  .archify/architecture-keyboard-scan-20261204-204831/keyboard-scan-architecture.html \
+node <archify>/bin/archify.mjs validate architecture \
+  .archify/architecture-keyboard-scan-v3/candidate.json \
   --repo-root . --quality showcase --json
-node <archify>/bin/export-svg.mjs \
-  .archify/architecture-keyboard-scan-20261204-204831/keyboard-scan-architecture.html \
-  docs/assets/architecture.svg auto
+node <archify>/bin/archify.mjs deliver architecture \
+  .archify/architecture-keyboard-scan-v3/candidate.json \
+  docs/architecture-keyboard-scan.html \
+  --repo-root . --quality showcase --json
+node <archify>/bin/archify.mjs visual-check \
+  docs/architecture-keyboard-scan.html --json
 ```
+
+> 静态 SVG 不再依赖独立的 `export-svg.mjs`（当前 Archify 版本没有这个入口）。请用浏览器打开 `docs/architecture-keyboard-scan.html`，点右上角「导出 → SVG」下载自包含 SVG，再覆盖 `docs/assets/architecture.svg`；导出菜单里的 PNG 同理。本版这两条导出路径都已在 headless Chrome 中实际点击验证过。
 
 演示驱动的安全边界：导入 `capture` 之前先注入 fail-closed 的假 `pynput`（任何启动真实监听器的调用都会 `AssertionError`），前台窗口与 IME 查询替换为进程内合成桩，拒绝写入生产 `recordings/`。WebSocket 仍走生产代码的 Origin 精确白名单，只是把允许来源改为本次回环端口。
 
