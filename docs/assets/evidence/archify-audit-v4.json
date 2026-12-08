@@ -1,0 +1,34 @@
+{
+  "generatedAt": "2026-12-08",
+  "artifact": {
+    "html": "docs/architecture-keyboard-scan.html",
+    "htmlSha256": "937b230f7bb3a447a14c8bbe72048efec7d080b20c8a9043416b9d571a06445c",
+    "htmlBytes": 819161,
+    "svg": "docs/assets/architecture.svg",
+    "svgSha256": "4bb89fa2d5e25f9cf676be852b045702f977ed6a017c8b24f9ca113c2dc09e94",
+    "svgBytes": 157452
+  },
+  "sourceRevision": "916f4354e3f45f22d75fba033165e9bcaa5c0f02",
+  "archify": {
+    "candidate": ".archify/architecture-keyboard-scan-v4/candidate.json",
+    "validate": {"ok": true, "checksPassed": 9, "checkCount": 9, "errors": 0, "warnings": 0},
+    "deliver": {"ok": true, "verifiedReferences": 20},
+    "visualCheck": {"status": "pass", "viewports": [[1440,900],[1600,1000],[1920,1080],[2048,1320]]}
+  },
+  "layoutChanges": {
+    "componentHeight": 72,
+    "nodeBaselines": {"label": 94, "sublabel": 110, "tag": 124},
+    "previousBaselines": {"label": 88, "sublabel": 104, "tag": 112},
+    "viewBox": "0 0 1320 716",
+    "legendDatabaseLabel": "存储 / 状态"
+  },
+  "svgSelfContainedChecks": {
+    "scriptTags": 0,
+    "imageTags": 0,
+    "externalHref": 0,
+    "nonFragmentUrlRefs": 0,
+    "dataUrlFonts": 8,
+    "viewBox": "0 0 1320 716",
+    "nodeCount": 11
+  }
+}

@@ -1,4 +1,4 @@
-<svg viewBox="0 0 1320 700" role="img" lang="zh-CN" aria-labelledby="archify-diagram-title archify-diagram-description" data-preset="classic" data-quality-profile="showcase" style="" width="1320" height="700" xmlns="http://www.w3.org/2000/svg"><style>
+<svg viewBox="0 0 1320 716" role="img" lang="zh-CN" aria-labelledby="archify-diagram-title archify-diagram-description" data-preset="classic" data-quality-profile="showcase" style="" width="1320" height="716" xmlns="http://www.w3.org/2000/svg"><style>
 /*
 JetBrains Mono variable WOFF2 subsets from Google Fonts service revision v24.
 These fixed bytes are shared by the viewer and its SVG/raster exports.
@@ -443,207 +443,207 @@ rect.c-bg-rect { fill: var(--bg); }
 
 
         <!-- Connection paths (before components for correct z-order) -->
-        <path data-edge-from="desktops" data-edge-to="recorder" data-edge-label="start_capture()" data-edge-key="0" data-edge-id="desktops-drive-recorder" data-composition-points="230,90;295,90;295,183;360,183" d="M 230 90 L 287 90 Q 295 90 295 98 L 295 175 Q 295 183 303 183 L 360 183" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="user" data-edge-to="recorder" data-edge-label="全局按键（系统钩子）" data-edge-key="1" data-edge-id="keys-into-hook" data-composition-points="190,240;275,240;275,197;360,197" d="M 190 240 L 267 240 Q 275 240 275 232 L 275 205 Q 275 197 283 197 L 360 197" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
-        <path data-edge-from="recorder" data-edge-to="ime" data-edge-label="读组字 / 上屏串" data-edge-key="2" data-edge-id="recorder-reads-ime" data-composition-points="455,160;455,86" d="M 455 160 L 455 86" class="a-dashed" stroke-width="1.5" marker-end="url(#arrowhead-dashed)"/>
-        <path data-edge-from="recorder" data-edge-to="stats" data-edge-label="持锁写入" data-edge-key="3" data-edge-id="recorder-writes-buffer" data-composition-points="550,190;680,190" d="M 550 190 L 680 190" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="stats" data-edge-to="files" data-edge-label="定时快照保存" data-edge-key="4" data-edge-id="stats-to-files" data-composition-points="860,190;1000,190" d="M 860 190 L 1000 190" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="web" data-edge-to="server" data-edge-label="WS 控制 / 按键推送" data-edge-key="5" data-edge-id="web-to-server" data-composition-points="230,450;360,450" d="M 230 450 L 360 450" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="server" data-edge-to="recorder" data-edge-label="start_capture() / 转发事件" data-edge-key="6" data-edge-id="server-drives-recorder" data-composition-points="455,420;455,220" d="M 455 420 L 455 220" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="server" data-edge-to="chain" data-edge-label="登记投递顺序" data-edge-key="7" data-edge-id="server-to-chain" data-composition-points="550,450;680,450" d="M 550 450 L 680 450" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="server" data-edge-to="stop" data-edge-label="手动 / 到时停止" data-edge-key="8" data-edge-id="server-to-stop" data-composition-points="455,480;455,580" d="M 455 480 L 455 580" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="chain" data-edge-to="evict" data-edge-label="超预算 / 到期即淘汰" data-edge-key="9" data-edge-id="chain-to-evict" data-composition-points="770,480;770,580" d="M 770 480 L 770 580" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-        <path data-edge-from="stop" data-edge-to="files" data-edge-label="save_markdown 返回布尔" data-edge-key="10" data-edge-id="stop-writes-files" data-composition-points="455,640;455,670;1090,670;1090,220;1090,220" d="M 455 640 L 455 662 Q 455 670 463 670 L 1082 670 Q 1090 670 1090 662 L 1090 220 L 1090 220" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="desktops" data-edge-to="recorder" data-edge-label="start_capture()" data-edge-key="0" data-edge-id="desktops-drive-recorder" data-composition-points="230,96;295,96;295,189;360,189" d="M 230 96 L 287 96 Q 295 96 295 104 L 295 181 Q 295 189 303 189 L 360 189" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="user" data-edge-to="recorder" data-edge-label="全局按键（系统钩子）" data-edge-key="1" data-edge-id="keys-into-hook" data-composition-points="190,246;275,246;275,203;360,203" d="M 190 246 L 267 246 Q 275 246 275 238 L 275 211 Q 275 203 283 203 L 360 203" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
+        <path data-edge-from="recorder" data-edge-to="ime" data-edge-label="读组字 / 上屏串" data-edge-key="2" data-edge-id="recorder-reads-ime" data-composition-points="455,160;455,102" d="M 455 160 L 455 102" class="a-dashed" stroke-width="1.5" marker-end="url(#arrowhead-dashed)"/>
+        <path data-edge-from="recorder" data-edge-to="stats" data-edge-label="持锁写入" data-edge-key="3" data-edge-id="recorder-writes-buffer" data-composition-points="550,196;680,196" d="M 550 196 L 680 196" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="stats" data-edge-to="files" data-edge-label="定时快照保存" data-edge-key="4" data-edge-id="stats-to-files" data-composition-points="860,196;1000,196" d="M 860 196 L 1000 196" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="web" data-edge-to="server" data-edge-label="WS 控制 / 按键推送" data-edge-key="5" data-edge-id="web-to-server" data-composition-points="230,456;360,456" d="M 230 456 L 360 456" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="server" data-edge-to="recorder" data-edge-label="start_capture() / 转发事件" data-edge-key="6" data-edge-id="server-drives-recorder" data-composition-points="455,420;455,232" d="M 455 420 L 455 232" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="server" data-edge-to="chain" data-edge-label="登记投递顺序" data-edge-key="7" data-edge-id="server-to-chain" data-composition-points="550,456;680,456" d="M 550 456 L 680 456" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="server" data-edge-to="stop" data-edge-label="手动 / 到时停止" data-edge-key="8" data-edge-id="server-to-stop" data-composition-points="455,492;455,580" d="M 455 492 L 455 580" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="chain" data-edge-to="evict" data-edge-label="超预算 / 到期即淘汰" data-edge-key="9" data-edge-id="chain-to-evict" data-composition-points="770,492;770,580" d="M 770 492 L 770 580" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+        <path data-edge-from="stop" data-edge-to="files" data-edge-label="save_markdown 返回布尔" data-edge-key="10" data-edge-id="stop-writes-files" data-composition-points="455,652;455,682;1090,682;1090,232;1090,232" d="M 455 652 L 455 674 Q 455 682 463 682 L 1082 682 Q 1090 682 1090 674 L 1090 232 L 1090 232" class="a-default" stroke-width="1.5" marker-end="url(#arrowhead)"/>
 
         <!-- Components -->
         <g id="node-desktops" data-node-id="desktops" data-node-label="app.py / app_tray.py" tabindex="0" role="button" aria-label="聚焦app.py / app_tray.py，窗口版 / 托盘版, 架构组件" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="窗口版 / 托盘版" data-node-tag="各自 GUI 线程" data-node-context="架构组件">
           <title>app.py / app_tray.py · 窗口版 / 托盘版 · 架构组件 · 各自 GUI 线程</title>
-          <rect x="40" y="60" width="190" height="60" rx="6" class="c-mask"/>
-          <rect x="40" y="60" width="190" height="60" rx="6" class="c-frontend" stroke-width="1.5"/>
+          <rect x="40" y="60" width="190" height="72" rx="6" class="c-mask"/>
+          <rect x="40" y="60" width="190" height="72" rx="6" class="c-frontend" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(46 66) scale(0.6875)">
             <rect x="2" y="3" width="12" height="10" rx="2"/>
             <path d="M2 6.5h12"/>
             <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
             <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
           </g>
-          <text data-node-label="" x="135" y="88" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">app.py / app_tray.py</text>
-        <text x="135" y="104" class="t-muted" font-size="9" text-anchor="middle">窗口版 / 托盘版</text>
-        <text x="135" y="112" class="t-frontend" font-size="7" text-anchor="middle">各自 GUI 线程</text>
+          <text data-node-label="" x="135" y="94" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">app.py / app_tray.py</text>
+        <text x="135" y="110" class="t-muted" font-size="9" text-anchor="middle">窗口版 / 托盘版</text>
+        <text x="135" y="124" class="t-frontend" font-size="7" text-anchor="middle">各自 GUI 线程</text>
         </g>
 
         <g id="node-user" data-node-id="user" data-node-label="用户键盘" tabindex="0" role="button" aria-label="聚焦用户键盘，任意前台窗口, 架构组件" aria-pressed="false" data-node-kind="external" data-node-sublabel="任意前台窗口" data-node-context="架构组件">
           <title>用户键盘 · 任意前台窗口 · 架构组件</title>
-          <rect x="40" y="210" width="150" height="60" rx="6" class="c-mask"/>
-          <rect x="40" y="210" width="150" height="60" rx="6" class="c-external" stroke-width="1.5"/>
+          <rect x="40" y="210" width="150" height="72" rx="6" class="c-mask"/>
+          <rect x="40" y="210" width="150" height="72" rx="6" class="c-external" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(46 216) scale(0.6875)">
             <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
             <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
           </g>
-          <text data-node-label="" x="115" y="238" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">用户键盘</text>
-        <text x="115" y="254" class="t-muted" font-size="9" text-anchor="middle">任意前台窗口</text>
+          <text data-node-label="" x="115" y="244" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">用户键盘</text>
+        <text x="115" y="260" class="t-muted" font-size="9" text-anchor="middle">任意前台窗口</text>
         </g>
 
         <g id="node-ime" data-node-id="ime" data-node-label="Win32 IME / 前台窗口" tabindex="0" role="button" aria-label="聚焦Win32 IME / 前台窗口，ImmGetCompositionStringW, 架构组件" aria-pressed="false" data-node-kind="external" data-node-sublabel="ImmGetCompositionStringW" data-node-context="架构组件">
           <title>Win32 IME / 前台窗口 · ImmGetCompositionStringW · 架构组件</title>
-          <rect x="360" y="30" width="190" height="56" rx="6" class="c-mask"/>
-          <rect x="360" y="30" width="190" height="56" rx="6" class="c-external" stroke-width="1.5"/>
+          <rect x="360" y="30" width="190" height="72" rx="6" class="c-mask"/>
+          <rect x="360" y="30" width="190" height="72" rx="6" class="c-external" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(366 36) scale(0.6875)">
             <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
             <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
           </g>
-          <text data-node-label="" x="455" y="56" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Win32 IME / 前台窗口</text>
-        <text x="455" y="72" class="t-muted" font-size="9" text-anchor="middle">ImmGetCompositionStringW</text>
+          <text data-node-label="" x="455" y="64" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Win32 IME / 前台窗口</text>
+        <text x="455" y="80" class="t-muted" font-size="9" text-anchor="middle">ImmGetCompositionStringW</text>
         </g>
 
         <g id="node-recorder" data-node-id="recorder" data-node-label="capture.Recorder" tabindex="0" role="button" aria-label="聚焦capture.Recorder，统一捕获内核, 架构组件" aria-pressed="false" data-node-kind="backend" data-node-sublabel="统一捕获内核" data-node-tag="pynput 钩子线程" data-node-context="架构组件">
           <title>capture.Recorder · 统一捕获内核 · 架构组件 · pynput 钩子线程</title>
-          <rect x="360" y="160" width="190" height="60" rx="6" class="c-mask"/>
-          <rect x="360" y="160" width="190" height="60" rx="6" class="c-backend" stroke-width="1.5"/>
+          <rect x="360" y="160" width="190" height="72" rx="6" class="c-mask"/>
+          <rect x="360" y="160" width="190" height="72" rx="6" class="c-backend" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(366 166) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
-          <text data-node-label="" x="455" y="188" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">capture.Recorder</text>
-        <text x="455" y="204" class="t-muted" font-size="9" text-anchor="middle">统一捕获内核</text>
-        <text x="455" y="212" class="t-backend" font-size="7" text-anchor="middle">pynput 钩子线程</text>
+          <text data-node-label="" x="455" y="194" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">capture.Recorder</text>
+        <text x="455" y="210" class="t-muted" font-size="9" text-anchor="middle">统一捕获内核</text>
+        <text x="455" y="224" class="t-backend" font-size="7" text-anchor="middle">pynput 钩子线程</text>
         </g>
 
         <g id="node-stats" data-node-id="stats" data-node-label="buffer + stats" tabindex="0" role="button" aria-label="聚焦buffer + stats，进程内内存 · 锁保护, 架构组件" aria-pressed="false" data-node-kind="database" data-node-sublabel="进程内内存 · 锁保护" data-node-tag="上限 100 万字符" data-node-context="架构组件">
           <title>buffer + stats · 进程内内存 · 锁保护 · 架构组件 · 上限 100 万字符</title>
-          <rect x="680" y="160" width="180" height="60" rx="6" class="c-mask"/>
-          <rect x="680" y="160" width="180" height="60" rx="6" class="c-database" stroke-width="1.5"/>
+          <rect x="680" y="160" width="180" height="72" rx="6" class="c-mask"/>
+          <rect x="680" y="160" width="180" height="72" rx="6" class="c-database" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(686 166) scale(0.6875)">
             <ellipse cx="8" cy="4" rx="5" ry="2"/>
             <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
           </g>
-          <text data-node-label="" x="770" y="188" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">buffer + stats</text>
-        <text x="770" y="204" class="t-muted" font-size="9" text-anchor="middle">进程内内存 · 锁保护</text>
-        <text x="770" y="212" class="t-database" font-size="7" text-anchor="middle">上限 100 万字符</text>
+          <text data-node-label="" x="770" y="194" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">buffer + stats</text>
+        <text x="770" y="210" class="t-muted" font-size="9" text-anchor="middle">进程内内存 · 锁保护</text>
+        <text x="770" y="224" class="t-database" font-size="7" text-anchor="middle">上限 100 万字符</text>
         </g>
 
         <g id="node-files" data-node-id="files" data-node-label="recordings/" tabindex="0" role="button" aria-label="聚焦recordings/，.md 报告 + .txt 正文, 架构组件" aria-pressed="false" data-node-kind="database" data-node-sublabel=".md 报告 + .txt 正文" data-node-tag="仅本地磁盘" data-node-context="架构组件">
           <title>recordings/ · .md 报告 + .txt 正文 · 架构组件 · 仅本地磁盘</title>
-          <rect x="1000" y="160" width="180" height="60" rx="6" class="c-mask"/>
-          <rect x="1000" y="160" width="180" height="60" rx="6" class="c-database" stroke-width="1.5"/>
+          <rect x="1000" y="160" width="180" height="72" rx="6" class="c-mask"/>
+          <rect x="1000" y="160" width="180" height="72" rx="6" class="c-database" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(1006 166) scale(0.6875)">
             <ellipse cx="8" cy="4" rx="5" ry="2"/>
             <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
           </g>
-          <text data-node-label="" x="1090" y="188" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">recordings/</text>
-        <text x="1090" y="204" class="t-muted" font-size="9" text-anchor="middle">.md 报告 + .txt 正文</text>
-        <text x="1090" y="212" class="t-database" font-size="7" text-anchor="middle">仅本地磁盘</text>
+          <text data-node-label="" x="1090" y="194" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">recordings/</text>
+        <text x="1090" y="210" class="t-muted" font-size="9" text-anchor="middle">.md 报告 + .txt 正文</text>
+        <text x="1090" y="224" class="t-database" font-size="7" text-anchor="middle">仅本地磁盘</text>
         </g>
 
         <g id="node-web" data-node-id="web" data-node-label="keyboard-recorder.html" tabindex="0" role="button" aria-label="聚焦keyboard-recorder.html，Web 前端 · ws://127.0.0.1:8765, 架构组件" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="Web 前端 · ws://127.0.0.1:8765" data-node-tag="浏览器" data-node-context="架构组件">
           <title>keyboard-recorder.html · Web 前端 · ws://127.0.0.1:8765 · 架构组件 · 浏览器</title>
-          <rect x="40" y="420" width="190" height="60" rx="6" class="c-mask"/>
-          <rect x="40" y="420" width="190" height="60" rx="6" class="c-frontend" stroke-width="1.5"/>
+          <rect x="40" y="420" width="190" height="72" rx="6" class="c-mask"/>
+          <rect x="40" y="420" width="190" height="72" rx="6" class="c-frontend" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(46 426) scale(0.6875)">
             <rect x="2" y="3" width="12" height="10" rx="2"/>
             <path d="M2 6.5h12"/>
             <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
             <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
           </g>
-          <text data-node-label="" x="135" y="448" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">keyboard-recorder.html</text>
-        <text x="135" y="464" class="t-muted" font-size="9" text-anchor="middle">Web 前端 · ws://127.0.0.1:8765</text>
-        <text x="135" y="472" class="t-frontend" font-size="7" text-anchor="middle">浏览器</text>
+          <text data-node-label="" x="135" y="454" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">keyboard-recorder.html</text>
+        <text x="135" y="470" class="t-muted" font-size="9" text-anchor="middle">Web 前端 · ws://127.0.0.1:8765</text>
+        <text x="135" y="484" class="t-frontend" font-size="7" text-anchor="middle">浏览器</text>
         </g>
 
         <g id="node-server" data-node-id="server" data-node-label="server.py 后台服务" tabindex="0" role="button" aria-label="聚焦server.py 后台服务，asyncio · WebSocket/HTTP, 架构组件" aria-pressed="false" data-node-kind="backend" data-node-sublabel="asyncio · WebSocket/HTTP" data-node-tag="仅 127.0.0.1" data-node-context="架构组件">
           <title>server.py 后台服务 · asyncio · WebSocket/HTTP · 架构组件 · 仅 127.0.0.1</title>
-          <rect x="360" y="420" width="190" height="60" rx="6" class="c-mask"/>
-          <rect x="360" y="420" width="190" height="60" rx="6" class="c-backend" stroke-width="1.5"/>
+          <rect x="360" y="420" width="190" height="72" rx="6" class="c-mask"/>
+          <rect x="360" y="420" width="190" height="72" rx="6" class="c-backend" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(366 426) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
-          <text data-node-label="" x="455" y="448" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">server.py 后台服务</text>
-        <text x="455" y="464" class="t-muted" font-size="9" text-anchor="middle">asyncio · WebSocket/HTTP</text>
-        <text x="455" y="472" class="t-backend" font-size="7" text-anchor="middle">仅 127.0.0.1</text>
+          <text data-node-label="" x="455" y="454" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">server.py 后台服务</text>
+        <text x="455" y="470" class="t-muted" font-size="9" text-anchor="middle">asyncio · WebSocket/HTTP</text>
+        <text x="455" y="484" class="t-backend" font-size="7" text-anchor="middle">仅 127.0.0.1</text>
         </g>
 
         <g id="node-chain" data-node-id="chain" data-node-label="每连接发送链" tabindex="0" role="button" aria-label="聚焦每连接发送链，FIFO · 256 条预算, 架构组件" aria-pressed="false" data-node-kind="messagebus" data-node-sublabel="FIFO · 256 条预算" data-node-tag="共享 5s 绝对期限" data-node-context="架构组件">
           <title>每连接发送链 · FIFO · 256 条预算 · 架构组件 · 共享 5s 绝对期限</title>
-          <rect x="680" y="420" width="180" height="60" rx="6" class="c-mask"/>
-          <rect x="680" y="420" width="180" height="60" rx="6" class="c-messagebus" stroke-width="1.5"/>
+          <rect x="680" y="420" width="180" height="72" rx="6" class="c-mask"/>
+          <rect x="680" y="420" width="180" height="72" rx="6" class="c-messagebus" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="messagebus" class="semantic-sigil s-messagebus" transform="translate(686 426) scale(0.6875)">
             <path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/>
             <circle cx="5" cy="4.5" r="1" class="sigil-fill"/>
             <circle cx="10.5" cy="8" r="1" class="sigil-fill"/>
             <circle cx="7" cy="11.5" r="1" class="sigil-fill"/>
           </g>
-          <text data-node-label="" x="770" y="448" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">每连接发送链</text>
-        <text x="770" y="464" class="t-muted" font-size="9" text-anchor="middle">FIFO · 256 条预算</text>
-        <text x="770" y="472" class="t-messagebus" font-size="7" text-anchor="middle">共享 5s 绝对期限</text>
+          <text data-node-label="" x="770" y="454" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">每连接发送链</text>
+        <text x="770" y="470" class="t-muted" font-size="9" text-anchor="middle">FIFO · 256 条预算</text>
+        <text x="770" y="484" class="t-messagebus" font-size="7" text-anchor="middle">共享 5s 绝对期限</text>
         </g>
 
         <g id="node-stop" data-node-id="stop" data-node-label="do_stop + 保存回执" tabindex="0" role="button" aria-label="聚焦do_stop + 保存回执，旧定时句柄守卫, 架构组件" aria-pressed="false" data-node-kind="backend" data-node-sublabel="旧定时句柄守卫" data-node-tag="stopped.saved 布尔" data-node-context="架构组件">
           <title>do_stop + 保存回执 · 旧定时句柄守卫 · 架构组件 · stopped.saved 布尔</title>
-          <rect x="360" y="580" width="190" height="60" rx="6" class="c-mask"/>
-          <rect x="360" y="580" width="190" height="60" rx="6" class="c-backend" stroke-width="1.5"/>
+          <rect x="360" y="580" width="190" height="72" rx="6" class="c-mask"/>
+          <rect x="360" y="580" width="190" height="72" rx="6" class="c-backend" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(366 586) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
-          <text data-node-label="" x="455" y="608" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">do_stop + 保存回执</text>
-        <text x="455" y="624" class="t-muted" font-size="9" text-anchor="middle">旧定时句柄守卫</text>
-        <text x="455" y="632" class="t-backend" font-size="7" text-anchor="middle">stopped.saved 布尔</text>
+          <text data-node-label="" x="455" y="614" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">do_stop + 保存回执</text>
+        <text x="455" y="630" class="t-muted" font-size="9" text-anchor="middle">旧定时句柄守卫</text>
+        <text x="455" y="644" class="t-backend" font-size="7" text-anchor="middle">stopped.saved 布尔</text>
         </g>
 
         <g id="node-evict" data-node-id="evict" data-node-label="淘汰与关闭" tabindex="0" role="button" aria-label="聚焦淘汰与关闭，关闭 + 取消共用 2s, 架构组件" aria-pressed="false" data-node-kind="security" data-node-sublabel="关闭 + 取消共用 2s" data-node-tag="未完任务保留追踪" data-node-context="架构组件">
           <title>淘汰与关闭 · 关闭 + 取消共用 2s · 架构组件 · 未完任务保留追踪</title>
-          <rect x="680" y="580" width="180" height="60" rx="6" class="c-mask"/>
-          <rect x="680" y="580" width="180" height="60" rx="6" class="c-security" stroke-width="1.5"/>
+          <rect x="680" y="580" width="180" height="72" rx="6" class="c-mask"/>
+          <rect x="680" y="580" width="180" height="72" rx="6" class="c-security" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="security" class="semantic-sigil s-security" transform="translate(686 586) scale(0.6875)">
             <path d="M8 2.2 13 4v3.5c0 3.1-1.8 5.4-5 6.5-3.2-1.1-5-3.4-5-6.5V4Z"/>
             <path d="m5.8 8 1.5 1.5 3-3"/>
           </g>
-          <text data-node-label="" x="770" y="608" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">淘汰与关闭</text>
-        <text x="770" y="624" class="t-muted" font-size="9" text-anchor="middle">关闭 + 取消共用 2s</text>
-        <text x="770" y="632" class="t-security" font-size="7" text-anchor="middle">未完任务保留追踪</text>
+          <text data-node-label="" x="770" y="614" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">淘汰与关闭</text>
+        <text x="770" y="630" class="t-muted" font-size="9" text-anchor="middle">关闭 + 取消共用 2s</text>
+        <text x="770" y="644" class="t-security" font-size="7" text-anchor="middle">未完任务保留追踪</text>
         </g>
 
         <!-- Connection labels -->
         <g data-edge-from="desktops" data-edge-to="recorder" data-edge-label="start_capture()" data-edge-key="0" data-edge-id="desktops-drive-recorder">
-          <rect x="254" y="116.5" width="82" height="14" rx="3" class="c-mask"/>
-          <text x="295" y="126.5" class="t-muted" font-size="8" text-anchor="middle">start_capture()</text>
+          <rect x="254" y="122.5" width="82" height="14" rx="3" class="c-mask"/>
+          <text x="295" y="132.5" class="t-muted" font-size="8" text-anchor="middle">start_capture()</text>
         </g>
         <g data-edge-from="user" data-edge-to="recorder" data-edge-label="全局按键（系统钩子）" data-edge-key="1" data-edge-id="keys-into-hook">
-          <rect x="222" y="198.5" width="106" height="14" rx="3" class="c-mask"/>
-          <text x="275" y="208.5" class="t-backend" font-size="8" text-anchor="middle">全局按键（系统钩子）</text>
+          <rect x="222" y="204.5" width="106" height="14" rx="3" class="c-mask"/>
+          <text x="275" y="214.5" class="t-backend" font-size="8" text-anchor="middle">全局按键（系统钩子）</text>
         </g>
         <g data-edge-from="recorder" data-edge-to="ime" data-edge-label="读组字 / 上屏串" data-edge-key="2" data-edge-id="recorder-reads-ime">
           <rect x="414" y="140" width="82" height="14" rx="3" class="c-mask"/>
           <text x="455" y="150" class="t-messagebus" font-size="8" text-anchor="middle">读组字 / 上屏串</text>
         </g>
         <g data-edge-from="recorder" data-edge-to="stats" data-edge-label="持锁写入" data-edge-key="3" data-edge-id="recorder-writes-buffer">
-          <rect x="590.8" y="170" width="48.4" height="14" rx="3" class="c-mask"/>
-          <text x="615" y="180" class="t-muted" font-size="8" text-anchor="middle">持锁写入</text>
+          <rect x="590.8" y="176" width="48.4" height="14" rx="3" class="c-mask"/>
+          <text x="615" y="186" class="t-muted" font-size="8" text-anchor="middle">持锁写入</text>
         </g>
         <g data-edge-from="stats" data-edge-to="files" data-edge-label="定时快照保存" data-edge-key="4" data-edge-id="stats-to-files">
-          <rect x="896.2" y="170" width="67.6" height="14" rx="3" class="c-mask"/>
-          <text x="930" y="180" class="t-muted" font-size="8" text-anchor="middle">定时快照保存</text>
+          <rect x="896.2" y="176" width="67.6" height="14" rx="3" class="c-mask"/>
+          <text x="930" y="186" class="t-muted" font-size="8" text-anchor="middle">定时快照保存</text>
         </g>
         <g data-edge-from="web" data-edge-to="server" data-edge-label="WS 控制 / 按键推送" data-edge-key="5" data-edge-id="web-to-server">
-          <rect x="246.8" y="430" width="96.39999999999999" height="14" rx="3" class="c-mask"/>
-          <text x="295" y="440" class="t-muted" font-size="8" text-anchor="middle">WS 控制 / 按键推送</text>
+          <rect x="246.8" y="436" width="96.39999999999999" height="14" rx="3" class="c-mask"/>
+          <text x="295" y="446" class="t-muted" font-size="8" text-anchor="middle">WS 控制 / 按键推送</text>
         </g>
         <g data-edge-from="server" data-edge-to="recorder" data-edge-label="start_capture() / 转发事件" data-edge-key="6" data-edge-id="server-drives-recorder">
           <rect x="387.6" y="400" width="134.8" height="14" rx="3" class="c-mask"/>
           <text x="455" y="410" class="t-muted" font-size="8" text-anchor="middle">start_capture() / 转发事件</text>
         </g>
         <g data-edge-from="server" data-edge-to="chain" data-edge-label="登记投递顺序" data-edge-key="7" data-edge-id="server-to-chain">
-          <rect x="581.2" y="430" width="67.6" height="14" rx="3" class="c-mask"/>
-          <text x="615" y="440" class="t-muted" font-size="8" text-anchor="middle">登记投递顺序</text>
+          <rect x="581.2" y="436" width="67.6" height="14" rx="3" class="c-mask"/>
+          <text x="615" y="446" class="t-muted" font-size="8" text-anchor="middle">登记投递顺序</text>
         </g>
         <g data-edge-from="server" data-edge-to="stop" data-edge-label="手动 / 到时停止" data-edge-key="8" data-edge-id="server-to-stop">
-          <rect x="414" y="488" width="82" height="14" rx="3" class="c-mask"/>
-          <text x="455" y="498" class="t-muted" font-size="8" text-anchor="middle">手动 / 到时停止</text>
+          <rect x="414" y="496" width="82" height="14" rx="3" class="c-mask"/>
+          <text x="455" y="506" class="t-muted" font-size="8" text-anchor="middle">手动 / 到时停止</text>
         </g>
         <g data-edge-from="chain" data-edge-to="evict" data-edge-label="超预算 / 到期即淘汰" data-edge-key="9" data-edge-id="chain-to-evict">
-          <rect x="719.4" y="488" width="101.2" height="14" rx="3" class="c-mask"/>
-          <text x="770" y="498" class="t-muted" font-size="8" text-anchor="middle">超预算 / 到期即淘汰</text>
+          <rect x="719.4" y="496" width="101.2" height="14" rx="3" class="c-mask"/>
+          <text x="770" y="506" class="t-muted" font-size="8" text-anchor="middle">超预算 / 到期即淘汰</text>
         </g>
         <g data-edge-from="stop" data-edge-to="files" data-edge-label="save_markdown 返回布尔" data-edge-key="10" data-edge-id="stop-writes-files">
-          <rect x="714.7" y="650" width="115.6" height="14" rx="3" class="c-mask"/>
-          <text x="772.5" y="660" class="t-muted" font-size="8" text-anchor="middle">save_markdown 返回布尔</text>
+          <rect x="714.7" y="662" width="115.6" height="14" rx="3" class="c-mask"/>
+          <text x="772.5" y="672" class="t-muted" font-size="8" text-anchor="middle">save_markdown 返回布尔</text>
         </g>
 
         <!-- Boundary labels (foreground masks keep routes out of titles) -->
@@ -651,30 +651,30 @@ rect.c-bg-rect { fill: var(--bg); }
 
         <!-- Legend -->
         <g data-legend="">
-          <text x="40" y="664" class="t-primary" font-size="12" font-weight="650">图例</text>
-          <g data-legend-semantic-kind="frontend" data-legend-x="40" data-legend-baseline="684" data-legend-width="63">
-            <rect x="40" y="675" width="16" height="10" rx="2.5" class="c-frontend" stroke-width="1"/>
-            <text x="62" y="684" class="t-muted" font-size="10" font-weight="500">前端</text>
+          <text x="40" y="680" class="t-primary" font-size="12" font-weight="650">图例</text>
+          <g data-legend-semantic-kind="frontend" data-legend-x="40" data-legend-baseline="700" data-legend-width="63">
+            <rect x="40" y="691" width="16" height="10" rx="2.5" class="c-frontend" stroke-width="1"/>
+            <text x="62" y="700" class="t-muted" font-size="10" font-weight="500">前端</text>
           </g>
-          <g data-legend-semantic-kind="backend" data-legend-x="125" data-legend-baseline="684" data-legend-width="63">
-            <rect x="125" y="675" width="16" height="10" rx="2.5" class="c-backend" stroke-width="1"/>
-            <text x="147" y="684" class="t-muted" font-size="10" font-weight="500">后端</text>
+          <g data-legend-semantic-kind="backend" data-legend-x="125" data-legend-baseline="700" data-legend-width="63">
+            <rect x="125" y="691" width="16" height="10" rx="2.5" class="c-backend" stroke-width="1"/>
+            <text x="147" y="700" class="t-muted" font-size="10" font-weight="500">后端</text>
           </g>
-          <g data-legend-semantic-kind="database" data-legend-x="210" data-legend-baseline="684" data-legend-width="73">
-            <rect x="210" y="675" width="16" height="10" rx="2.5" class="c-database" stroke-width="1"/>
-            <text x="232" y="684" class="t-muted" font-size="10" font-weight="500">数据库</text>
+          <g data-legend-semantic-kind="database" data-legend-x="210" data-legend-baseline="700" data-legend-width="98">
+            <rect x="210" y="691" width="16" height="10" rx="2.5" class="c-database" stroke-width="1"/>
+            <text x="232" y="700" class="t-muted" font-size="10" font-weight="500">存储 / 状态</text>
           </g>
-          <g data-legend-semantic-kind="security" data-legend-x="305" data-legend-baseline="684" data-legend-width="63">
-            <rect x="305" y="675" width="16" height="10" rx="2.5" class="c-security" stroke-width="1"/>
-            <text x="327" y="684" class="t-muted" font-size="10" font-weight="500">安全</text>
+          <g data-legend-semantic-kind="security" data-legend-x="330" data-legend-baseline="700" data-legend-width="63">
+            <rect x="330" y="691" width="16" height="10" rx="2.5" class="c-security" stroke-width="1"/>
+            <text x="352" y="700" class="t-muted" font-size="10" font-weight="500">安全</text>
           </g>
-          <g data-legend-semantic-kind="messagebus" data-legend-x="390" data-legend-baseline="684" data-legend-width="83">
-            <rect x="390" y="675" width="16" height="10" rx="2.5" class="c-messagebus" stroke-width="1"/>
-            <text x="412" y="684" class="t-muted" font-size="10" font-weight="500">消息总线</text>
+          <g data-legend-semantic-kind="messagebus" data-legend-x="415" data-legend-baseline="700" data-legend-width="83">
+            <rect x="415" y="691" width="16" height="10" rx="2.5" class="c-messagebus" stroke-width="1"/>
+            <text x="437" y="700" class="t-muted" font-size="10" font-weight="500">消息总线</text>
           </g>
-          <g data-legend-semantic-kind="external" data-legend-x="495" data-legend-baseline="684" data-legend-width="83">
-            <rect x="495" y="675" width="16" height="10" rx="2.5" class="c-external" stroke-width="1"/>
-            <text x="517" y="684" class="t-muted" font-size="10" font-weight="500">外部系统</text>
+          <g data-legend-semantic-kind="external" data-legend-x="520" data-legend-baseline="700" data-legend-width="83">
+            <rect x="520" y="691" width="16" height="10" rx="2.5" class="c-external" stroke-width="1"/>
+            <text x="542" y="700" class="t-muted" font-size="10" font-weight="500">外部系统</text>
           </g>
         </g>
       </svg>

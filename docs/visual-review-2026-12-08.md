@@ -46,7 +46,7 @@
 
 ## v3 追加复核（修复后重采集，2026-12-08）
 
-素材目录：`docs/assets/screenshots/v3-2026-12-08/`。全部由本轮隔离演示实拍（`docs/demo/run_isolated_demo.py --repeat 1 --typing-delay 20`，启动回执 `real_capture_started: false`），截图会话中真实点击了暂停、查找、停止，并真实中断后台制造断线。逐张用模型原生图片输入查看，不是文件存在性判断。
+素材目录：`docs/assets/screenshots/v3-2026-12-08/`，共 8 张，来源分两类：**6 张 Web 界面截图**来自本轮隔离合成演示实拍（`docs/demo/run_isolated_demo.py --repeat 1 --typing-delay 20`，演示驱动启动日志打印 `real_capture_started: false`——这是启动回执文字，不是 `isolated-demo-v3.json` 的结构化字段），截图会话中真实点击了暂停、查找、停止，并真实中断后台制造断线；**2 张架构截图**是架构 HTML 与静态 SVG 的浏览器渲染，与录制演示无关。逐张用模型原生图片输入查看，不是文件存在性判断。
 
 | 文件 | 结果 |
 | --- | --- |
@@ -67,4 +67,6 @@
 
 ### 架构交互控件实测（同一轮）
 
-用 headless Chrome 真实点击 `docs/architecture-keyboard-scan.html`，13/13 通过，明细见 `docs/assets/evidence/archify-controls-2026-12-08.json`：主题切换与切回、放大/缩小/复位、节点选择与语义护照（`capture.Recorder`，2 条已验证来源）、关闭详情、导出菜单、导出 PNG（746 KB）与自包含 SVG 实际下载、视觉风格切换、演示模式、节点查找。
+用 headless Chrome 真实点击 `docs/architecture-keyboard-scan.html`，13/13 通过，明细见 `docs/assets/evidence/archify-controls-2026-12-08.json`：主题切换与切回、放大/缩小/复位、节点选择与详情面板（`capture.Recorder`，矩阵只记录链接数量）、关闭详情、导出菜单、导出 PNG 与下载 SVG（矩阵只记录导出文件名、根节点与 viewBox）、视觉风格切换、演示模式、节点查找。矩阵是实施者的独立实测，不代表小 UI 复核过这些控件。
+
+另有两项与控件矩阵分开的独立核验：20 处源码引用来自 Archify validate 输出；导出后的静态 SVG 经单独检查确认无 `<script>` / `<image>` / 外部 `href` / 非片段 `url()` 引用，字体以 `data:` 内联，`viewBox` 为 `0 0 1320 716`，含 11 个 `data-node-id` 节点。

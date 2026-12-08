@@ -1,0 +1,94 @@
+{
+  "generatedAt": "2026-12-08",
+  "sourceBinding": {
+    "commit": "310660e626ee598aecdebe072ac91462ae824568",
+    "commitSubject": "docs: 修复视觉问题并基于 916f435 重建架构素材（v1.1.0-preview.2）",
+    "note": "本轮只改文档与素材，应用源码（app.py / app_tray.py / capture.py / server.py / keyboard-recorder.html）仍与 tag v1.1.0-preview.2 指向的 310660e 一致；构建前 git status 对已跟踪文件为空。"
+  },
+  "toolchain": {
+    "python": "3.13.5",
+    "pyinstaller": "6.22.2",
+    "pyinstallerHooksContrib": "2026.11",
+    "isolation": "仓库内 .work/venv-build 专用虚拟环境，未改动全局或共享环境",
+    "installedForThisBuild": {
+      "pynput": "1.8.2",
+      "pystray": "0.19.5",
+      "six": "1.17.0",
+      "pillow": "11.0.0",
+      "websockets": "17.4"
+    },
+    "preexistingGlobal": ["pillow 11.0.0", "pyinstaller 6.22.2", "websockets 17.4"]
+  },
+  "commands": {
+    "gui": ".work/venv-build/Scripts/python -m PyInstaller --noconsole --uac-admin --onefile --name keyboard-recorder --distpath .work/dist-v2 --workpath .work/build-v2/app --specpath .work/build-v2 app.py",
+    "tray": ".work/venv-build/Scripts/python -m PyInstaller --noconsole --uac-admin --onefile --name keyboard-recorder-tray --distpath .work/dist-v2 --workpath .work/build-v2/tray --specpath .work/build-v2 app_tray.py"
+  },
+  "artifacts": {
+    "keyboard-recorder.exe": {
+      "bytes": 14990319,
+      "sha256": "3ff9bb0ad8780963293365c6ec9680fb5b3a1b6d6a732083a24db52f8c2b668e",
+      "entry": "app.py",
+      "subsystem": "WINDOWS_GUI",
+      "uac": "requireAdministrator",
+      "machine": "x86_64"
+    },
+    "keyboard-recorder-tray.exe": {
+      "bytes": 11961899,
+      "sha256": "65efd63ae3e5c674c859a03341051c56bd28ed07ac626a0a4f5d35c770496e05",
+      "entry": "app_tray.py",
+      "subsystem": "WINDOWS_GUI",
+      "uac": "requireAdministrator",
+      "machine": "x86_64"
+    }
+  },
+  "packageAudit": {
+    "gui": {
+      "pyzModules": 263,
+      "hasPynputWin32Backend": true,
+      "hasPystrayWin32Backend": false,
+      "hasTkinter": true,
+      "hasPillow": true,
+      "hasWebsockets": false,
+      "tclDataEntries": 921,
+      "noTestOrDemoModules": true,
+      "noHtmlOrRecordings": true,
+      "missingTopLevelDependencies": []
+    },
+    "tray": {
+      "pyzModules": 269,
+      "hasPynputWin32Backend": true,
+      "hasPystrayWin32Backend": true,
+      "hasTkinter": false,
+      "hasPillow": true,
+      "hasWebsockets": false,
+      "tclDataEntries": 0,
+      "noTestOrDemoModules": true,
+      "noHtmlOrRecordings": true,
+      "missingTopLevelDependencies": []
+    }
+  },
+  "isolatedSmoke": {
+    "probe": ".work/dist-smoke/smoke-probe.exe（独立探针入口，不入库、不发布）",
+    "result": {
+      "frozen": true,
+      "python": "3.13.5",
+      "pynput_win32_backend": true,
+      "listener_installed": false,
+      "pystray_win32_backend": true,
+      "pillow": "11.0.0",
+      "tkinter": 8.6,
+      "capture_import": true
+    },
+    "scope": "只验证冻结运行时能从包内导入真实依赖；探针从不调用 Listener.start()，不创建 GUI、不绑定端口、不读写 recordings。"
+  },
+  "notVerified": [
+    "未启动 keyboard-recorder.exe / keyboard-recorder-tray.exe 成品，因为两者启动即调用 rec.start_capture() 安装真实全局键盘钩子。",
+    "未采集任何真实按键、未读取真实 recordings、未读取凭据。",
+    "GUI 窗口绘制、托盘图标交互、真实 IME 捕获、磁盘持久化均未验证。"
+  ],
+  "regression": {
+    "command": ".work/venv-build/Scripts/python -B -m pytest tests -q",
+    "result": "63 passed in 9.46s",
+    "note": "在装有真实 pynput/pystray 的隔离环境中运行；测试仍在导入前注入 fail-closed 假 pynput，不启动真实监听。"
+  }
+}

@@ -18,7 +18,7 @@
 
 **所有数据仅保存在本机** `recordings/` **目录，网络服务只监听 127.0.0.1，不上传任何内容。**
 
-> **源码预发布（tag `v1.1.0-preview.2`）。** 本页对应 tag `v1.1.0-preview.2`，是**尚未合并到 `main`** 的源码预发布：只交付源码、文档与重新生成的架构素材，**没有构建可用的新 EXE**（构建探针见[从源码打包 EXE](#-从源码打包-exe)）。Releases 中已有的 EXE 属于旧版 `v1.0.0`，**不是本版产物**。获取本版源码请检出该 tag，见[方式二](#方式二从源码运行)。
+> **源码预发布（tag `v1.1.0-preview.2`）。** 本页对应 tag `v1.1.0-preview.2`，是**尚未合并到 `main`** 的源码预发布。Release 另附两个**新文件名**的 EXE（`keyboard-recorder-v1.1.0-preview.2.exe`、`keyboard-recorder-tray-v1.1.0-preview.2.exe`），构建源码为提交 `310660e`（应用源码与本 tag 一致）；构建与核查范围见[从源码打包 EXE](#-从源码打包-exe)，**成品未启动验证**。`v1.0.0` 的两个旧 EXE 仍在原 Release，未被覆盖。获取本版源码请检出该 tag，见[方式二](#方式二从源码运行)。
 
 > **旧 tag 完整保留、历史不改写。** `v1.1.0-preview.1` 与 `v1.0.0` 的 tag、Release 与资产都保持原样，本版是叠加在其后的新提交与新 tag。`main` 仍未合并本版。变更明细见 [`docs/CHANGELOG.md`](docs/CHANGELOG.md)。
 
@@ -70,7 +70,7 @@
 
 ## 🖼 界面预览
 
-下面几张截图来自**真实 Web 前端页面与真实服务端 handler / WebSocket 协议**：页面由 `server.py` 的 `Handler` 在 `127.0.0.1` 回环端口提供，前端通过真实 WebSocket 收发消息，浏览器侧按 Origin 白名单放行。截图使用 1280×1000 视口（全页截图，设备像素比 1）。
+下面几张截图来自**真实 Web 前端页面与真实服务端 handler / WebSocket 协议**：页面由 `server.py` 的 `Handler` 在 `127.0.0.1` 回环端口提供，前端通过真实 WebSocket 收发消息，浏览器侧按 Origin 白名单放行。截图使用**桌面视口 1280×1000** 与**窄屏视口 320×900**（两张规格均为全页截图、设备像素比 1；全页 PNG 的物理高度是内容高度，不等于视口高度）。
 
 > **录制后端已隔离，画面内为合成演示数据。** 截图时没有启动全局键盘钩子、没有读取真实前台窗口或输入法、没有写入项目既有 `recordings/`；合成按键由仓库内演示驱动 `docs/demo/run_isolated_demo.py` 注入到同一套 `Recorder` 逻辑（启动回执 `real_capture_started: false`）。**这组图不代表「真实按键录制已在本机验证」**，只证明界面与前后端通信可用。图中「已用时间 / WPM」等数值由真实计时与真实收到的合成按键算出，不是预先写死的文案。
 >
@@ -107,8 +107,10 @@
 - 三个入口（`app.py` 窗口版、`app_tray.py` 托盘版、`server.py` 后台版）**共用同一个 `capture.Recorder` 内核**，捕获规则一致；只有 `server.py` 额外提供本机 Web 界面。
 - 钩子线程持锁更新 `buffer + stats`，界面刷新与保存线程只读快照；产物只有本机 `recordings/` 下的 `.md` 与 `.txt`。
 - 本版架构图由 [Archify](https://github.com/tt-a1i/archify) 基于**本轮实现提交 `916f4354e3f45f22d75fba033165e9bcaa5c0f02`** 的已提交源码重新生成：11 个组件、11 条连接，共 **20 处源码引用**逐条回查通过（`capture.py` / `server.py` / `app.py` / `app_tray.py` / `keyboard-recorder.html`），Archify 9/9 项产物检查通过，浏览器视觉检查 4 个视口 containment 全 pass。静态版为 [`docs/assets/architecture.svg`](docs/assets/architecture.svg)，交互版见 [`docs/architecture-keyboard-scan.html`](docs/architecture-keyboard-scan.html)。GitHub 的 README 与文件页都不会执行其中的 JavaScript，**下载到本地用浏览器打开**才能拖拽、缩放与查看节点详情。
+- 节点第三行小标签（如 `各自 GUI 线程`）此前紧贴副标题：本轮把组件高度统一提到 72px、第三行基线随之下移，静态 SVG 中 `app.py` 节点三行 y 分别为 94 / 110 / 124。图例中 `buffer + stats` 与 `recordings/` 的类型标签从「数据库」改为「存储 / 状态」，不暗示生产环境存在数据库。`capture.Recorder` 等同类节点一致调整。
+- **另：实施者的独立核验（不属于上面的控件矩阵）。** 静态 SVG 由交互页导出后，单独确认过：文件自包含（无外部字体/脚本/图片引用，内联 `<style>` 与字体子集）、`viewBox` 为 `0 0 1320 716`、含 11 个 `data-node-id` 节点，20 处源码引用来自 Archify validate 输出。
 - 图里能直接对上本轮改动：`server.py` 的**每连接发送链**（FIFO、256 条预算、5s 绝对期限）、**淘汰与关闭**（关闭与取消共用 2s，未完任务保留追踪）、**`do_stop` + 保存回执**（旧定时句柄守卫、`stopped.saved` 布尔），以及 Web 前端的 `WS_URL` / `handleMessage` 协议入口。
-- 交互版 HTML 的现有控件已逐项实测（headless Chrome 真实点击，不是读 DOM 推断）：主题切换与切回、放大/缩小/复位（缩放 100%→150%→100%，复位归零平移）、节点选择与语义护照（点击 `capture.Recorder` 显示 2 条已验证来源）、关闭详情、导出菜单、**导出 PNG（746 KB）与导出 SVG（自包含）实际下载成功**、视觉风格切换、演示模式、节点查找。矩阵与截图见 `docs/assets/evidence/archify-controls-2026-12-08.json`。
+- 交互版 HTML 的现有控件已逐项实测（headless Chrome 真实点击，不是读 DOM 推断）：主题切换与切回、放大/缩小/复位（缩放 100%→150%→100%，复位归零平移）、节点选择与详情面板（点击 `capture.Recorder` 后显示两条来源链接）、关闭详情、导出菜单、**导出 PNG 与下载 SVG 均成功落盘**、视觉风格切换、演示模式、节点查找。矩阵记录每条只保存链接数量与导出文件名/根节点/viewBox，见 `docs/assets/evidence/archify-controls-2026-12-08.json`。
 
 ## 📖 记录规则
 
@@ -161,7 +163,7 @@ _on_press(key)
 3. 选择时长 → 点击「开始记录」
 4. 切到任意窗口打字即可，程序会在后台自动捕获并保存
 
-> ⚠️ **该 EXE 是旧版 `v1.0.0` 的构建，不是 `v1.1.0-preview.2`。** 本版为源码预发布，未附带新 EXE（本机缺少 `pynput`/`pystray`，构建出的探针产物无法安全启动，详见[从源码打包 EXE](#-从源码打包-exe)）；如需本页描述的 Web 端与停止链修复，请按[方式二](#方式二从源码运行)检出 `v1.1.0-preview.2` 源码运行。
+> ⚠️ **`keyboard-recorder.exe` 这个文件名属于旧版 `v1.0.0` 的构建。** 本版的新产物用独立文件名 `keyboard-recorder-v1.1.0-preview.2.exe` / `keyboard-recorder-tray-v1.1.0-preview.2.exe`，只挂在 `v1.1.0-preview.2` Release 下，**不覆盖**旧资产。新产物已通过包内依赖/资源审计与隔离导入冒烟，但**未启动验证**（详见[从源码打包 EXE](#-从源码打包-exe)）；如需本页描述的 Web 端与停止链修复，也可按[方式二](#方式二从源码运行)检出 `v1.1.0-preview.2` 源码运行。
 
 ### 方式二：从源码运行
 
@@ -313,10 +315,12 @@ venv\Scripts\pyinstaller --noconsole --uac-admin --onefile --name keyboard-recor
 
 ### 本机构建事实（2026-12-08，如实记录）
 
-- **工具链**：本机有 Python 3.13.5 与 PyInstaller 6.22.2，机制可用。用 `app.py` 入口按上述参数做了一次探针构建，PyInstaller 各阶段均 `completed successfully`，产出 `keyboard-recorder-probe.exe`（约 25.8 MB）。
-- **但产物不可用**：构建警告里有 `missing module named pynput - imported by capture (top-level)`，本机也没有 `pystray`。`capture.py` 在顶层 `import pynput`，缺它时 EXE 一启动就会失败；而该入口启动后还会尝试安装真实全局钩子，**本环境无法在“不启动真实监听”的前提下安全验证它**。因此本轮**没有发布任何 EXE 资产**，也**没有用旧 `v1.0.0` EXE 顶替**。
-- **要得到可发布 EXE 的最小条件**：在 Windows 上 `pip install pynput pystray`（以及 `websockets pillow`），然后重跑上面的 `pyinstaller` 命令；构建后仍需在允许加载真实键盘钩子的机器上单独验证启动与录制——那是本环境明确未做的部分。
-- 构建探针的 spec、日志与警告清单保留在 `.work/build-probe/`（未入库，含本机绝对路径）。
+- **补齐依赖**：此前构建失败是因为本机缺 `pynput` / `pystray`。本轮在仓库内新建专用隔离环境 `.work/venv-build`，从官方 PyPI 安装 `pynput 1.8.2`、`pystray 0.19.5` 及其声明依赖 `six 1.17.0`，并固定 `pillow 11.0.0`、`websockets 17.4`、`pyinstaller 6.22.2`。**全局与共享环境未改动**（全局 `pip list` 仍无 `pynput`/`pystray`）。
+- **构建结果**：按 README 原有参数构建成功，两个入口都产出了单文件 EXE，`pynput`/`pystray` 不再出现在缺失模块警告里。
+- **包内容审计**：GUI 包含 `pynput` Windows 后端、tkinter 与 Tcl/Tk 资源、Pillow；托盘包含 `pynput` 与 `pystray` Windows 后端。两者都不含 `websockets`（GUI/托盘入口本就不使用它）、不含测试/演示模块、不含 `keyboard-recorder.html`、`recordings/` 或 `docs/`。
+- **隔离冒烟**：另建一个只导入依赖、从不调用 `Listener.start()` 的探针 EXE，在冻结环境下确认 `pynput` Windows 后端、`pystray` Windows 后端、Pillow、tkinter、`capture.Recorder` 都能从包内加载，`listener_installed: false`。
+- **未验证**：**没有启动两个成品 EXE**——它们启动即调用 `rec.start_capture()` 安装真实全局键盘钩子。GUI 绘制、托盘交互、真实 IME 捕获、真实录制落盘均未验证。
+- 版本、命令、SHA256、包内审计与未验证项见 [`docs/assets/evidence/build-2026-12-08.json`](docs/assets/evidence/build-2026-12-08.json)；构建日志与探针保留在 `.work/`（未入库，含本机绝对路径）。
 
 ## ❓ FAQ
 
@@ -366,7 +370,7 @@ PyInstaller 单文件 EXE 是误报重灾区，添加信任即可；不放心可
 - **重连不能补齐历史。** `connected` 会带回当前真实录制状态与时长配置，但**不提供开始时间**，也不回放历史正文；中途打开或断线重连的页面会把已用时间显示为「—」、字符数标为「≥」，不会把本地重新计时冒充完整会话时长。
 - **暂停仍是 toggle。** `pause` 消息语义未改；页面在等待回执期间锁定按钮，超时或断线只提示「未确认」，不自动重试。
 - **未做真实端到端。** 上述验证都在 fail-closed 假 `pynput`、合成缓冲与隔离目录下完成，没有加载真实键盘钩子，也没有在真实浏览器长跑中复现。
-- **未验证的交付面（源码预发布保留）。** 真实键盘钩子在真实桌面上的行为、真实移动设备与辅助技术（读屏等）下的可用性、磁盘持久性与写后文件回读、浏览器下载是否真正落盘，均未验证。界面截图（`v3-2026-12-08`）已于 2026-12-08 由模型原生视觉逐张查看，并由隔离演示的浏览器断言核对状态；架构图已基于 `916f435` 重新生成并逐项实测交互控件——但这些都是**静态外观 / 隔离环境下的交互**核对，**不构成真实录制、真实钩子或全面生产验收通过**。测试 63 项于 2026-12-08 在本机 Python 3.13.5 下重跑通过（`63 passed`），仍非 CI、非独立实跑。EXE 未构建出可用产物，原因见[本机构建事实](#本机构建事实2026-12-08如实记录)。
+- **未验证的交付面（源码预发布保留）。** 真实键盘钩子在真实桌面上的行为、真实移动设备与辅助技术（读屏等）下的可用性、磁盘持久性与写后文件回读、浏览器下载是否真正落盘，均未验证。界面截图（`v3-2026-12-08`）已于 2026-12-08 由模型原生视觉逐张查看，并由隔离演示的浏览器断言核对状态；架构图已基于 `916f435` 重新生成并逐项实测交互控件——但这些都是**静态外观 / 隔离环境下的交互**核对，**不构成真实录制、真实钩子或全面生产验收通过**。测试 63 项于 2026-12-08 在含真实依赖的隔离环境中重跑通过（`63 passed`），仍非 CI、非独立实跑。EXE 已构建并通过包内审计与隔离导入冒烟，但**成品未启动**（启动即装真实钩子），详见[本机构建事实](#本机构建事实2026-12-08如实记录)。
 
 ## 🎨 配色方案
 
